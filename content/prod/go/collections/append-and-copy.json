@@ -8,7 +8,7 @@
         "code": "list = 10, 20\nlonger = list plus 30\nlonger = 10, 20, 30"
       },
       {
-        "text": "In this module you will add values to a slice, build one in a loop, join two slices, and make a separate copy of a slice's values. Then you will use `append` inside functions, and remove and insert values. Stacks, queues and shifting values come in the next module."
+        "text": "In this module you will join two slices, and make a separate copy of a slice's values. Then you will use `append` inside functions, and remove and insert values. Stacks, queues and shifting values come in the next module."
       }
     ]
   },
@@ -19,8 +19,8 @@
         "title": "Grow and duplicate",
         "slides": [
           {
-            "text": "`append` does not change the slice you give it. It **returns** a longer slice, so the result has to be stored, usually in the same variable. An empty `nil` slice can be appended to as well.\n\nThe snippet is pseudo code, not Go.",
-            "code": "list = append to list the value 5"
+            "text": "`append` can also add a whole slice: put `...` after it. Without it, the slice would be one single value.\n\nThe snippet is pseudo code, not Go.",
+            "code": "list = list plus all values of other"
           },
           {
             "text": "Cutting a slice gave a window on the same values. To get values that are truly separate, you make a new slice and `copy` the values into it. After that, changing one does not touch the other."
@@ -30,29 +30,14 @@
       "exercises": [
         {
           "type": "typing",
-          "id": "append-values",
-          "title": "Append values",
-          "guide": "Add one value, then several, to a slice.",
+          "id": "build-with-append",
+          "title": "Build with append",
+          "guide": "Start from a nil slice and add one value per turn.",
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 6, "guide": "`append` takes a slice and the value to add. It returns the longer slice, so store it back.", "notes": [{"on": "append(nums, 3)", "text": "Returns a new slice, so it is stored again."}], "text": "    nums := []int{1, 2}\n    nums = append(nums, 3)\n    fmt.Println(nums)"},
-            {"mode": "ghost", "line": 9, "guide": "Several values can be added in one call.", "notes": [{"on": "4, 5", "text": "Adds both values in one call."}], "text": "    nums = append(nums, 4, 5)\n    fmt.Println(nums, len(nums))"}
-          ],
-          "output": {
-            "command": "go run main.go",
-            "text": "[1 2 3]\n[1 2 3 4 5] 5"
-          }
-        },
-        {
-          "type": "typing",
-          "id": "build-in-a-loop",
-          "title": "Build in a loop",
-          "guide": "Start from an empty slice and fill it as a loop runs.",
-          "chunks": [
-            {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 6, "guide": "A `nil` slice is a fine place to start. It has no values yet.", "text": "    var squares []int"},
-            {"mode": "ghost", "line": 7, "guide": "Each turn of the loop appends one more value.", "notes": [{"on": "append(squares, i*i)", "text": "Each pass adds one more square to the slice."}], "text": "    for i := 1; i <= 4; i++ {\n        squares = append(squares, i*i)\n    }"},
-            {"mode": "ghost", "line": 10, "guide": "The loop grew the slice from nothing to four values.", "text": "    fmt.Println(squares, len(squares))"}
+            {"mode": "ghost", "line": 6, "guide": "A `nil` slice is a fine start. It has no values yet.", "text": "    var squares []int"},
+            {"mode": "ghost", "line": 7, "guide": "Each turn appends one more value.", "notes": [{"on": "squares = append", "text": "Append returns the longer slice, so it is stored back."}, {"on": "i*i", "text": "Each pass adds one more square."}], "text": "    for i := 1; i <= 4; i++ {\n        squares = append(squares, i*i)\n    }"},
+            {"mode": "ghost", "line": 10, "guide": "The slice ends with four values.", "text": "    fmt.Println(squares, len(squares))"}
           ],
           "output": {
             "command": "go run main.go",
@@ -67,7 +52,7 @@
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
             {"mode": "ghost", "line": 6, "guide": "Two slices of the same type.", "text": "    first := []int{1, 2}\n    second := []int{3, 4}"},
-            {"mode": "ghost", "line": 8, "guide": "Passing `second` alone would add it as one value, which does not fit. `...` after it spreads its values, as in a variadic call.", "notes": [{"on": "second...", "text": "Adds each value of second, one by one."}], "text": "    all := append(first, second...)"},
+            {"mode": "ghost", "line": 8, "guide": "`second` alone would be one value, and it does not fit a slice of ints. `...` after it hands over each of its values.", "notes": [{"on": "second...", "text": "Adds each value of second, one by one."}], "text": "    all := append(first, second...)"},
             {"mode": "ghost", "line": 9, "guide": "The new slice holds all four values.", "text": "    fmt.Println(all)\n    fmt.Println(len(all))"}
           ],
           "output": {
@@ -77,27 +62,11 @@
         },
         {
           "type": "fill-blank",
-          "id": "add-a-task",
-          "title": "Add a task",
-          "guide": "Add a task to the list and store the result, then print how many tasks there are.",
-          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    todo := []string{\"read\"}\n    todo = ___(todo, \"write\")\n    fmt.Println(___(todo), todo)\n}",
-          "gaps": [{"answers": ["append"]}, {"answers": ["len"]}]
-        },
-        {
-          "type": "quiz",
-          "kind": "output",
-          "id": "append-output",
-          "title": "What does it print?",
-          "guide": "Read the code, then pick the output.",
-          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    ids := []int{1}\n    ids = append(ids, 2, 3)\n    ids = append(ids, []int{4, 5}...)\n    fmt.Println(len(ids), ids[3])\n}",
-          "options": [
-            "5 5",
-            "5 4",
-            "4 4",
-            "6 4"
-          ],
-          "answer": 1,
-          "explanation": "The slice grows from 1 value to 3, then to 5 with the spread. Index 3 is the fourth value, 4."
+          "id": "add-the-rest",
+          "title": "Add the rest",
+          "guide": "Add every value of next to done.",
+          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    done := []string{\"read\"}\n    next := []string{\"write\", \"test\"}\n    done = append(done, next___)\n    fmt.Println(done, len(done))\n}",
+          "gaps": [{"answers": ["..."]}]
         },
         {
           "type": "typing",
@@ -115,6 +84,22 @@
             "command": "go run main.go",
             "text": "3 [1 2 3]\n[1 2 3] [99 2 3]\n[1 2]"
           }
+        },
+        {
+          "type": "quiz",
+          "kind": "output",
+          "id": "copy-into-empty",
+          "title": "Copy into nothing",
+          "guide": "Read the code, then pick the output.",
+          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    src := []int{1, 2, 3}\n    var dst []int\n    n := copy(dst, src)\n    fmt.Println(n, dst)\n}",
+          "options": [
+            "3 [1 2 3]",
+            "3 []",
+            "0 []",
+            "0 [1 2 3]"
+          ],
+          "answer": 2,
+          "explanation": "`copy` moves at most len(dst) values. `dst` has length 0, so nothing is copied and `copy` returns 0."
         }
       ]
     },
@@ -128,6 +113,9 @@
           },
           {
             "text": "Calling `append` and dropping the result is not even allowed: Go reports that its value is not used. The result is the whole point of the call."
+          },
+          {
+            "text": "A parameter written `...int` takes any number of ints, none included. Inside the function it is a slice. To pass a slice to it, put `...` after the slice, as with `append`."
           }
         ]
       },
@@ -149,26 +137,18 @@
         },
         {
           "type": "typing",
-          "id": "return-the-longer-slice",
-          "title": "Return the longer slice",
-          "guide": "Fix the function: give the longer slice back.",
+          "id": "append-the-extras",
+          "title": "Append the extras",
+          "guide": "Pass extra values on to append.",
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n"},
-            {"mode": "ghost", "line": 5, "guide": "Return what `append` gives back.", "text": "func addNine(scores []int) []int {\n    return append(scores, 9)\n}\n"},
-            {"mode": "ghost", "line": 8, "guide": "The caller stores the result each time.", "text": "func main() {\n    scores := []int{1, 2}\n    scores = addNine(scores)\n    scores = addNine(scores)\n    fmt.Println(scores)\n}"}
+            {"mode": "ghost", "line": 5, "guide": "`more` is a slice inside, so `...` hands its values to `append`.", "notes": [{"on": "...int", "text": "Takes any number of ints, and inside they form a slice."}, {"on": "more...", "text": "Adds every extra value to list."}], "text": "func addAll(list []int, more ...int) []int {\n    return append(list, more...)\n}\n"},
+            {"mode": "ghost", "line": 8, "guide": "Call it with extra values, and with none.", "text": "func main() {\n    scores := []int{1, 2}\n    scores = addAll(scores, 3, 4)\n    fmt.Println(scores)\n    scores = addAll(scores)\n    fmt.Println(scores)\n}"}
           ],
           "output": {
             "command": "go run main.go",
-            "text": "[1 2 9 9]"
+            "text": "[1 2 3 4]\n[1 2 3 4]"
           }
-        },
-        {
-          "type": "fill-blank",
-          "id": "add-and-store",
-          "title": "Return and store",
-          "guide": "Finish the function so the caller gets the longer slice, then call it and keep the result.",
-          "code": "package main\n\nimport \"fmt\"\n\nfunc add(scores []int, score int) []int {\n    ___ append(scores, score)\n}\n\nfunc main() {\n    scores := []int{1}\n    scores = ___(scores, 2)\n    fmt.Println(scores)\n}",
-          "gaps": [{"answers": ["return"]}, {"answers": ["add"]}]
         },
         {
           "type": "quiz",
@@ -213,7 +193,7 @@
             "code": "before = list up to the index\nafter = list past the index\nlist = before plus after"
           },
           {
-            "text": "Both parts live in the same storage, so closing the gap moves values inside it. Anyone holding the old slice sees the moved values too. Why they share storage comes in the Slice capacity module.\n\nInserting is the reverse: make room at the end, move the tail one place right, then write the new value."
+            "text": "Both parts live in the same storage, so closing the gap moves values inside it. Anyone holding the old slice sees the moved values too.\n\nInserting is the reverse: make room at the end, move the tail one place right, then write the new value."
           }
         ]
       },
@@ -241,7 +221,7 @@
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
             {"mode": "ghost", "line": 6, "guide": "Remove index 1 from `a` and keep the result in `b`.", "notes": [{"on": "append(a[:1]", "text": "Writes into a's own memory, so a changes too."}], "text": "    a := []int{1, 2, 3, 4, 5}\n    b := append(a[:1], a[2:]...)"},
-            {"mode": "ghost", "line": 8, "guide": "`b` is right. But the values moved inside the shared storage, so `a` shows them, with its last value left over. Why the storage is shared comes in the Slice capacity module.", "text": "    fmt.Println(b)\n    fmt.Println(a)"}
+            {"mode": "ghost", "line": 8, "guide": "`b` is right. But the values moved inside the shared storage, so `a` shows them, with its last value left over.", "text": "    fmt.Println(b)\n    fmt.Println(a)"}
           ],
           "output": {
             "command": "go run main.go",
@@ -252,9 +232,9 @@
           "type": "fill-blank",
           "id": "remove-at",
           "title": "Remove by index",
-          "guide": "Finish the function that removes a value, then remove the value 6 by its index.",
-          "code": "package main\n\nimport \"fmt\"\n\nfunc remove(ids []int, i int) []int {\n    return ___(ids[:i], ids[i+1:]...)\n}\n\nfunc main() {\n    ids := []int{5, 6, 7}\n    ids = remove(ids, ___)\n    fmt.Println(ids)\n}",
-          "gaps": [{"answers": ["append"]}, {"answers": ["1"]}]
+          "guide": "Finish the function that removes the value at index i, then print what is left.",
+          "code": "package main\n\nimport \"fmt\"\n\nfunc remove(ids []int, i int) []int {\n    return ___(ids[:___], ids[i+1:]...)\n}\n\nfunc main() {\n    ids := []int{5, 6, 7}\n    ids = remove(ids, 1)\n    fmt.Println(ids)\n}",
+          "gaps": [{"answers": ["append"]}, {"answers": ["i"]}]
         },
         {
           "type": "typing",
@@ -276,18 +256,18 @@
         {
           "type": "quiz",
           "kind": "output",
-          "id": "remove-and-alias",
+          "id": "remove-not-stored",
           "title": "What does it print?",
           "guide": "Read the code, then pick the output.",
-          "code": "package main\n\nimport \"fmt\"\nfunc main() {\n    s := []int{1, 2, 3, 4}\n    t := s\n    s = append(s[:1], s[2:]...)\n    fmt.Println(s, t)\n}",
+          "code": "package main\n\nimport \"fmt\"\n\nfunc remove(ids []int, i int) []int {\n    return append(ids[:i], ids[i+1:]...)\n}\n\nfunc main() {\n    ids := []int{5, 6, 7}\n    remove(ids, 1)\n    fmt.Println(ids)\n}",
           "options": [
-            "[1 3 4] [1 2 3 4]",
-            "[1 3 4] [1 3 4]",
-            "[1 3 4] [1 3 4 4]",
-            "[1 3 4 4] [1 3 4 4]"
+            "[5 6 7]",
+            "[5 7 7]",
+            "[5 7]",
+            "[5 6]"
           ],
-          "answer": 2,
-          "explanation": "Removing moves 3 and 4 one place left in the shared values. `s` is 3 long, but `t` still has length 4 and shows the leftover 4 at the end."
+          "answer": 1,
+          "explanation": "The result was dropped, but `append` already moved 7 into index 1 of the shared values. `ids` keeps its length 3, so it shows `[5 7 7]`."
         }
       ]
     }
