@@ -26,74 +26,33 @@
         {
           "type": "typing",
           "id": "stack-push-pop",
-          "title": "A stack",
-          "guide": "Push values to a slice and pop them.",
+          "title": "A stack and a queue",
+          "guide": "Push and pop at the end, then take from the front.",
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 6, "guide": "A stack takes values at the end. Pushing is an `append`.", "text": "    var stack []string\n    stack = append(stack, \"a\")\n    stack = append(stack, \"b\")\n    stack = append(stack, \"c\")\n    fmt.Println(stack)"},
-            {"mode": "ghost", "line": 11, "guide": "Popping reads the last value, then cuts it off.", "notes": [{"on": "stack[:len(stack)-1]", "text": "Everything except the last value."}], "text": "    top := stack[len(stack)-1]\n    stack = stack[:len(stack)-1]\n    fmt.Println(top, stack)"},
-            {"mode": "ghost", "line": 14, "guide": "The next push takes the place of the popped value.", "text": "    stack = append(stack, \"d\")\n    fmt.Println(stack, len(stack))"}
+            {"mode": "ghost", "line": 6, "guide": "Pushing is an append.", "text": "    items := []string{\"a\", \"b\"}\n    items = append(items, \"c\")\n    fmt.Println(items)\n"},
+            {"mode": "ghost", "line": 9, "guide": "Pop from the end: read the last value, then cut it off.", "text": "    top := items[len(items)-1]\n    items = items[:len(items)-1]\n    fmt.Println(top, items)\n"},
+            {"mode": "ghost", "line": 12, "guide": "A queue takes from the front: the same cut from the other side.", "text": "    front := items[0]\n    items = items[1:]\n    fmt.Println(front, items)"}
           ],
           "output": {
             "command": "go run main.go",
-            "text": "[a b c]\nc [a b]\n[a b d] 3"
+            "text": "[a b c]\nc [a b]\na [b]"
           }
         },
         {
           "type": "typing",
-          "id": "stack-functions",
-          "title": "Push and pop functions",
-          "guide": "Wrap the stack operations in two functions.",
+          "id": "guarded-pop",
+          "title": "A guarded pop",
+          "guide": "Pop from a stack that may be empty.",
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n"},
-            {"mode": "ghost", "line": 5, "guide": "Push returns the longer stack.", "text": "func push(stack []int, value int) []int {\n    return append(stack, value)\n}\n"},
-            {"mode": "ghost", "line": 8, "guide": "Pop returns two things: the shorter stack and the value taken.", "text": "func pop(stack []int) ([]int, int) {\n    last := len(stack) - 1\n    return stack[:last], stack[last]\n}\n"},
-            {"mode": "ghost", "line": 12, "guide": "Both results are stored. Popping the last value leaves an empty slice.", "notes": [{"on": "stack, value := pop(stack)", "text": "Allowed: value is new, and stack is reused."}], "text": "func main() {\n    var stack []int\n    stack = push(stack, 1)\n    stack = push(stack, 2)\n    stack, value := pop(stack)\n    fmt.Println(value, stack)\n    stack, value = pop(stack)\n    fmt.Println(value, stack, len(stack))\n}"}
+            {"mode": "ghost", "line": 5, "guide": "Pop returns the shorter stack, the value and whether there was one.", "notes": [{"on": "if len(stack) == 0 {", "text": "Without this guard, an empty stack panics."}], "text": "func pop(stack []int) ([]int, int, bool) {\n    if len(stack) == 0 {\n        return stack, 0, false\n    }\n\n    last := len(stack) - 1\n    return stack[:last], stack[last], true\n}\n"},
+            {"mode": "ghost", "line": 13, "guide": "The second pop finds the stack empty, and the guard stops it from panicking.", "notes": [{"on": "stack, value, ok := pop(stack)", "text": "Stack is reused, value and ok are new."}], "text": "func main() {\n    stack := []int{1}\n\n    stack, value, ok := pop(stack)\n    fmt.Println(value, ok, len(stack))\n\n    stack, value, ok = pop(stack)\n    fmt.Println(value, ok, len(stack))\n}"}
           ],
           "output": {
             "command": "go run main.go",
-            "text": "2 [1]\n1 [] 0"
+            "text": "1 true 0\n0 false 0"
           }
-        },
-        {
-          "type": "fill-blank",
-          "id": "push-and-peek",
-          "title": "Push and peek",
-          "guide": "Push a value onto the stack, then read its top value.",
-          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    stack := []int{7, 8}\n    stack = ___(stack, 9)\n    top := stack[___(stack)-1]\n    fmt.Println(top, stack)\n}",
-          "gaps": [{"answers": ["append"]}, {"answers": ["len"]}]
-        },
-        {
-          "type": "typing",
-          "id": "queue-line",
-          "title": "A queue",
-          "guide": "Add values at the end and take them from the front.",
-          "chunks": [
-            {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 6, "guide": "A queue takes values at the end, like a stack.", "text": "    queue := []string{\"a\", \"b\"}\n    queue = append(queue, \"c\")\n    fmt.Println(queue)"},
-            {"mode": "ghost", "line": 9, "guide": "It gives values from the front: read index 0, then cut it off.", "text": "    first := queue[0]\n    queue = queue[1:]\n    fmt.Println(first, queue)"},
-            {"mode": "ghost", "line": 12, "guide": "Values keep joining at the end while others leave from the front.", "text": "    queue = append(queue, \"d\")\n    fmt.Println(queue, len(queue))"}
-          ],
-          "output": {
-            "command": "go run main.go",
-            "text": "[a b c]\na [b c]\n[b c d] 3"
-          }
-        },
-        {
-          "type": "quiz",
-          "kind": "output",
-          "id": "stack-then-queue",
-          "title": "What does it print?",
-          "guide": "Read the code, then pick the output.",
-          "code": "package main\n\nimport \"fmt\"\nfunc main() {\n    items := []int{1, 2, 3}\n    items = items[:len(items)-1]\n    items = append(items, 4)\n    items = items[1:]\n    fmt.Println(items, len(items))\n}",
-          "options": [
-            "[2 3 4] 3",
-            "[1 2 4] 3",
-            "[2 4] 3",
-            "[2 4] 2"
-          ],
-          "answer": 3,
-          "explanation": "Cutting the end leaves [1 2], the append makes it [1 2 4], and cutting the front leaves [2 4], which has 2 values."
         }
       ]
     },
@@ -117,7 +76,7 @@
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
             {"mode": "ghost", "line": 6, "guide": "Start from an empty piece of the same slice.", "notes": [{"on": "nums[:0]", "text": "Empty, but it reuses the memory of nums."}], "text": "    nums := []int{1, 2, 3, 4, 5, 6}\n    kept := nums[:0]"},
             {"mode": "ghost", "line": 8, "guide": "Each kept value is appended into the space the loop already passed.", "text": "    for _, n := range nums {\n        if n%2 == 0 {\n            kept = append(kept, n)\n        }\n    }"},
-            {"mode": "ghost", "line": 13, "guide": "No new storage was needed, but the original was written over on the way. Why the storage is shared comes in the Slice capacity module.", "text": "    fmt.Println(kept)\n    fmt.Println(nums)"}
+            {"mode": "ghost", "line": 13, "guide": "No new storage was needed, but the original was written over on the way.", "text": "    fmt.Println(kept)\n    fmt.Println(nums)"}
           ],
           "output": {
             "command": "go run main.go",
@@ -142,18 +101,18 @@
         },
         {
           "type": "typing",
-          "id": "build-rows",
-          "title": "Build rows",
-          "guide": "Build a grid by appending rows.",
+          "id": "rows-that-share",
+          "title": "Rows that share",
+          "guide": "Build a grid from a reused row, and see the trap.",
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 6, "guide": "A slice of rows, empty for now.", "text": "    var grid [][]int"},
-            {"mode": "ghost", "line": 7, "guide": "Build each row with `append`, then append the row to the grid.", "text": "    for r := 1; r <= 3; r++ {\n        var row []int\n        for c := 1; c <= 3; c++ {\n            row = append(row, r*c)\n        }\n        grid = append(grid, row)\n    }"},
-            {"mode": "ghost", "line": 14, "guide": "A grid of three rows of three values.", "text": "    fmt.Println(grid)\n    fmt.Println(len(grid), len(grid[2]))"}
+            {"mode": "ghost", "line": 6, "guide": "Two grids and one row buffer that is reused.", "text": "    var shared [][]int\n    var copies [][]int\n    var row []int\n"},
+            {"mode": "ghost", "line": 9, "guide": "One grid stores the buffer itself, the other stores a clone of it.", "notes": [{"on": "row = row[:0]", "text": "Empties the row but keeps its memory."}, {"on": "shared = append(shared, row)", "text": "Stores the slice itself, not a copy of its values."}], "text": "    for r := 1; r <= 3; r++ {\n        row = row[:0]\n        for c := 1; c <= 3; c++ {\n            row = append(row, r*c)\n        }\n\n        shared = append(shared, row)\n        own := append([]int(nil), row...)\n        copies = append(copies, own)\n    }\n"},
+            {"mode": "ghost", "line": 19, "guide": "The shared rows all show the last values.", "text": "    fmt.Println(shared)\n    fmt.Println(copies)"}
           ],
           "output": {
             "command": "go run main.go",
-            "text": "[[1 2 3] [2 4 6] [3 6 9]]\n3 3"
+            "text": "[[3 6 9] [3 6 9] [3 6 9]]\n[[1 2 3] [2 4 6] [3 6 9]]"
           }
         },
         {
