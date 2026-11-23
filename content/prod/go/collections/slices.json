@@ -34,14 +34,14 @@
       "exercises": [
         {
           "type": "typing",
-          "id": "slice-literal",
+          "id": "write-a-slice",
           "title": "Write a slice",
-          "guide": "Make a slice with its values and read it.",
+          "guide": "Write a slice and read it by position.",
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 6, "guide": "A slice literal looks like an array literal, but the brackets are empty: no length.", "notes": [{"on": "[]string", "text": "Empty brackets: the length is not fixed."}], "text": "    colors := []string{\"red\", \"green\", \"blue\"}\n    fmt.Println(colors)"},
-            {"mode": "ghost", "line": 8, "guide": "Indexes and `len` work as they did on arrays.", "text": "    fmt.Println(colors[1], len(colors))"},
-            {"mode": "ghost", "line": 9, "guide": "A position can be replaced the same way.", "text": "    colors[0] = \"pink\"\n    fmt.Println(colors)"}
+            {"mode": "ghost", "line": 6, "guide": "A slice literal looks like an array literal, but the brackets are empty: no length.", "notes": [{"on": "[]string", "text": "Empty brackets: the length is not part of the type."}], "text": "    colors := []string{\n        \"red\",\n        \"green\",\n        \"blue\",\n    }\n"},
+            {"mode": "ghost", "line": 12, "guide": "Indexes and `len` work as they did on arrays.", "text": "    fmt.Println(colors)\n    fmt.Println(colors[1], len(colors))\n"},
+            {"mode": "ghost", "line": 15, "guide": "Assigning to an index changes the value in place.", "text": "    colors[0] = \"pink\"\n    fmt.Println(colors)"}
           ],
           "output": {
             "command": "go run main.go",
@@ -51,16 +51,16 @@
         {
           "type": "typing",
           "id": "nil-and-make",
-          "title": "Empty and made slices",
-          "guide": "Declare a slice with no values, then make one with room for values.",
+          "title": "Slices from make",
+          "guide": "Make slices with room for values.",
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 6, "guide": "A slice declared without values is `nil`. It has length 0 and can be compared with `nil`.", "notes": [{"on": "== nil", "text": "True while the slice has never been given a list."}], "text": "    var names []string\n    fmt.Println(names == nil, len(names))"},
-            {"mode": "ghost", "line": 8, "guide": "`make` builds a slice of a given length. Every position starts at the zero value.", "notes": [{"on": "make(", "text": "Creates the slice with 3 zeroed positions."}, {"on": "[]int, 3", "text": "The type of the values, then how many positions."}], "text": "    scores := make([]int, 3)\n    scores[1] = 8\n    fmt.Println(scores, scores == nil)"}
+            {"mode": "ghost", "line": 6, "guide": "`make` builds a slice of a given length. Every position starts at the zero value.", "notes": [{"on": "make(", "text": "Creates the slice with 3 zeroed positions."}, {"on": "[]int, 3", "text": "The type of the values, then how many positions."}], "text": "    scores := make([]int, 3)\n    scores[1] = 8\n    fmt.Println(scores, len(scores))\n"},
+            {"mode": "ghost", "line": 9, "guide": "The zero value follows the type.", "text": "    flags := make([]bool, 2)\n    fmt.Println(flags)"}
           ],
           "output": {
             "command": "go run main.go",
-            "text": "true 0\n[0 8 0] false"
+            "text": "[0 8 0] 3\n[false false]"
           }
         },
         {
@@ -68,23 +68,8 @@
           "id": "make-a-slice",
           "title": "Make a slice",
           "guide": "Build a slice of 4 ints, set the first one, then print its length and its values.",
-          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    ages := ___([]int, 4)\n    ages[0] = 30\n    fmt.Println(___(ages), ages)\n}",
-          "gaps": [{"answers": ["make"]}, {"answers": ["len"]}]
-        },
-        {
-          "type": "typing",
-          "id": "fill-by-index",
-          "title": "Fill it by index",
-          "guide": "Make a slice, then set each position. `append` comes in `append-and-copy`, capacity in `slice-capacity`.",
-          "chunks": [
-            {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 6, "guide": "Make room for 4 prices, all zero for now.", "notes": [{"on": "make(", "text": "Builds the slice with 4 positions, ready to fill."}], "text": "    prices := make([]int, 4)\n    fmt.Println(prices)"},
-            {"mode": "ghost", "line": 8, "guide": "Set every position from its index.", "notes": [{"on": "range prices", "text": "With one name, it gives only the positions."}], "text": "    for i := range prices {\n        prices[i] = (i + 1) * 5\n    }\n    fmt.Println(prices)"}
-          ],
-          "output": {
-            "command": "go run main.go",
-            "text": "[0 0 0 0]\n[5 10 15 20]"
-          }
+          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    ages := ___([]int, 4)\n    ages[0] = 30\n    fmt.Println(len(ages), ages)\n}",
+          "gaps": [{"answers": ["make"]}]
         },
         {
           "type": "typing",
@@ -93,7 +78,7 @@
           "guide": "Take pieces out of a slice with a colon.",
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 6, "guide": "Five letters to cut from.", "text": "    letters := []string{\"a\", \"b\", \"c\", \"d\", \"e\"}"},
+            {"mode": "ghost", "line": 6, "guide": "Five letters to cut from.", "notes": [{"on": "[]string", "text": "Empty brackets: a slice, not an array."}], "text": "    letters := []string{\"a\", \"b\", \"c\", \"d\", \"e\"}"},
             {"mode": "ghost", "line": 7, "guide": "`[1:3]` starts at index 1 and stops before index 3, so it holds two values.", "notes": [{"on": "1:3", "text": "Index 3 is where it stops, and it is left out."}], "text": "    fmt.Println(letters[1:3])"},
             {"mode": "ghost", "line": 8, "guide": "Leave out the start to begin at 0, or the end to go to the last value.", "notes": [{"on": ":2", "text": "No start: it begins at index 0."}, {"on": "3:", "text": "No end: it goes to the last value."}], "text": "    fmt.Println(letters[:2])\n    fmt.Println(letters[3:])"}
           ],
@@ -115,6 +100,22 @@
           "output": {
             "command": "go run main.go",
             "text": "[99 2]\n[99 2 3 4]"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "cut-an-array",
+          "title": "Cut an array",
+          "guide": "Make a slice from an array and see what it shares.",
+          "chunks": [
+            {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
+            {"mode": "ghost", "line": 6, "guide": "An array of four values.", "text": "    stock := [4]int{\n        8,\n        5,\n        6,\n        2,\n    }\n"},
+            {"mode": "ghost", "line": 13, "guide": "Cutting an array gives a slice that looks at the array, not a copy.", "notes": [{"on": "stock[1:3]", "text": "A slice that looks at the array, with no new values."}], "text": "    window := stock[1:3]\n    window[0] = 50\n    fmt.Println(window, stock)\n"},
+            {"mode": "ghost", "line": 17, "guide": "Leave out both positions to cover every value.", "notes": [{"on": "[:]", "text": "No start and no end: every value."}], "text": "    all := stock[:]\n    fmt.Println(len(all))"}
+          ],
+          "output": {
+            "command": "go run main.go",
+            "text": "[50 6] [8 50 6 2]\n4"
           }
         },
         {
@@ -152,14 +153,14 @@
       "exercises": [
         {
           "type": "typing",
-          "id": "walk-a-slice",
-          "title": "Walk a slice",
-          "guide": "Loop over a slice with its index and value.",
+          "id": "walk-index-and-value",
+          "title": "Index and value",
+          "guide": "Walk a slice with its positions and values.",
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 6, "guide": "Three scores to work with.", "text": "    scores := []int{70, 85, 90}\n    total := 0"},
-            {"mode": "ghost", "line": 8, "guide": "`range` gives the index and the value of every position.", "text": "    for i, score := range scores {\n        total += score\n        fmt.Println(i, score)\n    }"},
-            {"mode": "ghost", "line": 12, "guide": "`len` is the count of values, so it gives the average.", "text": "    fmt.Println(\"average\", total/len(scores))"}
+            {"mode": "ghost", "line": 6, "guide": "Three scores to work with.", "text": "    scores := []int{\n        70,\n        85,\n        90,\n    }\n"},
+            {"mode": "ghost", "line": 12, "guide": "`range` gives the index and the value of every position.", "notes": [{"on": "i, score := range scores", "text": "Two names: the position first, then its value."}], "text": "    total := 0\n    for i, score := range scores {\n        total += score\n        fmt.Println(i, score)\n    }\n"},
+            {"mode": "ghost", "line": 18, "guide": "`len` is the count of values, so it gives the average.", "text": "    fmt.Println(\"average\", total/len(scores))"}
           ],
           "output": {
             "command": "go run main.go",
@@ -182,14 +183,6 @@
           }
         },
         {
-          "type": "fill-blank",
-          "id": "double-in-place",
-          "title": "Double in place",
-          "guide": "Double every price inside the slice, and print the slice.",
-          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    prices := []int{4, 8, 6}\n    for i, p ___ prices {\n        prices[___] = p * 2\n    }\n    fmt.Println(prices)\n}",
-          "gaps": [{"answers": ["range"]}, {"answers": ["i"]}]
-        },
-        {
           "type": "quiz",
           "kind": "output",
           "id": "live-values",
@@ -209,16 +202,16 @@
           "type": "typing",
           "id": "largest-value",
           "title": "Find the largest",
-          "guide": "Find the position of the biggest value.",
+          "guide": "Find the biggest value, skipping the first one.",
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 6, "guide": "`best` holds the index of the biggest value seen so far.", "text": "    temps := []int{18, 24, 21, 19}\n    best := 0"},
-            {"mode": "ghost", "line": 8, "guide": "Compare each value with the best one, and keep its index.", "text": "    for i, temp := range temps {\n        if temp > temps[best] {\n            best = i\n        }\n    }"},
-            {"mode": "ghost", "line": 13, "guide": "The index also gives the value.", "text": "    fmt.Println(best, temps[best])"}
+            {"mode": "ghost", "line": 6, "guide": "Start with the first value as the best.", "text": "    temps := []int{18, 24, 21, 19}\n    best := temps[0]"},
+            {"mode": "ghost", "line": 8, "guide": "A cut skips the first value, which is already the best.", "notes": [{"on": "temps[1:]", "text": "Walks every value except the first."}], "text": "    for _, temp := range temps[1:] {\n        if temp > best {\n            best = temp\n        }\n    }"},
+            {"mode": "ghost", "line": 13, "guide": "Print the largest value.", "text": "    fmt.Println(best)"}
           ],
           "output": {
             "command": "go run main.go",
-            "text": "1 24"
+            "text": "24"
           }
         },
         {
@@ -269,14 +262,6 @@
           }
         },
         {
-          "type": "fill-blank",
-          "id": "zero-the-last",
-          "title": "Zero the last value",
-          "guide": "Zero the last value inside a function, then print the slice in main.",
-          "code": "package main\n\nimport \"fmt\"\n\nfunc zeroLast(scores []int) {\n    scores[___(scores)-1] = 0\n}\n\nfunc main() {\n    scores := []int{5, 6}\n    ___(scores)\n    fmt.Println(scores)\n}",
-          "gaps": [{"answers": ["len"]}, {"answers": ["zeroLast"]}]
-        },
-        {
           "type": "typing",
           "id": "new-slice-inside",
           "title": "A new slice inside",
@@ -298,15 +283,15 @@
           "id": "param-output",
           "title": "What does it print?",
           "guide": "Read the code, then pick the output.",
-          "code": "package main\n\nimport \"fmt\"\n\nfunc change(scores []int) {\n    scores[0] = 9\n    scores = []int{4}\n}\n\nfunc main() {\n    scores := []int{1, 2}\n    change(scores)\n    fmt.Println(scores)\n}",
+          "code": "package main\n\nimport \"fmt\"\n\nfunc change(scores []int) {\n    scores = []int{4}\n    scores[0] = 9\n}\n\nfunc main() {\n    scores := []int{1, 2}\n    change(scores)\n    fmt.Println(scores)\n}",
           "options": [
             "[1 2]",
-            "[4]",
-            "[9 4]",
-            "[9 2]"
+            "[9 2]",
+            "[9]",
+            "[4]"
           ],
-          "answer": 3,
-          "explanation": "`scores[0] = 9` goes through to the caller's values. `scores = []int{4}` only repoints the function's copy, so main still sees [9 2]."
+          "answer": 0,
+          "explanation": "`scores = []int{4}` points the function's copy at a new slice first, so `scores[0] = 9` changes that new one. main still sees its own slice."
         },
         {
           "type": "typing",
@@ -325,17 +310,17 @@
         },
         {
           "type": "typing",
-          "id": "return-a-slice",
-          "title": "Return a slice",
-          "guide": "Build a slice in a function and give it back.",
+          "id": "return-a-cut",
+          "title": "Return a cut",
+          "guide": "Return a piece of a slice and change it.",
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n"},
-            {"mode": "ghost", "line": 5, "guide": "Make the slice, fill it by index and return it. No length in the result type.", "notes": [{"on": "count int) []int", "text": "The function hands back a whole slice."}], "text": "func squares(count int) []int {\n    out := make([]int, count)\n    for i := range out {\n        out[i] = i * i\n    }\n    return out\n}\n"},
-            {"mode": "ghost", "line": 12, "guide": "The caller gets the slice the function made.", "text": "func main() {\n    sq := squares(5)\n    fmt.Println(sq, len(sq))\n}"}
+            {"mode": "ghost", "line": 5, "guide": "A function can return a cut. The piece is still a window on the caller's values.", "notes": [{"on": "scores[:2]", "text": "A window on the caller's values, not a copy."}, {"on": ") []int {", "text": "The result type is a slice, with no length."}], "text": "func head(scores []int) []int {\n    return scores[:2]\n}\n"},
+            {"mode": "ghost", "line": 8, "guide": "Changing the returned piece changes the original too.", "text": "func main() {\n    scores := []int{10, 20, 30}\n    top := head(scores)\n    top[0] = 99\n    fmt.Println(top, scores)\n}"}
           ],
           "output": {
             "command": "go run main.go",
-            "text": "[0 1 4 9 16] 5"
+            "text": "[99 20] [99 20 30]"
           }
         }
       ]
