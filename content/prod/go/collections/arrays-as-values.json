@@ -1,0 +1,178 @@
+{
+  "id": "arrays-as-values",
+  "intro": {
+    "title": "Arrays as values",
+    "slides": [
+      {
+        "text": "In Go an array is a value: assigning or passing it copies every position, and == compares the values. Here you copy, compare, pass and return arrays, and meet two traps: range over an array, and an index past the end."
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "id": "session-1",
+      "intro": {
+        "title": "Copies and compares",
+        "slides": [
+          {
+            "text": "An array behaves like a number: when you assign it or pass it to a function, the whole row is copied. Changing the copy leaves the original alone.\n\nThe snippet is pseudo code, not Go.",
+            "code": "b = copy of a\nchange b at 0\na is untouched"
+          },
+          {
+            "text": "The length is part of the type, so an array of 3 ints and an array of 4 ints are different types. Two arrays of the same type can be compared with `==`."
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "typing",
+          "id": "copy-on-assign",
+          "title": "Assign an array",
+          "guide": "Give an array to a new variable, then change the new one.",
+          "chunks": [
+            {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
+            {"mode": "ghost", "line": 6, "guide": "Assigning an array to another variable copies every value.", "notes": [{"on": "b := a", "text": "Not a link: b gets its own values."}], "text": "    a := [3]int{1, 2, 3}\n    b := a"},
+            {"mode": "ghost", "line": 8, "guide": "Only `b` changes. `a` keeps its values.", "text": "    b[0] = 99\n    fmt.Println(a)\n    fmt.Println(b)"}
+          ],
+          "output": {
+            "command": "go run main.go",
+            "text": "[1 2 3]\n[99 2 3]"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "compare-arrays",
+          "title": "Compare arrays",
+          "guide": "Check whether two arrays hold the same values.",
+          "chunks": [
+            {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
+            {"mode": "ghost", "line": 6, "guide": "Three arrays of the same type. Two hold the same values, in the same order.", "text": "    current := [2]int{1, 2}\n    saved := [2]int{1, 2}\n    swapped := [2]int{2, 1}"},
+            {"mode": "ghost", "line": 9, "guide": "`==` compares the values one by one, in order.", "notes": [{"on": "current == saved", "text": "Arrays are equal when every position matches."}], "text": "    fmt.Println(current == saved)\n    fmt.Println(current == swapped)"}
+          ],
+          "output": {
+            "command": "go run main.go",
+            "text": "true\nfalse"
+          }
+        },
+        {
+          "type": "quiz",
+          "kind": "output",
+          "id": "copy-output",
+          "title": "What does it print?",
+          "guide": "Read the code, then pick the output.",
+          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    a := [3]int{1, 2, 3}\n    b := a\n    a[1] = 5\n    fmt.Println(a == b, b[1])\n}",
+          "options": [
+            "true 5",
+            "true 2",
+            "false 5",
+            "false 2"
+          ],
+          "answer": 3,
+          "explanation": "`b` is a copy, so changing `a` does not reach it. They are no longer equal, and `b[1]` is still 2."
+        },
+        {
+          "type": "quiz",
+          "kind": "output",
+          "id": "range-copy",
+          "title": "What does it print?",
+          "guide": "Read the code, then pick the output.",
+          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    levels := [3]int{1, 2, 3}\n    sum := 0\n    for _, level := range levels {\n        levels[2] = 10\n        sum += level\n    }\n    fmt.Println(sum, levels)\n}",
+          "options": [
+            "13 [1 2 10]",
+            "6 [1 2 3]",
+            "6 [1 2 10]",
+            "13 [1 2 3]"
+          ],
+          "answer": 2,
+          "explanation": "`range` walks a copy of the array, so `level` at the last position is still 3 and the sum is 6. The change reaches `levels` itself."
+        }
+      ]
+    },
+    {
+      "id": "session-2",
+      "intro": {
+        "title": "Arrays and functions",
+        "slides": [
+          {
+            "text": "A function that gets an array works on a copy, so to change the caller's array it gives the changed one back, and the caller stores it.\n\nThe snippet is pseudo code, not Go.",
+            "code": "changed = make_bigger(row)\nrow = changed"
+          },
+          {
+            "text": "One trap waits at the end: what happens with an index past the end of the array."
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "typing",
+          "id": "array-to-function",
+          "title": "Send an array in",
+          "guide": "Pass an array to a function and see what comes back.",
+          "chunks": [
+            {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n"},
+            {"mode": "ghost", "line": 5, "guide": "The parameter type includes the length. The function gets a copy of the array, so it changes only its own.", "notes": [{"on": "[3]int", "text": "Only a [3]int fits here, not a [4]int."}], "text": "func double(prices [3]int) {\n    for i := 0; i < len(prices); i++ {\n        prices[i] *= 2\n    }\n    fmt.Println(\"inside\", prices)\n}\n"},
+            {"mode": "ghost", "line": 11, "guide": "The array in `main` is the same as before the call.", "text": "func main() {\n    prices := [3]int{1, 2, 3}\n    double(prices)\n    fmt.Println(\"outside\", prices)\n}"}
+          ],
+          "output": {
+            "command": "go run main.go",
+            "text": "inside [2 4 6]\noutside [1 2 3]"
+          }
+        },
+        {
+          "type": "fill-blank",
+          "id": "match-the-length",
+          "title": "Match the length",
+          "guide": "Give the parameter the length that matches cart.",
+          "code": "package main\n\nimport \"fmt\"\n\nfunc show(prices [___]int) {\n    fmt.Println(prices)\n}\n\nfunc main() {\n    cart := [...]int{4, 8, 6}\n    show(cart)\n}",
+          "gaps": [{"answers": ["3"]}]
+        },
+        {
+          "type": "typing",
+          "id": "return-the-copy",
+          "title": "Give the array back",
+          "guide": "Return the changed copy and store it.",
+          "chunks": [
+            {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n"},
+            {"mode": "ghost", "line": 5, "guide": "The function returns an array of the same type it receives. `range` with only an index skips the value.", "notes": [{"on": "[3]int {", "text": "The result is an array too."}], "text": "func triple(scores [3]int) [3]int {\n    for i := range scores {\n        scores[i] *= 3\n    }\n    return scores\n}\n"},
+            {"mode": "ghost", "line": 11, "guide": "The caller replaces its array with the one it got back.", "text": "func main() {\n    scores := [3]int{1, 2, 3}\n    scores = triple(scores)\n    fmt.Println(scores)\n}"}
+          ],
+          "output": {
+            "command": "go run main.go",
+            "text": "[3 6 9]"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "store-the-result",
+          "title": "Store the result",
+          "guide": "Call the function, then keep what it returns.",
+          "chunks": [
+            {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n"},
+            {"mode": "ghost", "line": 5, "guide": "Same function as before: it changes its copy and returns it.", "text": "func triple(scores [3]int) [3]int {\n    for i := range scores {\n        scores[i] *= 3\n    }\n    return scores\n}\n"},
+            {"mode": "ghost", "line": 11, "guide": "A call alone throws the returned array away, so scores keeps its values. Assign the result back and scores changes.", "notes": [{"on": "    triple(scores)", "text": "The returned array is dropped here."}, {"on": "scores = triple", "text": "The array that came back replaces scores."}], "text": "func main() {\n    scores := [3]int{1, 2, 3}\n    triple(scores)\n    fmt.Println(scores)\n    scores = triple(scores)\n    fmt.Println(scores)\n}"}
+          ],
+          "output": {
+            "command": "go run main.go",
+            "text": "[1 2 3]\n[3 6 9]"
+          }
+        },
+        {
+          "type": "quiz",
+          "kind": "output",
+          "id": "past-the-end",
+          "title": "What does it print?",
+          "guide": "Read the code, then pick what happens.",
+          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    scores := [3]int{10, 20, 30}\n    for i := 0; i <= len(scores); i++ {\n        fmt.Println(scores[i])\n    }\n}",
+          "options": [
+            "10, 20, 30",
+            "10, 20, 30, then a panic",
+            "10, 20, 30, 0",
+            "A compile error"
+          ],
+          "answer": 1,
+          "explanation": "The last index is 2, so `i <= len(scores)` reaches 3. The index is a variable, so the compiler cannot see it and the program panics when it runs."
+        }
+      ]
+    }
+  ]
+}

@@ -5,8 +5,8 @@
       "name": "Arrays",
       "tier": "basic",
       "modules": [
-        { "id": "arrays", "name": "Arrays", "sessions": 3 },
-        { "id": "arrays-in-functions", "name": "Arrays in functions", "sessions": 1 }
+        { "id": "arrays", "name": "Arrays", "sessions": 1 },
+        { "id": "arrays-as-values", "name": "Arrays as values", "sessions": 2 }
       ]
     },
     {
