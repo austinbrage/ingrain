@@ -15,7 +15,7 @@
         "title": "Nil, empty and cleared",
         "slides": [
           {
-            "text": "A nil slice is a slice with no values behind it. An empty slice has a window of size zero. For most code they act the same: their length is 0 and a loop over them does nothing.\n\nThe snippet is pseudo code, not Go.",
+            "text": "A nil slice is a slice with no values behind it. An empty slice has a window of size zero. For most code they act the same: their length is 0.\n\nThe snippet is pseudo code, not Go.",
             "code": "nil list    -> no window at all\nempty list  -> a window with 0 boxes\nboth have length 0"
           },
           {
@@ -31,8 +31,8 @@
           "guide": "Three ways to get a slice with no values.",
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 6, "guide": "A declared slice, an empty literal and a made one.", "notes": [{"on": "[]int{}", "text": "Empty, but not nil."}, {"on": "make([]int, 0)", "text": "A length of 0 gives an empty slice, not nil."}], "text": "    var a []int\n    b := []int{}\n    c := make([]int, 0)"},
-            {"mode": "ghost", "line": 9, "guide": "All three have length 0, but only the first is nil. They print the same.", "text": "    fmt.Println(len(a), len(b), len(c))\n    fmt.Println(a == nil, b == nil, c == nil)\n    fmt.Println(a, b, c)"}
+            {"mode": "ghost", "line": 6, "guide": "A declared slice, an empty literal and a made one.", "notes": [{"on": "var a []int", "text": "Declared and never set, so it is nil."}, {"on": "[]int{}", "text": "Empty, but not nil."}, {"on": "make([]int, 0)", "text": "A length of 0 gives an empty slice, not nil."}], "text": "    var a []int\n    b := []int{}\n    c := make([]int, 0)"},
+            {"mode": "ghost", "line": 9, "guide": "All three have length 0, but only the first is nil. They print the same.", "notes": [{"on": "len(a)", "text": "A nil slice has length 0, with no error."}, {"on": "a == nil", "text": "Comparing with nil is the one comparison slices allow."}], "text": "    fmt.Println(len(a), len(b), len(c))\n    fmt.Println(a == nil, b == nil, c == nil)\n    fmt.Println(a, b, c)"}
           ],
           "output": {
             "command": "go run main.go",
@@ -55,12 +55,19 @@
           }
         },
         {
-          "type": "fill-blank",
-          "id": "empty-check",
-          "title": "Is it empty",
-          "guide": "Print whether the slice has no values, then whether it is nil.",
-          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    users := []string{}\n    fmt.Println(___(users) == 0)\n    fmt.Println(users ___ nil)\n}",
-          "gaps": [{"answers": ["len"]}, {"answers": ["=="]}]
+          "type": "typing",
+          "id": "len-not-nil",
+          "title": "Length, not nil",
+          "guide": "Return nil from a function and test the result by its length.",
+          "chunks": [
+            {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n"},
+            {"mode": "ghost", "line": 5, "guide": "A function can return nil when it has no values to give.", "notes": [{"on": "return nil", "text": "A nil slice is a valid result: no values."}], "text": "func firstTwo(list []int) []int {\n    if len(list) < 2 {\n        return nil\n    }\n    return list[:2]\n}\n"},
+            {"mode": "ghost", "line": 12, "guide": "The same check says different things for nil and for empty. The length treats both alike.", "notes": [{"on": "len(short) == 0", "text": "True for nil and empty alike, so test this."}], "text": "func main() {\n    short := firstTwo([]int{7})\n    empty := []int{}\n    fmt.Println(short == nil, empty == nil)\n    fmt.Println(len(short) == 0, len(empty) == 0)\n}"}
+          ],
+          "output": {
+            "command": "go run main.go",
+            "text": "true false\ntrue true"
+          }
         },
         {
           "type": "typing",
@@ -78,20 +85,12 @@
           }
         },
         {
-          "type": "quiz",
-          "kind": "output",
-          "id": "clear-output",
-          "title": "What does it print?",
-          "guide": "Read the code, then pick the output.",
-          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    scores := []int{4, 5, 6, 7}\n    part := scores[1:3]\n    clear(part)\n    fmt.Println(len(part), scores)\n}",
-          "options": [
-            "4 [0 0 0 0]",
-            "2 [4 0 0 7]",
-            "2 [4 0]",
-            "0 [4 7]"
-          ],
-          "answer": 1,
-          "explanation": "`part` holds indexes 1 and 2 of `scores`. `clear` zeroes those two values and removes nothing, so `part` keeps length 2 and `scores` shows the zeros."
+          "type": "fill-blank",
+          "id": "clear-gap",
+          "title": "Clear a cut",
+          "guide": "Zero the two middle values in one call.",
+          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    scores := []int{3, 4, 5, 6}\n    ___(scores[1:3])\n    fmt.Println(scores)\n}",
+          "gaps": [{"answers": ["clear"]}]
         }
       ]
     },
@@ -105,7 +104,7 @@
             "code": "list looks at boxes 1, 2, 3, 4\nlist = list from 1\nlist looks at boxes 2, 3, 4"
           },
           {
-            "text": "A cut of a cut counts its indexes from where the first one starts, but it still shares the original values. And two slices cannot be compared with `==`: only a comparison with `nil` is allowed. Comparing values takes a loop."
+            "text": "A cut of a cut counts its indexes from where the first one starts, but it still shares the original values. A cut can be empty, like `s[1:1]`, but it cannot go past the last box behind the slice: that panics when the program runs. And two slices cannot be compared with `==`: only a comparison with `nil` is allowed. Comparing values takes a loop."
           }
         ]
       },
@@ -117,36 +116,13 @@
           "guide": "Shrink a slice from both sides.",
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 6, "guide": "Cut from index 1 and keep the result in the same variable.", "text": "    ids := []int{1, 2, 3, 4, 5}\n    ids = ids[1:]\n    fmt.Println(ids)"},
+            {"mode": "ghost", "line": 6, "guide": "Cut from index 1 and keep the result in the same variable.", "notes": [{"on": "ids = ids[1:]", "text": "Keeps the cut in ids, so the first value is gone."}], "text": "    ids := []int{1, 2, 3, 4, 5}\n    ids = ids[1:]\n    fmt.Println(ids)"},
             {"mode": "ghost", "line": 9, "guide": "Cut up to the last index to drop the last value.", "notes": [{"on": "len(ids)-1", "text": "Stops one before the end, so the last value goes."}], "text": "    ids = ids[:len(ids)-1]\n    fmt.Println(ids, len(ids))"}
           ],
           "output": {
             "command": "go run main.go",
             "text": "[2 3 4 5]\n[2 3 4] 3"
           }
-        },
-        {
-          "type": "typing",
-          "id": "take-from-front",
-          "title": "Take from the front",
-          "guide": "Take values one by one from the front of a slice.",
-          "chunks": [
-            {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 6, "guide": "Read the first value, then drop it from the slice.", "notes": [{"on": "queue = queue[1:]", "text": "Drops the front value from the slice."}], "text": "    queue := []string{\"a\", \"b\", \"c\"}\n    next := queue[0]\n    queue = queue[1:]\n    fmt.Println(next, queue)"},
-            {"mode": "ghost", "line": 10, "guide": "Do it again for the next value.", "text": "    next = queue[0]\n    queue = queue[1:]\n    fmt.Println(next, queue, len(queue))"}
-          ],
-          "output": {
-            "command": "go run main.go",
-            "text": "a [b c]\nb [c] 1"
-          }
-        },
-        {
-          "type": "fill-blank",
-          "id": "take-next",
-          "title": "Take the next job",
-          "guide": "Take the first job and drop it from the slice.",
-          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    jobs := []string{\"x\", \"y\", \"z\"}\n    first := jobs[___]\n    jobs = jobs[___:]\n    fmt.Println(first, ___(jobs))\n}",
-          "gaps": [{"answers": ["0"]}, {"answers": ["1"]}, {"answers": ["len"]}]
         },
         {
           "type": "typing",
@@ -170,13 +146,28 @@
           "guide": "Compare two slices by hand.",
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n"},
-            {"mode": "ghost", "line": 5, "guide": "`==` does not work between two slices. Different lengths are never equal.", "text": "func same(want, got []int) bool {\n    if len(want) != len(got) {\n        return false\n    }\n    return true\n}\n"},
+            {"mode": "ghost", "line": 5, "guide": "`==` does not work between two slices. Different lengths are never equal.", "notes": [{"on": "func same(want, got []int) bool", "text": "Slices have no ==, so the check is written by hand."}], "text": "func same(want, got []int) bool {\n    if len(want) != len(got) {\n        return false\n    }\n    return true\n}\n"},
             {"mode": "ghost", "line": 9, "guide": "Then compare the values position by position.", "text": "    for i := range want {\n        if want[i] != got[i] {\n            return false\n        }\n    }"},
             {"mode": "ghost", "line": 16, "guide": "Same values in the same order are equal.", "text": "func main() {\n    orig := []int{1, 2}\n    dupe := []int{1, 2}\n    rev := []int{2, 1}\n    fmt.Println(same(orig, dupe), same(orig, rev))\n}"}
           ],
           "output": {
             "command": "go run main.go",
             "text": "true false"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "empty-cuts",
+          "title": "Empty cuts",
+          "guide": "Cut a slice into nothing and check the result.",
+          "chunks": [
+            {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
+            {"mode": "ghost", "line": 6, "guide": "A cut may start at the length, or have the same start and end.", "notes": [{"on": "ids[3:]", "text": "Starting at the length is allowed: nothing is left."}, {"on": "ids[1:1]", "text": "Same start and end: an empty slice."}], "text": "    ids := []int{1, 2, 3}\n    rest := ids[3:]\n    gap := ids[1:1]"},
+            {"mode": "ghost", "line": 9, "guide": "Both are empty, and neither is nil.", "text": "    fmt.Println(rest, gap, len(rest), len(gap))\n    fmt.Println(rest == nil, gap == nil)"}
+          ],
+          "output": {
+            "command": "go run main.go",
+            "text": "[] [] 0 0\nfalse false"
           }
         },
         {
@@ -197,19 +188,35 @@
         },
         {
           "type": "quiz",
-          "kind": "compiler",
-          "id": "slices-and-equals",
-          "title": "Why does it not compile?",
-          "guide": "Read the message, then pick the cause.",
-          "code": "./main.go:9:14: invalid operation: a == b\n(slice can only be compared to nil)",
+          "kind": "output",
+          "id": "cut-past-the-end",
+          "title": "A cut past the end",
+          "guide": "Read the code, then pick the output.",
+          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    scores := []int{10, 20, 30}\n    for end := 1; end <= 4; end++ {\n        fmt.Println(scores[1:end])\n    }\n}",
           "options": [
-            "The slices have different lengths",
-            "`==` only works on numbers and strings",
-            "Both slices must be declared with `make`",
-            "Slices can only be compared with nil"
+            "[] [20] [20 30], then a panic",
+            "[20] [20 30] [20 30] [20 30]",
+            "A panic on the first line",
+            "[] [20] [20 30] [20 30 0]"
+          ],
+          "answer": 0,
+          "explanation": "A cut can be empty: `1:1` prints `[]`. But its end cannot go past the last value behind the slice, so `1:4` panics when it runs."
+        },
+        {
+          "type": "quiz",
+          "kind": "output",
+          "id": "nil-after-cut",
+          "title": "Nil after a cut",
+          "guide": "Read the code, then pick the output.",
+          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    var a []int\n    b := a[:0]\n    all := []int{1, 2, 3}\n    c := all[:0]\n    fmt.Println(b == nil, c == nil, len(c))\n}",
+          "options": [
+            "false true 0",
+            "true true 0",
+            "false false 0",
+            "true false 0"
           ],
           "answer": 3,
-          "explanation": "Slices have no `==` between them: the only comparison allowed is with `nil`. To compare values, loop over them."
+          "explanation": "Cutting a nil slice gives nil. Cutting a slice that has values gives an empty slice that is not nil, even with length 0."
         }
       ]
     }
