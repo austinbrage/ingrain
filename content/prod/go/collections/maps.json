@@ -8,7 +8,7 @@
         "code": "prices\n    \"tea\" -> 3\n    \"milk\" -> 2\nprice of \"tea\" is 3"
       },
       {
-        "text": "In this module you will create maps, add and change entries, look up a key that is not there, and remove entries. Then you will see nil maps and what happens when a map is shared with a function. Key and value types come in the next module, and ways of using maps to solve problems after it."
+        "text": "In this module you will create maps, add and change entries, look up a key that is not there, and remove entries. Then you will see nil maps and what happens when a map is shared with a function."
       }
     ]
   },
@@ -26,7 +26,7 @@
             "text": "A map has no order and no positions. A key appears at most once, and writing to a key that exists replaces its value. Printing a map with `fmt` lists the entries sorted by key, so the output is always the same."
           },
           {
-            "text": "`make` is the built-in you already used for slices. For a map, it gives an empty map that is ready to write to. A map that is only declared is **nil**, and writing to it fails: session 2 explains it.\n\nThe snippet is pseudo code, not Go.",
+            "text": "`make` is the built-in you already used for slices. For a map, it gives an empty map that is ready to write to. A map that is only declared is **nil**, and writing to it fails.\n\nThe snippet is pseudo code, not Go.",
             "code": "stock = make(map from text to number)\nstock is empty and ready\nstock[key] = value  -> adds an entry"
           }
         ]
@@ -71,12 +71,12 @@
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
             {"mode": "ghost", "line": 6, "guide": "A literal with no entries is an empty map, the same as `make`.", "notes": [{"on": "int{}", "text": "Braces with no pairs: an empty map."}, {"on": "make(", "text": "Same result as the empty literal."}], "text": "    orders := map[string]int{}\n    refunds := make(map[string]int)"},
-            {"mode": "ghost", "line": 8, "guide": "Both are empty and neither is nil.", "text": "    fmt.Println(orders, refunds)\n    fmt.Println(len(orders), orders == nil, refunds == nil)"},
+            {"mode": "ghost", "line": 8, "guide": "Both are empty and neither is nil.", "notes": [{"on": "orders == nil", "text": "Made maps are never nil, even when empty."}], "text": "    fmt.Println(orders, refunds)\n    fmt.Println(orders == nil, refunds == nil)"},
             {"mode": "ghost", "line": 10, "guide": "Both accept writes right away.", "text": "    orders[\"tea\"] = 3\n    refunds[\"tea\"] = 1\n    fmt.Println(orders, refunds)"}
           ],
           "output": {
             "command": "go run main.go",
-            "text": "map[] map[]\n0 false false\nmap[tea:3] map[tea:1]"
+            "text": "map[] map[]\nfalse false\nmap[tea:3] map[tea:1]"
           }
         },
         {
@@ -96,7 +96,7 @@
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
             {"mode": "ghost", "line": 6, "guide": "A map with one entry, and a lookup of that entry.", "text": "    votes := map[string]int{\"red\": 3}\n    fmt.Println(votes[\"red\"])"},
             {"mode": "ghost", "line": 8, "guide": "A key that is not there gives the zero value of the value type, with no error. The lookup does not add the key.", "notes": [{"on": "votes[\"blue\"]", "text": "No entry, so this is the zero value."}], "text": "    fmt.Println(votes[\"blue\"], len(votes))"},
-            {"mode": "ghost", "line": 9, "guide": "Because a missing key reads as 0, `++` works on a new key and creates it.", "text": "    votes[\"blue\"]++\n    fmt.Println(votes[\"blue\"], len(votes))"}
+            {"mode": "ghost", "line": 9, "guide": "Because a missing key reads as 0, `++` works on a new key and creates it.", "notes": [{"on": "votes[\"blue\"]++", "text": "A new key starts at zero, so this makes it 1."}], "text": "    votes[\"blue\"]++\n    fmt.Println(votes[\"blue\"], len(votes))"}
           ],
           "output": {
             "command": "go run main.go",
@@ -188,9 +188,9 @@
           "type": "fill-blank",
           "id": "ready-to-write",
           "title": "Ready to write",
-          "guide": "Make the map only when it is still nil, then print how many entries it has.",
-          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    var seats map[string]int\n    if seats == ___ {\n        seats = ___(map[string]int)\n    }\n    seats[\"A1\"] = 1\n    fmt.Println(___(seats))\n}",
-          "gaps": [{"answers": ["nil"]}, {"answers": ["make"]}, {"answers": ["len"]}]
+          "guide": "Make the map only when it is still nil, write one seat, remove it, then print how many entries are left.",
+          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    var seats map[string]int\n    if seats == ___ {\n        seats = ___(map[string]int)\n    }\n    seats[\"A1\"] = 1\n    ___(seats, \"A1\")\n    fmt.Println(len(seats))\n}",
+          "gaps": [{"answers": ["nil"]}, {"answers": ["make"]}, {"answers": ["delete"]}]
         },
         {
           "type": "quiz",
@@ -207,22 +207,6 @@
           ],
           "answer": 2,
           "explanation": "The program compiles. The read of a nil map gives 0, and the write panics when it runs, so the second print never happens."
-        },
-        {
-          "type": "quiz",
-          "kind": "output",
-          "id": "nil-or-empty-map",
-          "title": "What does it print?",
-          "guide": "Read the code, then pick the output.",
-          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    var unset map[string]int\n    literal := map[string]int{}\n    made := make(map[string]int)\n    literal[\"x\"] = 1\n    made[\"y\"]++\n    fmt.Println(unset == nil, literal == nil,\n        len(unset), len(literal), len(made))\n}",
-          "options": [
-            "true true 0 1 1",
-            "true false 0 1 1",
-            "false false 0 1 1",
-            "true false 0 0 0"
-          ],
-          "answer": 1,
-          "explanation": "Only `unset` was never made, so only `unset` is nil. All three have a `len` and the two made maps took one entry each."
         }
       ]
     },
@@ -275,10 +259,10 @@
         {
           "type": "fill-blank",
           "id": "raise-the-price",
-          "title": "Raise the price",
-          "guide": "Write a function that takes a map and raises a price, call it from main, then print the price and the number of entries.",
-          "code": "package main\n\nimport \"fmt\"\n\nfunc raise(prices ___[string]int) {\n    prices[\"tea\"] = 5\n}\n\nfunc main() {\n    prices := map[string]int{\"tea\": 3}\n    ___(prices)\n    fmt.Println(prices[\"tea\"], ___(prices))\n}",
-          "gaps": [{"answers": ["map"]}, {"answers": ["raise"]}, {"answers": ["len"]}]
+          "title": "Drop a product",
+          "guide": "Write a function that takes a map and removes one product from the caller's map, then print what is left.",
+          "code": "package main\n\nimport \"fmt\"\n\nfunc drop(prices ___[string]int) {\n    ___(prices, \"milk\")\n}\n\nfunc main() {\n    prices := map[string]int{\"tea\": 3, \"milk\": 2}\n    drop(prices)\n    fmt.Println(prices)\n}",
+          "gaps": [{"answers": ["map"]}, {"answers": ["delete"]}]
         },
         {
           "type": "typing",
@@ -288,8 +272,8 @@
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n"},
             {"mode": "ghost", "line": 5, "guide": "Setting an entry changes the caller's map.", "text": "func reset(stock map[string]int) {\n    stock[\"a\"] = 100\n}\n"},
-            {"mode": "ghost", "line": 7, "guide": "A new map only moves this function's own copy of the variable. The caller keeps its map.", "notes": [{"on": "stock = map", "text": "The caller never sees this assignment."}], "text": "    stock = map[string]int{\"a\": 1, \"b\": 2}\n    stock[\"b\"] = 200\n    fmt.Println(\"inside\", stock)"},
-            {"mode": "ghost", "line": 11, "guide": "The caller's map kept only the first change.", "text": "func main() {\n    stock := map[string]int{\"a\": 5}\n    reset(stock)\n    fmt.Println(\"outside\", stock)\n}"}
+            {"mode": "ghost", "line": 7, "guide": "A new map only moves this function's own copy of the variable. The caller keeps its map.", "notes": [{"on": "stock = map", "text": "The caller never sees this assignment."}], "text": "    stock = map[string]int{\n        \"a\": 1,\n        \"b\": 2,\n    }\n    stock[\"b\"] = 200\n    fmt.Println(\"inside\", stock)"},
+            {"mode": "ghost", "line": 14, "guide": "The caller's map kept only the first change.", "text": "func main() {\n    stock := map[string]int{\"a\": 5}\n    reset(stock)\n    fmt.Println(\"outside\", stock)\n}"}
           ],
           "output": {
             "command": "go run main.go",
@@ -303,9 +287,9 @@
           "guide": "Build an independent map from another one.",
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 6, "guide": "The new map starts empty and has its own entries.", "text": "    src := map[string]int{\"a\": 1, \"b\": 2, \"c\": 3}\n    dst := make(map[string]int)"},
-            {"mode": "ghost", "line": 8, "guide": "Copy the entries of the keys you want, one at a time.", "notes": [{"on": "[]string{\"a\", \"c\"}", "text": "Only these keys get copied."}], "text": "    for _, key := range []string{\"a\", \"c\"} {\n        dst[key] = src[key]\n    }"},
-            {"mode": "ghost", "line": 11, "guide": "Changing the copy leaves the original alone.", "text": "    dst[\"a\"] = 10\n    fmt.Println(src, dst)"}
+            {"mode": "ghost", "line": 6, "guide": "The new map starts empty and has its own entries.", "text": "    src := map[string]int{\n        \"a\": 1,\n        \"b\": 2,\n        \"c\": 3,\n    }\n    dst := make(map[string]int)"},
+            {"mode": "ghost", "line": 12, "guide": "Copy the entries of the keys you want, one at a time.", "notes": [{"on": "[]string{\"a\", \"c\"}", "text": "Only these keys get copied."}], "text": "    for _, key := range []string{\"a\", \"c\"} {\n        dst[key] = src[key]\n    }"},
+            {"mode": "ghost", "line": 15, "guide": "Changing the copy leaves the original alone.", "text": "    dst[\"a\"] = 10\n    fmt.Println(src, dst)"}
           ],
           "output": {
             "command": "go run main.go",
