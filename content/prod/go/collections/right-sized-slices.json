@@ -100,12 +100,11 @@
           "guide": "Make the slice longer without append.",
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 6, "guide": "Empty, with room for 4. A cut can show 2 of those places.", "text": "    buf := make([]int, 0, 4)\n    buf = buf[:2]\n    buf[0] = 1\n    buf[1] = 2\n    fmt.Println(buf, len(buf), cap(buf))"},
-            {"mode": "ghost", "line": 11, "guide": "Cutting up to the capacity shows the rest of the room, still zero.", "notes": [{"on": "buf[:cap(buf)]", "text": "Stretches the length to use all the room."}], "text": "    buf = buf[:cap(buf)]\n    fmt.Println(buf)"}
+            {"mode": "ghost", "line": 6, "guide": "Empty, with room for 4. A cut can show 2 of those places.", "notes": [{"on": "buf[:2]", "text": "Shows 2 of the 4 places of room, with no append."}], "text": "    buf := make([]int, 0, 4)\n    buf = buf[:2]\n    buf[0] = 1\n    buf[1] = 2\n    fmt.Println(buf, len(buf), cap(buf))"}
           ],
           "output": {
             "command": "go run main.go",
-            "text": "[1 2] 2 4\n[1 2 0 0]"
+            "text": "[1 2] 2 4"
           }
         }
       ]
@@ -157,22 +156,6 @@
           }
         },
         {
-          "type": "quiz",
-          "kind": "output",
-          "id": "full-then-change",
-          "title": "What does it print?",
-          "guide": "Read the code, then pick the output.",
-          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    full := make([]int, 2, 2)\n    grown := append(full, 1)\n    full[0] = 7\n    fmt.Println(grown[0], cap(full))\n}",
-          "options": [
-            "7 2",
-            "0 2",
-            "7 3",
-            "0 3"
-          ],
-          "answer": 1,
-          "explanation": "`full` is full, so `grown` has its own values and the change to `full` does not reach it. `full` keeps its capacity of 2."
-        },
-        {
           "type": "typing",
           "id": "release-big-slice",
           "title": "Let go of the big slice",
@@ -194,6 +177,22 @@
           "guide": "Make `keep` as long as `part`, and copy the values of `part` into it.",
           "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    big := make([]int, 50)\n    part := big[:3]\n    keep := make([]int, ___(part))\n    ___(keep, part)\n    fmt.Println(cap(part), cap(keep))\n}",
           "gaps": [{"answers": ["len"]}, {"answers": ["copy"]}]
+        },
+        {
+          "type": "quiz",
+          "kind": "output",
+          "id": "copy-into-room",
+          "title": "What does it print?",
+          "guide": "Read the code, then pick the output.",
+          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    part := []int{4, 5, 6}\n    keep := make([]int, 0, len(part))\n    copy(keep, part)\n    fmt.Println(keep, len(keep), cap(keep))\n}",
+          "options": [
+            "[4 5 6] 3 3",
+            "[] 0 3",
+            "[] 0 0",
+            "[4 5 6] 0 3"
+          ],
+          "answer": 1,
+          "explanation": "`copy` moves at most len(dst) values. `keep` has room for 3 but length 0, so nothing is copied and it stays empty."
         },
         {
           "type": "typing",
