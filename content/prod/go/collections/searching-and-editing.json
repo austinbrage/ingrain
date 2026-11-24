@@ -26,23 +26,6 @@
       "exercises": [
         {
           "type": "typing",
-          "id": "binary-search",
-          "title": "Binary search",
-          "guide": "Find a value in a sorted slice, or where it would go.",
-          "chunks": [
-            {"mode": "auto", "line": 1, "text": "package main\n\nimport (\n    \"fmt\"\n    \"slices\"\n)\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 9, "guide": "A sorted slice. `BinarySearch` only works on sorted data. The imports are already in the file.", "text": "    ids := []int{10, 20, 30, 40}"},
-            {"mode": "ghost", "line": 10, "guide": "`slices.BinarySearch` returns the position and whether the value is there.", "notes": [{"on": "slices.BinarySearch(ids, 30)", "text": "Finds the position and says if it was found."}], "text": "    pos, found := slices.BinarySearch(ids, 30)\n    fmt.Println(pos, found)"},
-            {"mode": "ghost", "line": 12, "guide": "When the value is missing, the position is where it would go to keep the order.", "notes": [{"on": "25", "text": "It would sit between 20 and 30."}], "text": "    pos, found = slices.BinarySearch(ids, 25)\n    fmt.Println(pos, found)"},
-            {"mode": "ghost", "line": 14, "guide": "A value bigger than all of them goes at the end: the position is the length.", "text": "    pos, found = slices.BinarySearch(ids, 99)\n    fmt.Println(pos, found)"}
-          ],
-          "output": {
-            "command": "go run main.go",
-            "text": "2 true\n2 false\n4 false"
-          }
-        },
-        {
-          "type": "typing",
           "id": "index-func",
           "title": "Search with a rule",
           "guide": "Find the first item that fits a rule.",
@@ -65,6 +48,23 @@
           "guide": "Print the position of the first number above 3, then whether there is one.",
           "code": "package main\n\nimport (\n    \"fmt\"\n    \"slices\"\n)\n\nfunc main() {\n    sizes := []int{2, 8, 5}\n    big := func(size int) bool { return size > 3 }\n    fmt.Println(slices.___(sizes, big))\n    fmt.Println(slices.___(sizes, big))\n}",
           "gaps": [{"answers": ["IndexFunc"]}, {"answers": ["ContainsFunc"]}]
+        },
+        {
+          "type": "typing",
+          "id": "binary-search",
+          "title": "Binary search",
+          "guide": "Find a value in a sorted slice, or where it would go.",
+          "chunks": [
+            {"mode": "auto", "line": 1, "text": "package main\n\nimport (\n    \"fmt\"\n    \"slices\"\n)\n\nfunc main() {\n}"},
+            {"mode": "ghost", "line": 9, "guide": "A sorted slice. `BinarySearch` only works on sorted data. The imports are already in the file.", "text": "    ids := []int{10, 20, 30, 40}"},
+            {"mode": "ghost", "line": 10, "guide": "`slices.BinarySearch` returns the position and whether the value is there.", "notes": [{"on": "slices.BinarySearch(ids, 30)", "text": "Finds the position and says if it was found."}], "text": "    pos, found := slices.BinarySearch(ids, 30)\n    fmt.Println(pos, found)"},
+            {"mode": "ghost", "line": 12, "guide": "When the value is missing, the position is where it would go to keep the order.", "notes": [{"on": "25", "text": "It would sit between 20 and 30."}], "text": "    pos, found = slices.BinarySearch(ids, 25)\n    fmt.Println(pos, found)"},
+            {"mode": "ghost", "line": 14, "guide": "A value bigger than all of them goes at the end: the position is the length.", "text": "    pos, found = slices.BinarySearch(ids, 99)\n    fmt.Println(pos, found)"}
+          ],
+          "output": {
+            "command": "go run main.go",
+            "text": "2 true\n2 false\n4 false"
+          }
         },
         {
           "type": "typing",
@@ -192,18 +192,18 @@
         {
           "type": "quiz",
           "kind": "output",
-          "id": "delete-output",
+          "id": "delete-alias-output",
           "title": "What does it print?",
           "guide": "Read the code, then pick the output.",
-          "code": "items := []int{1, 2, 3, 4, 5}\nkept := slices.Delete(items, 1, 3)\nfmt.Println(kept, items)",
+          "code": "ids := []int{1, 2, 3, 4, 5}\ntail := ids[3:]\nids = slices.Delete(ids, 0, 2)\nfmt.Println(ids, tail)",
           "options": [
-            "[1 4 5] [1 2 3 4 5]",
-            "[1 4 5] [1 4 5]",
-            "[1 4 5] [1 4 5 0 0]",
-            "[1 4 5] [1 4 5 4 5]"
+            "[3 4 5] [4 5]",
+            "[3 4 5] [0 0]",
+            "[3 4 5] [1 2]",
+            "[3 4 5] [5 5]"
           ],
-          "answer": 2,
-          "explanation": "`Delete` shifts the rest left in the same array and clears the freed tail, so `items` ends with two zeros. Use the returned slice only."
+          "answer": 1,
+          "explanation": "`Delete` shifts the items left in the same array and clears the freed end. `tail` still looks at that end, so it now holds zeros. A copy that leaves old values behind, like the `append` removal, would give `[5 5]`."
         }
       ]
     },
