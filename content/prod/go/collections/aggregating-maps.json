@@ -80,8 +80,8 @@
           "id": "lowest-per-key",
           "title": "Lowest per key",
           "guide": "Keep the smallest number of each kind, odd or even. A kind with no entry yet takes its first number.",
-          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    nums := []int{7, 3, 9, 4, 1}\n    low := make(map[int]int)\n    for _, n := range nums {\n        if cur, ok := low[n%2]; ___ || n ___ cur {\n            low[n%2] = n\n        }\n    }\n    fmt.Println(low)\n}",
-          "gaps": [{"answers": ["!ok"]}, {"answers": ["<"]}]
+          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    nums := []int{7, 3, 9, 4, 1}\n    low := make(map[int]int)\n    for _, n := range nums {\n        if cur, ok := low[n%2]; ___ || n < ___ {\n            low[n%2] = n\n        }\n    }\n    fmt.Println(low)\n}",
+          "gaps": [{"answers": ["!ok"]}, {"answers": ["cur"]}]
         },
         {
           "type": "quiz",
@@ -138,9 +138,9 @@
           "guide": "Remove the empty items while walking over the map.",
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 6, "guide": "Some items are out of stock.", "text": "    stock := map[string]int{\n        \"pen\": 0, \"ink\": 3,\n        \"cap\": 0, \"pad\": 5,\n    }"},
-            {"mode": "ghost", "line": 10, "guide": "Deleting the current key inside its own loop is safe in Go.", "notes": [{"on": "delete(stock, name)", "text": "Deleting the current entry while ranging is safe."}], "text": "    for name, qty := range stock {\n        if qty == 0 {\n            delete(stock, name)\n        }\n    }"},
-            {"mode": "ghost", "line": 15, "guide": "Only the items in stock are left.", "text": "    fmt.Println(stock, len(stock))"}
+            {"mode": "ghost", "line": 6, "guide": "Some items are out of stock.", "text": "    stock := map[string]int{\n        \"pen\": 0,\n        \"ink\": 3,\n        \"cap\": 0,\n        \"pad\": 5,\n    }"},
+            {"mode": "ghost", "line": 12, "guide": "Deleting the current key inside its own loop is safe in Go.", "notes": [{"on": "delete(stock, name)", "text": "Deleting the current entry while ranging is safe."}], "text": "    for name, qty := range stock {\n        if qty == 0 {\n            delete(stock, name)\n        }\n    }"},
+            {"mode": "ghost", "line": 17, "guide": "Only the items in stock are left.", "text": "    fmt.Println(stock, len(stock))"}
           ],
           "output": {
             "command": "go run main.go",
@@ -154,9 +154,9 @@
           "guide": "Keep the cheap items in a new map.",
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 6, "guide": "The original must stay as it is.", "text": "    prices := map[string]int{\n        \"tea\": 3, \"cake\": 9,\n        \"pie\": 12, \"gum\": 1,\n    }"},
-            {"mode": "ghost", "line": 10, "guide": "Instead of deleting, copy what passes the test into a second map.", "text": "    cheap := make(map[string]int)\n    for item, price := range prices {\n        if price < 5 {\n            cheap[item] = price\n        }\n    }"},
-            {"mode": "ghost", "line": 16, "guide": "The new map has the cheap items and the old one is untouched.", "text": "    fmt.Println(cheap, len(prices))"}
+            {"mode": "ghost", "line": 6, "guide": "The original must stay as it is.", "text": "    prices := map[string]int{\n        \"tea\": 3,\n        \"cake\": 9,\n        \"pie\": 12,\n        \"gum\": 1,\n    }"},
+            {"mode": "ghost", "line": 12, "guide": "Instead of deleting, copy what passes the test into a second map.", "text": "    cheap := make(map[string]int)\n    for item, price := range prices {\n        if price < 5 {\n            cheap[item] = price\n        }\n    }"},
+            {"mode": "ghost", "line": 18, "guide": "The new map has the cheap items and the old one is untouched.", "text": "    fmt.Println(cheap, len(prices))"}
           ],
           "output": {
             "command": "go run main.go",
@@ -178,9 +178,9 @@
           "guide": "Swap the keys and the values of a map.",
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 6, "guide": "Each name has its own id.", "text": "    ids := map[string]int{\n        \"Ana\": 1, \"Eva\": 2, \"Leo\": 3,\n    }"},
-            {"mode": "ghost", "line": 9, "guide": "The new map goes from id to name. Each old value becomes a key.", "notes": [{"on": "names[id] = name", "text": "Value and key trade places."}], "text": "    names := make(map[int]string)\n    for name, id := range ids {\n        names[id] = name\n    }"},
-            {"mode": "ghost", "line": 13, "guide": "Now an id finds its name.", "text": "    fmt.Println(names)\n    fmt.Println(names[2], len(names))"}
+            {"mode": "ghost", "line": 6, "guide": "Each name has its own id.", "text": "    ids := map[string]int{\n        \"Ana\": 1,\n        \"Eva\": 2,\n        \"Leo\": 3,\n    }"},
+            {"mode": "ghost", "line": 11, "guide": "The new map goes from id to name. Each old value becomes a key.", "notes": [{"on": "names[id] = name", "text": "Value and key trade places."}], "text": "    names := make(map[int]string)\n    for name, id := range ids {\n        names[id] = name\n    }"},
+            {"mode": "ghost", "line": 15, "guide": "Now an id finds its name.", "text": "    fmt.Println(names)\n    fmt.Println(names[2], len(names))"}
           ],
           "output": {
             "command": "go run main.go",
