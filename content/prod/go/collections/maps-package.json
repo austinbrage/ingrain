@@ -15,7 +15,7 @@
         "title": "The maps package",
         "slides": [
           {
-            "text": "`maps.Keys` gives the keys of a map, but in the random order of a `range`, and not as a slice. To get a slice you can trust, wrap it in `slices.Sorted`, which collects the keys and sorts them.\n\nThe snippet is pseudo code, not Go.",
+            "text": "`maps.Keys` gives the keys of a map, but not as a slice: it is a sequence you can loop over or collect, with no `len` and no index. They come in the random order of a `range`. To get a slice you can trust, wrap it in `slices.Sorted`, which collects the keys and sorts them.\n\nThe snippet is pseudo code, not Go.",
             "code": "keys = keys of the map (any order)\nlist = keys put in order"
           },
           {
@@ -66,20 +66,20 @@
           "gaps": [{"answers": ["Keys"]}, {"answers": ["Clone"]}]
         },
         {
-          "type": "quiz",
-          "kind": "purpose",
-          "id": "sorted-keys-purpose",
-          "title": "What is it for?",
-          "guide": "Read the code, then pick what it is for.",
-          "code": "stock := map[string]int{\n    \"pen\": 2,\n    \"ink\": 5,\n}\nnames := slices.Sorted(maps.Keys(stock))",
-          "options": [
-            "Copies the map into a new sorted map",
-            "Sorts the entries of the map in place",
-            "Lists the keys of a map in a fixed order",
-            "Removes the duplicate keys of a map"
+          "type": "typing",
+          "id": "clone-is-shallow",
+          "title": "Clone is shallow",
+          "guide": "Clone a map of slices and see what the two maps share.",
+          "chunks": [
+            {"mode": "auto", "line": 1, "text": "package main\n\nimport (\n    \"fmt\"\n    \"maps\"\n)\n\nfunc main() {\n}"},
+            {"mode": "ghost", "line": 9, "guide": "Clone a map whose values are slices.", "text": "    tags := map[string][]string{\n        \"go\": {\"fast\", \"simple\"},\n    }\n    copied := maps.Clone(tags)"},
+            {"mode": "ghost", "line": 13, "guide": "Clone copies the entries, not the slices inside them. Both maps hold the same slice under go.", "notes": [{"on": "copied[\"go\"][0]", "text": "Changes the slice that both maps hold."}, {"on": "[]string{\"safe\"}", "text": "Only the clone gets this new key."}], "text": "    copied[\"go\"][0] = \"quick\"\n    copied[\"rs\"] = []string{\"safe\"}"},
+            {"mode": "ghost", "line": 15, "guide": "The original sees the shared change, but not the new key.", "text": "    fmt.Println(tags)\n    fmt.Println(copied)"}
           ],
-          "answer": 2,
-          "explanation": "`maps.Keys` gives the keys in random order, and `slices.Sorted` collects them into a sorted slice, so the order is always the same."
+          "output": {
+            "command": "go run main.go",
+            "text": "map[go:[quick simple]]\nmap[go:[quick simple] rs:[safe]]"
+          }
         }
       ]
     },
@@ -158,18 +158,18 @@
         {
           "type": "quiz",
           "kind": "output",
-          "id": "copy-output",
+          "id": "copy-alias-output",
           "title": "What does it print?",
           "guide": "Read the code, then pick the output.",
-          "code": "base := map[string]int{\"x\": 1, \"y\": 2}\nextra := map[string]int{\"y\": 5}\nmaps.Copy(base, extra)\nfmt.Println(base, extra)",
+          "code": "defaults := map[string]int{\"port\": 80}\nconfig := defaults\nmaps.Copy(config, map[string]int{\n    \"port\": 8080,\n    \"retries\": 3,\n})\nfmt.Println(defaults[\"port\"], len(defaults))",
           "options": [
-            "map[x:1 y:2] map[y:5]",
-            "map[y:5] map[y:5]",
-            "map[x:1 y:7] map[y:5]",
-            "map[x:1 y:5] map[y:5]"
+            "80 1",
+            "8080 1",
+            "80 2",
+            "8080 2"
           ],
           "answer": 3,
-          "explanation": "`Copy` writes `extra` into `base`: `y` is overwritten and `x` stays. `extra` is only read, so it does not change."
+          "explanation": "`config` is the same map as `defaults`, and `Copy` changes the map it writes into: `port` is overwritten and `retries` is added, so `defaults` shows both."
         }
       ]
     },
@@ -218,22 +218,6 @@
             "command": "go run main.go",
             "text": "go 3\npy 4\nrs 1\nmap[go:2 rs:1]"
           }
-        },
-        {
-          "type": "quiz",
-          "kind": "purpose",
-          "id": "ranked-keys-purpose",
-          "title": "What is it for?",
-          "guide": "Read the code, then pick what it is for.",
-          "code": "keys := slices.Collect(maps.Keys(hits))\nslices.SortFunc(keys, func(a, b string) int {\n    return cmp.Compare(hits[b], hits[a])\n})",
-          "options": [
-            "Lists the keys, highest value first",
-            "Lists the keys in alphabetical order",
-            "Copies the map into a slice of its values",
-            "Removes the keys that share a value"
-          ],
-          "answer": 0,
-          "explanation": "The rule compares the values of two keys, with `b` first, so the key with the highest value comes first."
         },
         {
           "type": "fill-blank",
