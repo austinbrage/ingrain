@@ -26,18 +26,17 @@
       "exercises": [
         {
           "type": "typing",
-          "id": "int-and-bool-keys",
-          "title": "Numbers and booleans as keys",
-          "guide": "Use keys that are not text.",
+          "id": "rune-keys",
+          "title": "Characters as keys",
+          "guide": "Count the characters of a word in a map.",
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 6, "guide": "Whole numbers work as keys, with no quotes.", "notes": [{"on": "map[int]int", "text": "Number keys: looked up by value, not position."}], "text": "    squares := map[int]int{3: 9, 1: 1, 10: 100}\n    squares[2] = 4"},
-            {"mode": "ghost", "line": 8, "guide": "Printing sorts number keys by value, so 10 comes last.", "text": "    fmt.Println(squares)\n    fmt.Println(squares[10], squares[7])"},
-            {"mode": "ghost", "line": 10, "guide": "A bool is a key too. The index can be any expression of the key type.", "notes": [{"on": "map[bool]string", "text": "Only two possible keys: true and false."}, {"on": "len(\"go\") == 2", "text": "Any expression can be the key; this one is true."}], "text": "    answers := map[bool]string{true: \"yes\", false: \"no\"}\n    fmt.Println(answers, answers[len(\"go\") == 2])"}
+            {"mode": "ghost", "line": 6, "guide": "A character is a rune, a number, so it can be a key.", "notes": [{"on": "map[rune]int", "text": "Go's type for one character, a whole number."}], "text": "    letters := map[rune]int{}\n    for _, r := range \"hello\" {\n        letters[r]++\n    }"},
+            {"mode": "ghost", "line": 10, "guide": "A rune key prints as its number. A character literal reads it back.", "notes": [{"on": "letters['l']", "text": "Single quotes make the character, used here as the key."}], "text": "    fmt.Println(letters)\n    fmt.Println(letters['l'], letters['z'])"}
           ],
           "output": {
             "command": "go run main.go",
-            "text": "map[1:1 2:4 3:9 10:100]\n100 0\nmap[false:no true:yes] yes"
+            "text": "map[101:1 104:1 108:2 111:1]\n2 0"
           }
         },
         {
@@ -60,9 +59,25 @@
           "type": "fill-blank",
           "id": "visited-cells",
           "title": "Visited cells",
-          "guide": "Make a map that has a pair of whole numbers as its key, mark one cell as visited, then print its mark and the number of entries.",
-          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    visited := map[___]bool{}\n    visited[[2]int{1, 2}] = ___\n    fmt.Println(visited[[2]int{1, 2}],\n        ___(visited))\n}",
-          "gaps": [{"answers": ["[2]int"]}, {"answers": ["true"]}, {"answers": ["len"]}]
+          "guide": "Make a map that has a pair of whole numbers as its key, mark one cell as visited, then read it back and print the number of entries.",
+          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    visited := map[___]bool{}\n    visited[[2]int{1, 2}] = true\n    fmt.Println(visited[___{1, 2}],\n        ___(visited))\n}",
+          "gaps": [{"answers": ["[2]int"]}, {"answers": ["[2]int"]}, {"answers": ["len"]}]
+        },
+        {
+          "type": "quiz",
+          "kind": "output",
+          "id": "array-key-output",
+          "title": "What does it print?",
+          "guide": "Read the code, then pick the output.",
+          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    cells := map[[2]int]string{}\n    pos := [2]int{1, 2}\n    cells[pos] = \"a\"\n    cells[pos] += \"b\"\n    pos[0] = 9\n    cells[pos] = \"c\"\n    fmt.Println(cells, len(cells))\n}",
+          "options": [
+            "map[[9 2]:c] 1",
+            "map[[1 2]:ab] 1",
+            "map[[1 2]:ab [9 2]:c] 2",
+            "map[[9 2]:abc] 1"
+          ],
+          "answer": 2,
+          "explanation": "The key is stored as a copy, so changing `pos` afterwards does not move the first entry. `[9 2]` is a new key."
         },
         {
           "type": "typing",
@@ -71,7 +86,7 @@
           "guide": "Store a slice under each key.",
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 6, "guide": "The value type is a slice. Each value is written with just its braces.", "notes": [{"on": "map[string][]string", "text": "Text keys, and a list of text for each."}, {"on": "{\"fast\", \"simple\"}", "text": "The slice type is left out; Go infers it."}], "text": "    tags := map[string][]string{\n        \"go\":   {\"fast\", \"simple\"},\n        \"rust\": {\"safe\"},\n    }"},
+            {"mode": "ghost", "line": 6, "guide": "The value type is a slice. Each value is written with just its braces.", "notes": [{"on": "map[string][]string", "text": "Text keys, and a list of text for each."}, {"on": "{\"fast\", \"simple\"}", "text": "The slice type is left out; Go infers it."}], "text": "    tags := map[string][]string{\n        \"go\": {\"fast\", \"simple\"},\n        \"rust\": {\"safe\"},\n    }"},
             {"mode": "ghost", "line": 10, "guide": "A missing key gives the zero value of a slice: nil, with a length of 0.", "notes": [{"on": "tags[\"c\"] == nil", "text": "A missing key gives a nil slice."}], "text": "    fmt.Println(len(tags[\"go\"]), tags[\"rust\"])\n    fmt.Println(tags[\"c\"] == nil, len(tags[\"c\"]))"},
             {"mode": "ghost", "line": 12, "guide": "The slice is stored by reference, so you can set one of its values in place.", "notes": [{"on": "tags[\"go\"][0]", "text": "Edits the slice stored inside the map."}], "text": "    tags[\"go\"][0] = \"quick\"\n    fmt.Println(tags[\"go\"])"}
           ],
@@ -82,35 +97,19 @@
         },
         {
           "type": "quiz",
-          "kind": "compiler",
-          "id": "slice-key",
-          "title": "Why does it fail?",
-          "guide": "Read the message, then pick its cause.",
-          "code": "./main.go:6:11: invalid map key type []string",
-          "options": [
-            "A key must be a string or a number",
-            "The value type must come before the key",
-            "Slices cannot be compared, so they cannot be keys",
-            "The map needs make before it has keys"
-          ],
-          "answer": 2,
-          "explanation": "Go finds a key by comparing it, and slices cannot be compared with `==`. An array of strings would work."
-        },
-        {
-          "type": "quiz",
           "kind": "output",
-          "id": "array-key-output",
+          "id": "slice-in-map-output",
           "title": "What does it print?",
           "guide": "Read the code, then pick the output.",
-          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    cells := map[[2]int]string{{1, 2}: \"a\"}\n    pos := [2]int{1, 2}\n    cells[pos] += \"b\"\n    pos[0] = 9\n    cells[pos] = \"c\"\n    fmt.Println(cells, len(cells))\n}",
+          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    scores := map[string][]int{\"ana\": {1, 2}}\n    list := scores[\"ana\"]\n    list[0] = 9\n    list = append(list, 3)\n    fmt.Println(scores[\"ana\"], len(list))\n}",
           "options": [
-            "map[[9 2]:c] 1",
-            "map[[1 2]:ab] 1",
-            "map[[1 2]:ab [9 2]:c] 2",
-            "map[[9 2]:abc] 1"
+            "[1 2] 3",
+            "[9 2 3] 3",
+            "[9 2] 2",
+            "[9 2] 3"
           ],
-          "answer": 2,
-          "explanation": "The key is stored as a copy, so changing `pos` afterwards does not move the first entry. `[9 2]` is a new key."
+          "answer": 3,
+          "explanation": "`list` is a copy of the slice stored in the map, looking at the same values, so the change to position 0 shows in the map. `append` makes only `list` longer: the map still holds the shorter slice."
         }
       ]
     },
@@ -120,8 +119,8 @@
         "title": "Overwrite and clear",
         "slides": [
           {
-            "text": "Writing to a key that exists replaces its value, so `len` stays the same. Storing a zero is not removing: the key stays, with the value 0. Only `delete` removes a key.\n\nThe snippet is pseudo code, not Go.",
-            "code": "prices has tea, milk -> 2 entries\nset tea to 4   -> still 2 entries\nset milk to 0  -> still 2 entries\ndelete milk    -> 1 entry"
+            "text": "Storing a zero is not removing: the key stays, with the value 0. Only `delete` removes a key.\n\nThe snippet is pseudo code, not Go.",
+            "code": "prices has tea, milk -> 2 entries\nset milk to 0  -> still 2 entries\ndelete milk    -> 1 entry"
           },
           {
             "text": "`clear` removes every entry of a map at once. The map is still the same map: it is not nil, you can write to it again, and every name that shares it sees it empty.\n\nSetting a variable to `nil` is different: only that variable lets go of the map."
@@ -136,13 +135,13 @@
           "guide": "See what changes the length and what does not.",
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 6, "guide": "Two entries to start with.", "text": "    plan := map[string]int{\"mon\": 3, \"tue\": 5}\n    fmt.Println(len(plan))"},
-            {"mode": "ghost", "line": 8, "guide": "Replacing `mon` adds nothing. `wed` is new and reads the others.", "text": "    plan[\"mon\"] = 4\n    plan[\"wed\"] = plan[\"mon\"] + plan[\"tue\"]"},
-            {"mode": "ghost", "line": 10, "guide": "Storing 0 keeps the key. Only `delete` removes it.", "text": "    plan[\"tue\"] = 0\n    fmt.Println(plan, len(plan))"}
+            {"mode": "ghost", "line": 6, "guide": "Two entries to start with.", "text": "    plan := map[string]int{\n        \"mon\": 3,\n        \"tue\": 5,\n    }\n    fmt.Println(len(plan))"},
+            {"mode": "ghost", "line": 11, "guide": "Storing 0 keeps the key, so the length stays 2.", "text": "    plan[\"tue\"] = 0\n    fmt.Println(plan, len(plan))"},
+            {"mode": "ghost", "line": 13, "guide": "Only `delete` removes the key.", "text": "    delete(plan, \"tue\")\n    fmt.Println(plan, len(plan))"}
           ],
           "output": {
             "command": "go run main.go",
-            "text": "2\nmap[mon:4 tue:0 wed:9] 3"
+            "text": "2\nmap[mon:3 tue:0] 2\nmap[mon:3] 1"
           }
         },
         {
@@ -152,9 +151,9 @@
           "guide": "Empty a map without losing it.",
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 6, "guide": "`alias` shares the same entries.", "text": "    cache := map[string]int{\"a\": 1, \"b\": 2}\n    alias := cache"},
-            {"mode": "ghost", "line": 8, "guide": "`clear` removes every entry. The map is empty, not nil.", "notes": [{"on": "clear(cache)", "text": "Removes all the entries and keeps the map."}], "text": "    clear(cache)\n    fmt.Println(cache, len(cache), cache == nil)"},
-            {"mode": "ghost", "line": 10, "guide": "The map still takes writes, and `alias` sees them.", "text": "    cache[\"c\"] = 3\n    fmt.Println(alias)"}
+            {"mode": "ghost", "line": 6, "guide": "`alias` shares the same entries.", "text": "    cache := map[string]int{\n        \"a\": 1,\n        \"b\": 2,\n    }\n    alias := cache"},
+            {"mode": "ghost", "line": 11, "guide": "`clear` removes every entry. The map is empty, not nil.", "notes": [{"on": "clear(cache)", "text": "Removes all the entries and keeps the map."}], "text": "    clear(cache)\n    fmt.Println(cache, len(cache), cache == nil)"},
+            {"mode": "ghost", "line": 13, "guide": "The map still takes writes, and `alias` sees them.", "text": "    cache[\"c\"] = 3\n    fmt.Println(alias)"}
           ],
           "output": {
             "command": "go run main.go",
@@ -166,7 +165,7 @@
           "id": "clear-and-reuse",
           "title": "Clear and reuse",
           "guide": "Empty the map, add a score, remove that score again with its key, then print how many entries are left and the map.",
-          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    scores := map[string]int{\"Ana\": 8, \"Eva\": 5}\n    ___(scores)\n    scores[\"Leo\"] = 2\n    ___(scores, \"Leo\")\n    fmt.Println(___(scores), scores)\n}",
+          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    scores := map[string]int{\n        \"Ana\": 8,\n        \"Eva\": 5,\n    }\n    ___(scores)\n    scores[\"Leo\"] = 2\n    ___(scores, \"Leo\")\n    fmt.Println(___(scores), scores)\n}",
           "gaps": [{"answers": ["clear"]}, {"answers": ["delete"]}, {"answers": ["len"]}]
         },
         {
