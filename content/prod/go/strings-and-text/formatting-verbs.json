@@ -4,7 +4,8 @@
     "title": "Formatting verbs",
     "slides": [
       {
-        "text": "You already use `%s`, `%d` and `%v`. A verb can do much more: quote a text, show a type, print a number in another base, or fill a column.\n\nIn this module you choose the right verb, shape numbers and columns, and print whole slices and maps."
+        "text": "`Printf` takes a format text and the values to put in it. Each `%` verb is replaced by the next value: `%s` for a text, `%d` for an integer, `%v` for any value as it is. It adds no line break, so end the text with `\\n`.\n\nA verb can do much more: quote a text, show a type, print a number in another base, or fill a column. You also print whole slices and maps.",
+        "code": "fmt.Printf(\"%s: %d\\n\", \"Ana\", 90)"
       },
       {
         "text": "Between the `%` and the verb you can add flags, a width and a precision, all optional.\n\nThe first line is pseudo code, the second is a real verb.",
@@ -41,6 +42,14 @@
               "line": 6,
               "guide": "Print a word two ways: as it is, and in quotes.",
               "notes": [
+                {
+                  "on": "Printf",
+                  "text": "Prints text built from verbs, with no line break."
+                },
+                {
+                  "on": "%s",
+                  "text": "Puts a text in its place, as it is."
+                },
                 {
                   "on": "%q",
                   "text": "Prints the text inside double quotes."
@@ -143,6 +152,10 @@
                 {
                   "on": "%c",
                   "text": "Prints the character the number stands for."
+                },
+                {
+                  "on": "%d",
+                  "text": "Prints a number as decimal digits."
                 },
                 {
                   "on": "%U",
@@ -347,11 +360,11 @@
                   "text": "The 0 flag fills with zeros, not spaces."
                 }
               ],
-              "text": "    fmt.Printf(\"[%-5d]\\n\", id)\n    fmt.Printf(\"[%05d]\\n\", id)"
+              "text": "    fmt.Printf(\"[%-5d][%05d]\\n\", id, id)"
             },
             {
               "mode": "ghost",
-              "line": 10,
+              "line": 9,
               "guide": "The `+` flag always shows the sign.",
               "notes": [
                 {
@@ -364,7 +377,7 @@
           ],
           "output": {
             "command": "go run main.go",
-            "text": "[   42]\n[42   ]\n[00042]\n+5 -3"
+            "text": "[   42]\n[42   ][00042]\n+5 -3"
           }
         },
         {
@@ -387,8 +400,12 @@
             {
               "mode": "ghost",
               "line": 8,
-              "guide": "Pad the name to 8 columns on the right, and the price to 6 columns with 2 decimals.",
+              "guide": "Build each row as text with `Sprintf`, then print it.",
               "notes": [
+                {
+                  "on": "Sprintf",
+                  "text": "Builds the text with verbs and returns it."
+                },
                 {
                   "on": "%-8s",
                   "text": "Text pads too: with - it fills on the right."
@@ -398,7 +415,7 @@
                   "text": "Width 6, 2 decimals. The width comes first."
                 }
               ],
-              "text": "    for i, name := range names {\n        fmt.Printf(\"%-8s %6.2f\\n\", name, prices[i])\n    }"
+              "text": "    for i, name := range names {\n        row := fmt.Sprintf(\"%-8s %6.2f\", name, prices[i])\n        fmt.Println(row)\n    }"
             }
           ],
           "output": {
@@ -451,6 +468,10 @@
           {
             "text": "A verb can be applied to a whole slice or map: it is used on every element. And `Printf` never refuses a bad call. A wrong verb or a wrong count shows up as a marker inside the text.\n\nThe snippet is pseudo code, not Go.",
             "code": "one verb, every element:\n[a b c]  ->  [\"a\" \"b\" \"c\"]\n\nbad call, no error:\ntext with a marker inside"
+          },
+          {
+            "text": "`Println` always puts a space between its values. `Print` adds one only between two values when neither is a text.",
+            "code": "fmt.Println(\"a\", 1, 2)\nfmt.Print(\"a\", 1, 2)"
           }
         ]
       },
