@@ -113,12 +113,12 @@
               "mode": "ghost",
               "line": 13,
               "guide": "The template is parsed once and can run again. The dot prints like `Println`.",
-              "text": "    tmpl.Execute(os.Stdout, 42)\n    tmpl.Execute(os.Stdout, 3.5)\n    tmpl.Execute(os.Stdout, true)\n    tmpl.Execute(os.Stdout, []int{1, 2})"
+              "text": "    tmpl.Execute(os.Stdout, 42)\n    tmpl.Execute(os.Stdout, 3.5)\n    tmpl.Execute(os.Stdout, []int{1, 2})"
             }
           ],
           "output": {
             "command": "go run main.go",
-            "text": "Total: 42\nTotal: 3.5\nTotal: true\nTotal: [1 2]"
+            "text": "Total: 42\nTotal: 3.5\nTotal: [1 2]"
           }
         },
         {
@@ -257,6 +257,9 @@
             "text": "A key that is not in the map is not an error by default: the hole prints a placeholder text.\n\nThe `Option` method changes this. `missingkey=zero` prints the zero value of the map's element type, and `missingkey=error` makes `Execute` fail."
           },
           {
+            "text": "A struct works as data too: `.Name` reads the field `Name`. Only exported fields, with a capital letter, can be read. Asking for any other makes `Execute` fail."
+          },
+          {
             "text": "Two things can fail. **Parse** fails on broken syntax, such as a hole that never closes. **Execute** fails on data problems, such as a strict missing key.\n\nBoth return an `error`, and `Must` turns a parse error into a panic."
           }
         ]
@@ -286,21 +289,55 @@
               "text": "    text := \"{{.user.name}}, {{.user.city}}\\n\"\n    tmpl := template.Must(\n        template.New(\"profile\").Parse(text),\n    )"
             },
             {
-              "mode": "ghost",
+              "mode": "auto",
               "line": 13,
-              "guide": "The map holds another map under `user`.",
               "text": "    profile := map[string]map[string]string{\n        \"user\": {\n            \"name\": \"Ana\",\n            \"city\": \"Lima\",\n        },\n    }"
             },
             {
               "mode": "ghost",
               "line": 19,
-              "guide": "Pass the outer map.",
+              "guide": "The nested map is already in the file. Pass the outer map.",
               "text": "    tmpl.Execute(os.Stdout, profile)"
             }
           ],
           "output": {
             "command": "go run main.go",
             "text": "Ana, Lima"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "struct-data",
+          "title": "A struct as data",
+          "guide": "Fill a template from the fields of a struct.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "package main\n\nimport (\n    \"os\"\n    \"text/template\"\n)\n\ntype Order struct {\n    Name  string\n    Total float64\n}\n\nfunc main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 14,
+              "guide": "The holes use the field names, capital letter included.",
+              "notes": [
+                {
+                  "on": "{{.Name}}",
+                  "text": "Reads the exported field of the struct"
+                }
+              ],
+              "text": "    text := \"{{.Name}} pays {{.Total}}\\n\"\n    tmpl := template.Must(\n        template.New(\"order\").Parse(text),\n    )"
+            },
+            {
+              "mode": "ghost",
+              "line": 18,
+              "guide": "Pass the struct value as the data.",
+              "text": "    order := Order{Name: \"Ana\", Total: 9.5}\n    tmpl.Execute(os.Stdout, order)"
+            }
+          ],
+          "output": {
+            "command": "go run main.go",
+            "text": "Ana pays 9.5"
           }
         },
         {
@@ -331,22 +368,6 @@
             "command": "go run main.go",
             "text": "Email: <no value>"
           }
-        },
-        {
-          "type": "quiz",
-          "id": "which-key",
-          "title": "Which key?",
-          "guide": "What does it print?",
-          "kind": "output",
-          "code": "user := map[string]string{\"name\": \"Ana\"}\ntmpl := template.Must(\n    template.New(\"hi\").Parse(\"Hi {{.Name}}\"),\n)\ntmpl.Execute(os.Stdout, user)",
-          "options": [
-            "Hi Ana",
-            "Hi <no value>",
-            "Hi ",
-            "Hi {{.Name}}"
-          ],
-          "answer": 1,
-          "explanation": "Map keys match exactly, so `Name` is not `name`. A key that is not found prints `<no value>`."
         },
         {
           "type": "typing",
@@ -389,11 +410,27 @@
           }
         },
         {
+          "type": "quiz",
+          "id": "zero-value-key",
+          "title": "A missing count",
+          "guide": "What does it print?",
+          "kind": "output",
+          "code": "tmpl := template.Must(\n    template.New(\"x\").Parse(\"[{{.tea}}]\"),\n)\ntmpl.Option(\"missingkey=zero\")\ntmpl.Execute(os.Stdout, map[string]int{})",
+          "options": [
+            "[<no value>]",
+            "[]",
+            "[0]",
+            "An error from Execute"
+          ],
+          "answer": 2,
+          "explanation": "`missingkey=zero` fills the hole with the zero value of the map's element type, `0` for an `int`."
+        },
+        {
           "type": "fill-blank",
           "id": "strict-fill",
           "title": "Strict template",
-          "guide": "Make a missing key an error, parse the text and run it on an empty map.",
-          "code": "package main\n\nimport (\n    \"os\"\n    \"text/template\"\n)\n\nfunc main() {\n    tmpl := template.New(\"t\")\n    tmpl.___(\"missingkey=error\")\n    template.Must(tmpl.___(\"{{.id}}\"))\n    tmpl.___(os.Stdout, map[string]int{})\n}",
+          "guide": "Make a lookup of an absent entry fail.",
+          "code": "package main\n\nimport (\n    \"os\"\n    \"text/template\"\n)\n\nfunc main() {\n    tmpl := template.New(\"t\")\n    tmpl.___(\"___=error\")\n    template.Must(tmpl.Parse(\"{{.id}}\"))\n    tmpl.Execute(os.Stdout, map[string]int{})\n}",
           "gaps": [
             {
               "answers": [
@@ -402,50 +439,10 @@
             },
             {
               "answers": [
-                "Parse"
-              ]
-            },
-            {
-              "answers": [
-                "Execute"
+                "missingkey"
               ]
             }
           ]
-        },
-        {
-          "type": "typing",
-          "id": "parse-error",
-          "title": "Broken syntax",
-          "guide": "See that a bad template fails at parse time.",
-          "chunks": [
-            {
-              "mode": "auto",
-              "line": 1,
-              "text": "package main\n\nimport (\n    \"fmt\"\n    \"text/template\"\n)\n\nfunc main() {\n}"
-            },
-            {
-              "mode": "ghost",
-              "line": 9,
-              "guide": "This text opens a hole and never closes it.",
-              "notes": [
-                {
-                  "on": "_",
-                  "text": "Drops the template, only the error matters"
-                }
-              ],
-              "text": "    _, err := template.New(\"bad\").\n        Parse(\"Hi {{.name\")"
-            },
-            {
-              "mode": "ghost",
-              "line": 11,
-              "guide": "A syntax error shows up at parse time, before any data is involved.",
-              "text": "    if err != nil {\n        fmt.Println(\"parse failed\")\n    }"
-            }
-          ],
-          "output": {
-            "command": "go run main.go",
-            "text": "parse failed"
-          }
         }
       ]
     },
@@ -544,19 +541,19 @@
         },
         {
           "type": "quiz",
-          "id": "which-spaces",
-          "title": "Which spaces go?",
+          "id": "trim-newlines",
+          "title": "What gets trimmed?",
           "guide": "What does it print?",
           "kind": "output",
-          "code": "tmpl := template.Must(\n    template.New(\"x\").Parse(\"a {{- .}} b\"),\n)\ntmpl.Execute(os.Stdout, 1)",
+          "code": "tmpl := template.Must(\n    template.New(\"x\").Parse(\n        \"total: {{. -}}\\n\\n   USD\",\n    ),\n)\ntmpl.Execute(os.Stdout, 5)",
           "options": [
-            "a 1 b",
-            "a1 b",
-            "a 1b",
-            "a1b"
+            "total: 5 USD",
+            "total:5USD",
+            "total: 5, an empty line, then USD",
+            "total: 5USD"
           ],
-          "answer": 1,
-          "explanation": "`{{-` removes the space before the hole. Nothing trims the space after it."
+          "answer": 3,
+          "explanation": "`-}}` removes all the whitespace after the hole, newlines included. The space before the hole stays."
         },
         {
           "type": "typing",
