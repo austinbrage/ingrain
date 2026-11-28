@@ -227,7 +227,7 @@
             "code": "Find        the first match\nFindAll     every match\n...String   works on a string\n...Index    positions, not text\n...Submatch also the groups"
           },
           {
-            "text": "No match is not an error: `FindString` returns an empty string, and the slice versions return `nil`.\n\n`FindAllString(text, n)` stops after `n` matches, and `-1` means all of them."
+            "text": "No match is not an error: `FindString` returns an empty string, and the slice versions return `nil`.\n\n`FindAllString(text, n)` stops after `n` matches. `0` returns no matches, and `-1` means all of them."
           }
         ]
       },
@@ -366,13 +366,8 @@
           "id": "count-words",
           "title": "Count the words",
           "guide": "Collect every word as a string, with no limit on how many.",
-          "code": "package main\n\nimport (\n    \"fmt\"\n    \"regexp\"\n)\n\nfunc main() {\n    re := regexp.___(`[a-z]+`)\n    words := re.___(\"go, rust\", ___)\n    fmt.Println(len(words))\n}",
+          "code": "package main\n\nimport (\n    \"fmt\"\n    \"regexp\"\n)\n\nfunc main() {\n    re := regexp.MustCompile(`[a-z]+`)\n    words := re.___(\"go, rust\", ___)\n    fmt.Println(len(words))\n}",
           "gaps": [
-            {
-              "answers": [
-                "MustCompile"
-              ]
-            },
             {
               "answers": [
                 "FindAllString"
@@ -413,7 +408,7 @@
             "code": "pattern: (year)-(month)\ntext:    \"2026-11\"\nresult:  [\"2026-11\", \"2026\", \"11\"]"
           },
           {
-            "text": "A group can have a name, `(?P<name>...)`, so you do not count positions.\n\nGroups also feed the replacement: in the new text, `$1` stands for the first group of each match."
+            "text": "A group can have a name, `(?P<name>...)`, so you do not count positions.\n\nGroups also feed the replacement: in the new text, `$1` stands for the first group of each match. `$1g` reads as a group named `1g`, so write `${1}g` when a letter follows."
           }
         ]
       },
@@ -685,20 +680,39 @@
           }
         },
         {
-          "type": "quiz",
-          "kind": "purpose",
-          "id": "literal-name",
-          "title": "Why QuoteMeta?",
-          "guide": "Pick what the call to `QuoteMeta` is for.",
-          "code": "name := \"a.b\"\nre := regexp.MustCompile(\n    \"^\" + regexp.QuoteMeta(name) + \"$\",\n)",
-          "options": [
-            "Checks the pattern for syntax errors",
-            "Makes the match ignore letter case",
-            "Matches the name literally, dot included",
-            "Turns the name into capture groups"
+          "type": "typing",
+          "id": "quote-meta",
+          "title": "Match a name literally",
+          "guide": "Build a pattern around a name so its dot matches only a dot.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "package main\n\nimport (\n    \"fmt\"\n    \"regexp\"\n)\n\nfunc main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 9,
+              "guide": "Escape the name, then anchor it at both ends.",
+              "notes": [
+                {
+                  "on": "regexp.QuoteMeta",
+                  "text": "Escapes every special character of the text"
+                }
+              ],
+              "text": "    name := \"a.b\"\n    re := regexp.MustCompile(\n        \"^\" + regexp.QuoteMeta(name) + \"$\",\n    )"
+            },
+            {
+              "mode": "ghost",
+              "line": 13,
+              "guide": "Try the name and a look-alike.",
+              "text": "    fmt.Println(re.MatchString(\"a.b\"))\n    fmt.Println(re.MatchString(\"axb\"))"
+            }
           ],
-          "answer": 2,
-          "explanation": "`QuoteMeta` escapes characters like `.` so they match themselves. Without it, `a.b` would also match `axb`."
+          "output": {
+            "command": "go run main.go",
+            "text": "true\nfalse"
+          }
         },
         {
           "type": "typing",
