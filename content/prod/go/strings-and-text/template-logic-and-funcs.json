@@ -138,17 +138,17 @@
           "type": "fill-blank",
           "id": "age-check",
           "title": "Old enough",
-          "guide": "Print ok from 18 up and no below that.",
-          "code": "package main\n\nimport (\n    \"os\"\n    \"text/template\"\n)\n\nfunc main() {\n    text := \"{{___ ge . 18}}ok{{___}}no{{end}}\\n\"\n    tmpl := template.Must(\n        template.New(\"age\").Parse(text),\n    )\n    tmpl.Execute(os.Stdout, 18)\n}",
+          "guide": "Print ok when the age is over 17, and no otherwise.",
+          "code": "package main\n\nimport (\n    \"os\"\n    \"text/template\"\n)\n\nfunc main() {\n    text := \"{{if ___ . 17}}ok{{else}}no{{___}}\\n\"\n    tmpl := template.Must(\n        template.New(\"age\").Parse(text),\n    )\n    tmpl.Execute(os.Stdout, 18)\n}",
           "gaps": [
             {
               "answers": [
-                "if"
+                "gt"
               ]
             },
             {
               "answers": [
-                "else"
+                "end"
               ]
             }
           ]
@@ -525,11 +525,46 @@
           }
         },
         {
+          "type": "typing",
+          "id": "root-data",
+          "title": "Reach the outer data",
+          "guide": "Print a shared name on every line of a loop.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "package main\n\nimport (\n    \"os\"\n    \"text/template\"\n)\n\nfunc main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 9,
+              "guide": "Inside `range` the dot is the item. Reach back to the outer data.",
+              "notes": [
+                {
+                  "on": "$.shop",
+                  "text": "$ is the data given to Execute, even in a loop"
+                }
+              ],
+              "text": "    text := \"{{range .items}}\" +\n        \"{{$.shop}} sells {{.}}\\n{{end}}\"\n    tmpl := template.Must(\n        template.New(\"shop\").Parse(text),\n    )"
+            },
+            {
+              "mode": "ghost",
+              "line": 14,
+              "guide": "Pass the shop and its items together.",
+              "text": "    data := map[string]any{\n        \"shop\": \"Lu\",\n        \"items\": []string{\"tea\", \"jam\"},\n    }\n    tmpl.Execute(os.Stdout, data)"
+            }
+          ],
+          "output": {
+            "command": "go run main.go",
+            "text": "Lu sells tea\nLu sells jam"
+          }
+        },
+        {
           "type": "fill-blank",
           "id": "count-items",
           "title": "Count the items",
-          "guide": "Keep the number of items in a variable, print it, then run the template.",
-          "code": "package main\n\nimport (\n    \"os\"\n    \"text/template\"\n)\n\nfunc main() {\n    t := \"{{$n := ___ .}}{{$n}} items\\n\"\n    tmpl := template.Must(\n        template.New(\"count\").Parse(t),\n    )\n    tmpl.___(os.Stdout, []string{\"a\", \"b\"})\n}",
+          "guide": "Print each item next to the total number of items.",
+          "code": "package main\n\nimport (\n    \"os\"\n    \"text/template\"\n)\n\nfunc main() {\n    t := \"{{$n := ___ .}}{{___ .}}\" +\n        \"{{.}}/{{___}} {{end}}\\n\"\n    tmpl := template.New(\"count\")\n    template.Must(tmpl.Parse(t))\n    tmpl.Execute(os.Stdout, []string{\"a\", \"b\"})\n}",
           "gaps": [
             {
               "answers": [
@@ -538,7 +573,12 @@
             },
             {
               "answers": [
-                "Execute"
+                "range"
+              ]
+            },
+            {
+              "answers": [
+                "$n"
               ]
             }
           ]
@@ -768,25 +808,6 @@
             "command": "go run main.go",
             "text": "execution failed"
           }
-        },
-        {
-          "type": "fill-blank",
-          "id": "funcmap-fill",
-          "title": "Register a function",
-          "guide": "Register `up`, and attach it before parsing.",
-          "code": "package main\n\nimport (\n    \"os\"\n    \"strings\"\n    \"text/template\"\n)\n\nfunc main() {\n    fns := template.___{\"up\": strings.ToUpper}\n    t := template.New(\"t\").___(fns)\n    template.Must(t.Parse(\"{{up .}}\\n\"))\n    t.Execute(os.Stdout, \"hey\")\n}",
-          "gaps": [
-            {
-              "answers": [
-                "FuncMap"
-              ]
-            },
-            {
-              "answers": [
-                "Funcs"
-              ]
-            }
-          ]
         }
       ]
     }
