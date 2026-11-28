@@ -53,6 +53,21 @@
           }
         },
         {
+          "type": "typing",
+          "id": "empty-string",
+          "title": "The empty string",
+          "guide": "A string with nothing in it is a normal value.",
+          "chunks": [
+            {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
+            {"mode": "ghost", "line": 6, "guide": "A string declared without a value starts as the empty string, not `nil`.", "notes": [{"on": "var name string", "text": "Declares a string with no value: it starts empty."}, {"on": "== \"\"", "text": "Two quotes with nothing between: the empty string."}, {"on": "len(name)", "text": "Built in: the number of bytes in the string."}], "text": "    var name string\n    fmt.Println(name == \"\", len(name))"},
+            {"mode": "ghost", "line": 8, "guide": "Once it has text, it is no longer empty.", "text": "    name = \"Ana\"\n    fmt.Println(name == \"\", len(name))"}
+          ],
+          "output": {
+            "command": "go run main.go",
+            "text": "true 0\nfalse 3"
+          }
+        },
+        {
           "type": "quiz",
           "kind": "output",
           "id": "raw-or-escaped",
@@ -62,29 +77,6 @@
           "options": ["3 3", "4 3", "3 4", "4 4"],
           "answer": 2,
           "explanation": "In `a`, `\\t` is one tab byte, so it holds 3 bytes. In the raw string `b` the backslash and the `t` stay as typed, so it holds 4."
-        },
-        {
-          "type": "typing",
-          "id": "empty-string",
-          "title": "The empty string",
-          "guide": "A string with nothing in it is a normal value.",
-          "chunks": [
-            {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 6, "guide": "A string declared without a value starts as the empty string, not `nil`.", "notes": [{"on": "== \"\"", "text": "Two quotes with nothing between: the empty string."}], "text": "    var name string\n    fmt.Println(name == \"\", len(name))"},
-            {"mode": "ghost", "line": 8, "guide": "Once it has text, it is no longer empty.", "text": "    name = \"Ana\"\n    fmt.Println(name == \"\", len(name))"}
-          ],
-          "output": {
-            "command": "go run main.go",
-            "text": "true 0\nfalse 3"
-          }
-        },
-        {
-          "type": "fill-blank",
-          "id": "check-empty",
-          "title": "Check for empty",
-          "guide": "Print each message when the name is empty: first by its length, then by comparing it.",
-          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    name := \"\"\n    if ___(name) == 0 {\n        fmt.Println(\"no name\")\n    }\n    if name ___ \"\" {\n        fmt.Println(\"still empty\")\n    }\n}",
-          "gaps": [{"answers": ["len"]}, {"answers": ["=="]}]
         }
       ]
     },
@@ -123,12 +115,11 @@
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
             {"mode": "ghost", "line": 6, "guide": "Indexing a string gives one byte, which is a number, not a letter.", "notes": [{"on": "[0]", "text": "The byte at position 0: a number, not text."}], "text": "    lang := \"Go\"\n    fmt.Println(lang[0])"},
-            {"mode": "ghost", "line": 8, "guide": "Turn the byte back into text with `string`.", "text": "    fmt.Println(string(lang[0]))"},
-            {"mode": "ghost", "line": 9, "guide": "A byte can be compared with a character literal.", "text": "    fmt.Println(lang[0] == 'G')"}
+            {"mode": "ghost", "line": 8, "guide": "Turn the byte back into text with `string`.", "notes": [{"on": "string(lang[0])", "text": "Turns a byte into a one-letter string."}], "text": "    fmt.Println(string(lang[0]))"}
           ],
           "output": {
             "command": "go run main.go",
-            "text": "71\nG\ntrue"
+            "text": "71\nG"
           }
         },
         {
@@ -150,7 +141,7 @@
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
             {"mode": "ghost", "line": 6, "guide": "A string is cut like a slice. The result is a new string.", "notes": [{"on": "date[:4]", "text": "Bytes 0 to 3: the piece is a string."}], "text": "    date := \"2026-11-04\"\n    year := date[:4]"},
-            {"mode": "ghost", "line": 8, "guide": "The positions count bytes from the start.", "text": "    month := date[5:7]\n    day := date[8:]\n    fmt.Println(year, month, day)"}
+            {"mode": "ghost", "line": 8, "guide": "The positions count bytes from the start.", "notes": [{"on": "date[5:7]", "text": "Starts at 5 and stops before 7."}, {"on": "date[8:]", "text": "No end: runs to the end of the string."}], "text": "    month := date[5:7]\n    day := date[8:]\n    fmt.Println(year, month, day)"}
           ],
           "output": {
             "command": "go run main.go",
@@ -210,14 +201,6 @@
           }
         },
         {
-          "type": "fill-blank",
-          "id": "first-and-last",
-          "title": "First and last",
-          "guide": "Read the first and the last byte of the word.",
-          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    word := \"gopher\"\n    last := word[___(word)-1]\n    first := word[___]\n    fmt.Println(first, last)\n}",
-          "gaps": [{"answers": ["len"]}, {"answers": ["0"]}]
-        },
-        {
           "type": "typing",
           "id": "compare-strings",
           "title": "Compare strings",
@@ -225,12 +208,12 @@
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
             {"mode": "ghost", "line": 6, "guide": "`==` needs every byte to match, so the case counts.", "text": "    lang := \"Go\"\n    fmt.Println(lang == \"Go\", lang == \"go\")"},
-            {"mode": "ghost", "line": 8, "guide": "`<` compares from the left. Uppercase letters come before lowercase ones.", "notes": [{"on": "up < low", "text": "Z is byte 90 and a is 97, so Z comes first."}], "text": "    low := \"apple\"\n    up := \"Zebra\"\n    fmt.Println(low < \"banana\")\n    fmt.Println(up < low)"},
-            {"mode": "ghost", "line": 12, "guide": "A string that is the start of another sorts first.", "text": "    fmt.Println(lang < \"Gopher\")"}
+            {"mode": "ghost", "line": 8, "guide": "`<` compares from the left. Uppercase letters come before lowercase ones.", "notes": [{"on": "up < low", "text": "Z is byte 90 and a is 97, so Z comes first."}], "text": "    low := \"apple\"\n    up := \"Zebra\"\n    fmt.Println(up < low)"},
+            {"mode": "ghost", "line": 11, "guide": "A string that is the start of another sorts first.", "text": "    fmt.Println(lang < \"Gopher\")"}
           ],
           "output": {
             "command": "go run main.go",
-            "text": "true false\ntrue\ntrue\ntrue"
+            "text": "true false\ntrue\ntrue"
           }
         },
         {
