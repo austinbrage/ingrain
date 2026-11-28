@@ -38,28 +38,28 @@
               "guide": "`IsLetter` is true for a letter of any alphabet, not only English ones.",
               "notes": [
                 {
-                  "on": "unicode.IsLetter(letter)",
+                  "on": "unicode.IsLetter('世')",
                   "text": "Takes a rune and answers true or false."
                 }
               ],
-              "text": "    letter := 'ñ'\n    fmt.Println(unicode.IsLetter(letter))\n    fmt.Println(unicode.IsLetter('世'))"
+              "text": "    fmt.Println(unicode.IsLetter('世'))"
             },
             {
               "mode": "ghost",
-              "line": 12,
+              "line": 10,
               "guide": "`IsDigit` is true for characters that are digits.",
-              "text": "    fmt.Println(unicode.IsDigit('7'))\n    fmt.Println(unicode.IsDigit('x'))"
+              "text": "    fmt.Println(unicode.IsDigit('x'))"
             },
             {
               "mode": "ghost",
-              "line": 14,
+              "line": 11,
               "guide": "`IsSpace` is true for a space, a tab or a line break.",
-              "text": "    fmt.Println(unicode.IsSpace('\\t'))\n    fmt.Println(unicode.IsSpace('_'))"
+              "text": "    fmt.Println(unicode.IsSpace('\\t'))"
             }
           ],
           "output": {
             "command": "go run main.go",
-            "text": "true\ntrue\ntrue\nfalse\ntrue\nfalse"
+            "text": "true\nfalse\ntrue"
           }
         },
         {
@@ -144,15 +144,15 @@
           "title": "What does it print?",
           "guide": "Pick the output.",
           "kind": "output",
-          "code": "package main\n\nimport (\n    \"fmt\"\n    \"unicode\"\n)\n\nfunc main() {\n    r := 'Ñ'\n    fmt.Println(unicode.IsLetter(r),\n        unicode.IsUpper(r),\n        unicode.IsLower(r))\n}",
+          "code": "package main\n\nimport (\n    \"fmt\"\n    \"unicode\"\n)\n\nfunc main() {\n    fmt.Println(unicode.IsSpace(' '),\n        unicode.IsSpace('\\u00a0'),\n        unicode.IsSpace('_'))\n}",
           "options": [
             "true false false",
-            "false true false",
+            "true true true",
             "true true false",
-            "true true true"
+            "true false true"
           ],
           "answer": 2,
-          "explanation": "`Ñ` is a letter and a capital, so it is not lower case."
+          "explanation": "`IsSpace` also accepts the non-breaking space `\\u00a0`, which text copied from the web often has. An underscore is not white space."
         },
         {
           "type": "fill-blank",
@@ -386,41 +386,6 @@
       "exercises": [
         {
           "type": "typing",
-          "id": "all-letters",
-          "title": "Is it only letters?",
-          "guide": "Write a function that says whether a text has only letters.",
-          "chunks": [
-            {
-              "mode": "auto",
-              "line": 1,
-              "text": "package main\n\nimport (\n    \"fmt\"\n    \"unicode\"\n)\n"
-            },
-            {
-              "mode": "ghost",
-              "line": 8,
-              "guide": "Stop at the first character that is not a letter.",
-              "text": "func isWord(text string) bool {\n    for _, r := range text {\n        if !unicode.IsLetter(r) {\n            return false\n        }\n    }\n}\n"
-            },
-            {
-              "mode": "ghost",
-              "line": 14,
-              "guide": "If nothing failed, the text is a word, unless it is empty.",
-              "text": "    return text != \"\""
-            },
-            {
-              "mode": "ghost",
-              "line": 17,
-              "guide": "Accents count as letters, digits do not.",
-              "text": "func main() {\n    fmt.Println(isWord(\"niño\"))\n    fmt.Println(isWord(\"go2\"))\n    fmt.Println(isWord(\"\"))\n}"
-            }
-          ],
-          "output": {
-            "command": "go run main.go",
-            "text": "true\nfalse\nfalse"
-          }
-        },
-        {
-          "type": "typing",
           "id": "capitalize",
           "title": "Capitalize a word",
           "guide": "Write a function that capitalizes the first letter of a word.",
@@ -505,19 +470,19 @@
             {
               "mode": "ghost",
               "line": 11,
-              "guide": "Other scripts have their own tables, like Latin and Cyrillic.",
-              "text": "    fmt.Println(unicode.Is(unicode.Latin, 'ñ'))\n    fmt.Println(unicode.Is(unicode.Cyrillic, 'ñ'))"
+              "guide": "Other scripts have their own tables, like Latin.",
+              "text": "    fmt.Println(unicode.Is(unicode.Latin, 'ñ'))"
             },
             {
               "mode": "ghost",
-              "line": 13,
+              "line": 12,
               "guide": "Count the characters of one script in a mixed text.",
               "text": "    count := 0\n    for _, r := range \"Go 世界 2026\" {\n        if unicode.Is(unicode.Han, r) {\n            count++\n        }\n    }\n    fmt.Println(count)"
             }
           ],
           "output": {
             "command": "go run main.go",
-            "text": "true\nfalse\ntrue\nfalse\n2"
+            "text": "true\nfalse\ntrue\n2"
           }
         },
         {
