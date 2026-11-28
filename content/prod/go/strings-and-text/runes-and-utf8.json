@@ -17,6 +17,10 @@
           {
             "text": "Every character has a number in Unicode: `a` is 97 and `é` is 233. A rune is that number. Because runes are numbers, you can compare them and do math with them.\n\nThe snippet is pseudo code, not Go.",
             "code": "'a' -> 97\n'b' -> 98\n'b' - 'a' -> 1"
+          },
+          {
+            "text": "To visit every character of a string, use `range`. It gives the position of each character and the character itself, as a rune. A `_` in place of the position ignores it.\n\nThe snippet is pseudo code, not Go.",
+            "code": "for each character of \"Go\":\n  'G' -> 71\n  'o' -> 111"
           }
         ]
       },
@@ -28,7 +32,7 @@
           "guide": "A rune holds the number of a character, in any alphabet.",
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 6, "guide": "An accented letter is still one rune, with its own number.", "text": "    accent := 'é'\n    fmt.Println(accent, string(accent))"},
+            {"mode": "ghost", "line": 6, "guide": "An accented letter is still one rune, with its own number.", "notes": [{"on": "'é'", "text": "Single quotes make a rune: the number of one character."}, {"on": "string(accent)", "text": "Turns the number back into the character."}], "text": "    accent := 'é'\n    fmt.Println(accent, string(accent))"},
             {"mode": "ghost", "line": 8, "guide": "Characters from other alphabets work the same way, with bigger numbers.", "text": "    wide := '世'\n    fmt.Println(wide, string(wide))"}
           ],
           "output": {
@@ -87,7 +91,7 @@
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
             {"mode": "ghost", "line": 6, "guide": "A counter for the capitals found.", "text": "    upper := 0"},
-            {"mode": "ghost", "line": 7, "guide": "Capitals are in order in Unicode, so a rune is a capital when it sits between `'A'` and `'Z'`.", "notes": [{"on": "r >= 'A'", "text": "Compares the character's number with A's."}], "text": "    for _, r := range \"Go and Rust\" {\n        if r >= 'A' && r <= 'Z' {\n            upper++\n        }\n    }"},
+            {"mode": "ghost", "line": 7, "guide": "Capitals are in order in Unicode, so a rune is a capital when it sits between `'A'` and `'Z'`.", "notes": [{"on": "range", "text": "Visits each character of the text as a rune."}, {"on": "r >= 'A'", "text": "Compares the character's number with A's."}], "text": "    for _, r := range \"Go and Rust\" {\n        if r >= 'A' && r <= 'Z' {\n            upper++\n        }\n    }"},
             {"mode": "ghost", "line": 12, "guide": "Show the count.", "text": "    fmt.Println(upper)"}
           ],
           "output": {
@@ -220,7 +224,7 @@
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
             {"mode": "ghost", "line": 6, "guide": "Converting a string to `[]rune` makes a slice of its characters.", "notes": [{"on": "[]rune(word)", "text": "A copy with one slot per character."}], "text": "    word := \"niño\"\n    letters := []rune(word)"},
             {"mode": "ghost", "line": 8, "guide": "Now `len` and the index count characters, not bytes.", "text": "    fmt.Println(len(letters))\n    fmt.Println(string(letters[2]))"},
-            {"mode": "ghost", "line": 10, "guide": "Unlike a string, a rune slice can change in place. Convert it back to read it as text.", "text": "    letters[0] = 'N'\n    fmt.Println(string(letters))"}
+            {"mode": "ghost", "line": 10, "guide": "Unlike a string, a rune slice can change in place. Convert it back to read it as text.", "notes": [{"on": "string(letters)", "text": "Turns a rune slice back into text."}], "text": "    letters[0] = 'N'\n    fmt.Println(string(letters))"}
           ],
           "output": {
             "command": "go run main.go",
@@ -232,8 +236,8 @@
           "id": "second-letter",
           "title": "Pick a character",
           "guide": "Split the city into characters, then print how many there are and the second one.",
-          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    city := \"Málaga\"\n    letters := []___(city)\n    second := letters[___]\n    fmt.Println(len(letters), string(second))\n}",
-          "gaps": [{"answers": ["rune"]}, {"answers": ["1"]}]
+          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    city := \"Málaga\"\n    letters := []___(city)\n    second := letters[1]\n    fmt.Println(len(letters), string(second))\n}",
+          "gaps": [{"answers": ["rune"]}]
         },
         {
           "type": "typing",
@@ -285,7 +289,7 @@
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n"},
             {"mode": "ghost", "line": 5, "guide": "The function turns the text into runes and back. The reversing goes in between.", "text": "func reverse(text string) string {\n    letters := []rune(text)\n    return string(letters)\n}\n"},
-            {"mode": "ghost", "line": 7, "guide": "Swap the first and last characters, then the next pair, up to the middle.", "notes": [{"on": "len(letters)/2", "text": "Only half the pairs: swapping all would undo it."}], "text": "    last := len(letters) - 1\n    for i := 0; i < len(letters)/2; i++ {\n        j := last - i\n        letters[i], letters[j] = letters[j], letters[i]\n    }"},
+            {"mode": "ghost", "line": 7, "guide": "Swap the first and last characters, then the next pair, up to the middle.", "notes": [{"on": "len(letters)/2", "text": "Only half the pairs: swapping all would undo it."}, {"on": "letters[i], letters[j] =", "text": "Swaps two characters in one line, no temporary variable."}], "text": "    last := len(letters) - 1\n    for i := 0; i < len(letters)/2; i++ {\n        j := last - i\n        letters[i], letters[j] = letters[j], letters[i]\n    }"},
             {"mode": "ghost", "line": 15, "guide": "Reversing bytes would break `ñ`. Reversing runes does not.", "text": "func main() {\n    fmt.Println(reverse(\"Año\"))\n    fmt.Println(reverse(\"gopher\"))\n}"}
           ],
           "output": {
