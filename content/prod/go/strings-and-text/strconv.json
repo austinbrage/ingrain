@@ -100,25 +100,6 @@
           }
         },
         {
-          "type": "fill-blank",
-          "id": "check-before-use",
-          "title": "Check before use",
-          "guide": "Read the text as an int, and stop when the conversion failed.",
-          "code": "package main\n\nimport (\n    \"fmt\"\n    \"strconv\"\n)\n\nfunc main() {\n    qty, err := strconv.___(\"12\")\n    if err ___ nil {\n        return\n    }\n    fmt.Println(qty * 2)\n}",
-          "gaps": [
-            {
-              "answers": [
-                "Atoi"
-              ]
-            },
-            {
-              "answers": [
-                "!="
-              ]
-            }
-          ]
-        },
-        {
           "type": "quiz",
           "kind": "output",
           "id": "whole-numbers-only",
@@ -161,6 +142,16 @@
               "mode": "ghost",
               "line": 12,
               "guide": "`string` on a number gives the character with that code. Itoa gives the digits.",
+              "notes": [
+                {
+                  "on": "rune(65)",
+                  "text": "Makes the number a rune. Plain string(65) is flagged."
+                },
+                {
+                  "on": "strconv.Itoa(65)",
+                  "text": "The digits as text, not the character."
+                }
+              ],
               "text": "    fmt.Println(string(rune(65)))\n    fmt.Println(strconv.Itoa(65))"
             }
           ],
@@ -170,20 +161,23 @@
           }
         },
         {
-          "type": "quiz",
-          "kind": "output",
-          "id": "join-digits",
-          "title": "Plus on texts",
-          "guide": "Read the code, then pick the output.",
-          "code": "a := strconv.Itoa(7)\nb := strconv.Itoa(8)\nfmt.Println(a + b)",
-          "options": [
-            "15",
-            "78",
-            "7 8",
-            "87"
-          ],
-          "answer": 1,
-          "explanation": "Itoa gives texts, and `+` on texts joins them. The numbers are never added."
+          "type": "fill-blank",
+          "id": "check-before-use",
+          "title": "Check before use",
+          "guide": "Read the text as an int, double it, and write the total as text.",
+          "code": "package main\n\nimport (\n    \"fmt\"\n    \"strconv\"\n)\n\nfunc main() {\n    qty, err := strconv.___(\"12\")\n    if err != nil {\n        return\n    }\n    fmt.Println(\"total: \" + strconv.___(qty*2))\n}",
+          "gaps": [
+            {
+              "answers": [
+                "Atoi"
+              ]
+            },
+            {
+              "answers": [
+                "Itoa"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -329,11 +323,11 @@
                   "text": "Reads a bool: 1, t, true and True all work."
                 }
               ],
-              "text": "    ok, err := strconv.ParseBool(\"true\")\n    fmt.Println(ok, err)\n    yes, _ := strconv.ParseBool(\"1\")\n    no, _ := strconv.ParseBool(\"F\")\n    fmt.Println(yes, no)"
+              "text": "    ok, err := strconv.ParseBool(\"true\")\n    no, _ := strconv.ParseBool(\"F\")\n    fmt.Println(ok, err, no)"
             },
             {
               "mode": "ghost",
-              "line": 14,
+              "line": 12,
               "guide": "Other words are an error, and the value is false. FormatBool goes the other way.",
               "notes": [
                 {
@@ -346,7 +340,7 @@
           ],
           "output": {
             "command": "go run main.go",
-            "text": "true <nil>\ntrue false\nfalse strconv.ParseBool: parsing \"yes\": invalid syntax\ntrue"
+            "text": "true <nil> false\nfalse strconv.ParseBool: parsing \"yes\": invalid syntax\ntrue"
           }
         },
         {
@@ -398,12 +392,12 @@
                   "text": "Writes the number in base 2."
                 }
               ],
-              "text": "    fmt.Println(strconv.FormatInt(bin, 2))\n    fmt.Println(strconv.FormatInt(prefixed, 16))"
+              "text": "    fmt.Println(strconv.FormatInt(bin, 2), strconv.FormatInt(prefixed, 16))"
             }
           ],
           "output": {
             "command": "go run main.go",
-            "text": "255 <nil>\n11 31\n1011\n1f"
+            "text": "255 <nil>\n11 31\n1011 1f"
           }
         },
         {
@@ -457,11 +451,11 @@
                   "text": "Adds the double quotes, like the %q verb."
                 }
               ],
-              "text": "    fmt.Println(strconv.Quote(\"hi\"))\n    fmt.Println(strconv.Quote(\"a\\tb\"))"
+              "text": "    fmt.Println(strconv.Quote(\"hi\"), strconv.Quote(\"a\\tb\"))"
             },
             {
               "mode": "ghost",
-              "line": 11,
+              "line": 10,
               "guide": "Unquote needs a text that has quotes around it. Without them it is an error.",
               "notes": [
                 {
@@ -474,7 +468,7 @@
           ],
           "output": {
             "command": "go run main.go",
-            "text": "\"hi\"\n\"a\\tb\"\ngo <nil>\ninvalid syntax"
+            "text": "\"hi\" \"a\\tb\"\ngo <nil>\ninvalid syntax"
           }
         },
         {
@@ -582,15 +576,15 @@
           "id": "trim-first",
           "title": "Spaces around a number",
           "guide": "Read the code, then pick the output.",
-          "code": "text := \" 42 \"\nn, _ := strconv.Atoi(strings.TrimSpace(text))\nfmt.Println(n + 1)",
+          "code": "text := \" 42 \"\na, _ := strconv.Atoi(text)\nb, _ := strconv.Atoi(strings.TrimSpace(text))\nfmt.Println(a, b)",
           "options": [
-            "43",
-            "1",
-            "42",
-            "0"
+            "42 42",
+            "0 42",
+            "0 0",
+            "42 0"
           ],
-          "answer": 0,
-          "explanation": "Atoi fails on spaces, and the number would be 0. TrimSpace removes them first, so the result is 42 plus 1."
+          "answer": 1,
+          "explanation": "Atoi fails on spaces and returns 0. TrimSpace removes them first, so only the second call reads 42."
         }
       ]
     }
