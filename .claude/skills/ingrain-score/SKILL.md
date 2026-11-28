@@ -43,6 +43,7 @@ Judgment, backed by counts. Every verdict quotes its evidence.
     - **A slide can explain it simply** (one or two sentences, in its plain form, with no exercise hinging on it): it is only a **gap**, a flag and not a verdict. Fix: add that slide (`writing-rules.md`, "Concepts taught later"). The slide never says the concept is taught later and never names the course that teaches it
     - **A slide cannot explain it simply,** or the exercise hinges on it: it is **overwhelming**. Fix: a bridge exercise, or move the exercise later
 - **Repetitive is a flag, not a verdict.** A module whose exercises repeat the same forms (three exercises of the same declarations), or whose 3 or more sessions are not filled by named traps or forms, is padded. It is not overwhelming. Its fix is to trim or merge, so it gets its own label next to the verdict
+    - **Judge repetition inside the module.** Compare to the module right before it only when an exercise is nearly the same (same form, same trap). Never flag overlap with a module further back: a refresh is meant to revisit things
 - **Irrelevant is a flag, not a verdict, and it is lax.** It marks an exercise whose hinge a working programmer never meets in real code (the test is in `writing-rules.md`, "The hinge must also be used in real code"). Its fix is cut. Flag only the clear cases, like `&^`. A rare-but-real topic is not irrelevant: it gets one light exercise. In doubt, do not flag
 - **Engaging signals:** one hinge named and hit, a program that shows a result, variety across the module, the next exercise builds on the last
 
@@ -82,4 +83,4 @@ Same as the draft loop of `ingrain-exercises` ("Draft first"). The parent runs i
 - No second run and no other review: what to change is the author's answer, given by editing the draft
 
 ## Not its job
-The mechanical rules stay in `cargo test --test content`. Forward use that is not simple and named shows up here as a **gap**, and overlap with earlier modules as **repetitive**.
+The mechanical rules stay in `cargo test --test content`. Forward use that is not simple and named shows up here as a **gap**, and overlap inside the module (or with the module right before it, when nearly identical) as **repetitive**.

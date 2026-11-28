@@ -11,6 +11,9 @@ The reader is a programmer who already codes. They come to learn a new language 
   - good: "`let` is immutable here. Add `mut` to allow a change"
 - Write every guide and note in your own words, never in the author's phrasing
 - The user learns by typing the code, so the code is the lesson. Text only adds what the code does not show
+- **A course teaches its own topic as if it were new** (the author, 2026-11-24). Everything that belongs to the course's topic is taught in full, even if an earlier course touched it: `strings-and-text` teaches strings, runes and `fmt` verbs from zero. A form from another topic (slices, maps, loops, functions) used only as scaffolding is assumed known, and gets no slide, note or exercise. The exception is when the course's topic changes how that form behaves (`[]rune` conversions, `%v` on a slice): then say that, and only that. To tell them apart, ask whether the form is what the exercise teaches or only what it stands on
+
+- **Repetition is judged inside the module.** Compare an exercise to the module right before it only when it is nearly the same (same form, same trap), never to modules further back (the author, 2026-11-26)
 
 ## The non-obvious test
 Every exercise hinges on one of these. Name which one when you report:
@@ -146,7 +149,7 @@ Cutting has a floor. The rules above remove weak exercises; this says what must 
 - One idea per slide, in the markdown subset of the guide. The limits are in `docs/content-structure.md` ("Intro")
 - The module intro is an overview of what the module covers. A session intro teaches what its exercises practice
 - **The module intro shows only once.** A later session that introduces a new construct gets a short intro with its definition and form, never what its exercises hinge on
-- The text teaches. It never gives away the answer of an exercise that follows
+- The text teaches. A slide may state what a following quiz asks (the author, 2026-11-24): the user is new to the language and can only learn a fact from a slide or an earlier exercise. Never flag a slide for giving a quiz answer away; a fill-blank guide still never names its answers
 - **Pseudo code is welcome in an intro snippet,** especially for a new concept: it shows the idea before the syntax. Say in the text that it is pseudo code. A snippet that is real code uses real syntax and APIs, and compiles
 - A snippet only when the slide is about code. It is illustrative: it may use placeholder names to show a shape (`pattern_a => do_this`), but every piece of syntax and every API in it is real, and a snippet meant as real code compiles. It uses only what the course has taught, what the slide itself introduces, or a later concept used simply and explained on a slide (see "Concepts taught later")
 - The snippet does not repeat the code of an exercise, so there is still something to type or to find
