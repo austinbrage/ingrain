@@ -111,7 +111,7 @@
         "title": "The bytes package",
         "slides": [
           {
-            "text": "The `bytes` package has the same functions as `strings`, but they take and return byte slices. Slices cannot be compared with `==`, so `bytes.Equal` does that job.\n\nMost functions return a new slice, so the original stays as it was."
+            "text": "The `bytes` package has the same functions as `strings`, but they take and return byte slices. Slices cannot be compared with `==`, so `bytes.Equal` does that job.\n\nSome functions return a new slice, like `ToUpper`. Others, like `TrimSpace` and `Split`, return pieces of the original that share its memory: writing into a piece changes the original."
           }
         ]
       },
@@ -174,16 +174,17 @@
         {
           "type": "typing",
           "id": "trim-and-upper",
-          "title": "Trim and change case",
-          "guide": "Clean the white space around a line of bytes and change its case.",
+          "title": "Trim returns a piece",
+          "guide": "Clean the white space around a line of bytes, then change the result.",
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport (\n    \"bytes\"\n    \"fmt\"\n)\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 9, "guide": "Remove the spaces at both ends.", "text": "    line := []byte(\"  ok  \")\n    clean := bytes.TrimSpace(line)"},
-            {"mode": "ghost", "line": 11, "guide": "Compare the sizes, then print the cleaned line in capitals.", "text": "    fmt.Println(len(line), len(clean))\n    fmt.Println(string(bytes.ToUpper(clean)))"}
+            {"mode": "ghost", "line": 9, "guide": "Remove the spaces at both ends.", "notes": [{"on": "bytes.TrimSpace(", "text": "Returns a piece of the same slice, not a copy"}], "text": "    line := []byte(\"  ok  \")\n    clean := bytes.TrimSpace(line)"},
+            {"mode": "ghost", "line": 11, "guide": "The cleaned slice is shorter.", "text": "    fmt.Println(len(line), len(clean))"},
+            {"mode": "ghost", "line": 12, "guide": "Writing into the cleaned slice changes the original too. Quote it to see the spaces.", "notes": [{"on": "clean[0] = 'O'", "text": "Also changes line, which shares the memory"}], "text": "    clean[0] = 'O'\n    fmt.Printf(\"%q\\n\", string(line))"}
           ],
           "output": {
             "command": "go run main.go",
-            "text": "6 2\nOK"
+            "text": "6 2\n\"  Ok  \""
           }
         },
         {
@@ -208,7 +209,8 @@
             "text": "A `bytes.Buffer` is a builder you can also read from: you write bytes in, and you read them back out. Reading uses the data up, so the buffer holds only what is left."
           },
           {
-            "text": "Go converts between strings, bytes, runes and numbers, and some conversions do not mean what they seem. A number turned into text with `string` becomes a character, not its digits."
+            "text": "A byte slice holds UTF-8, so one character can take several bytes. `utf8.DecodeRune` reads the first character of a byte slice and tells how many bytes it took.\n\nThe snippet is pseudo code, not Go.",
+            "code": "bytes of \"ñ!\": [195 169 33]\ndecode first -> 'ñ', 2 bytes\nmove 2 bytes ahead\ndecode next  -> '!', 1 byte"
           }
         ]
       },
@@ -282,17 +284,17 @@
         },
         {
           "type": "typing",
-          "id": "number-as-text",
-          "title": "A number as text",
-          "guide": "Turn a number into a character, and into its digits.",
+          "id": "decode-from-bytes",
+          "title": "Decode characters from bytes",
+          "guide": "Read the characters out of a byte slice, one at a time.",
           "chunks": [
-            {"mode": "auto", "line": 1, "text": "package main\n\nimport (\n    \"fmt\"\n    \"strconv\"\n)\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 9, "guide": "To read a number as a character code, go through a rune.", "notes": [{"on": "rune(n)", "text": "Says the number is a character code, not digits"}], "text": "    n := 65\n    fmt.Println(string(rune(n)))"},
-            {"mode": "ghost", "line": 11, "guide": "To get its digits as text, use strconv.", "text": "    fmt.Println(strconv.Itoa(n))"}
+            {"mode": "auto", "line": 1, "text": "package main\n\nimport (\n    \"fmt\"\n    \"unicode/utf8\"\n)\n\nfunc main() {\n}"},
+            {"mode": "ghost", "line": 9, "guide": "The imports, with `unicode/utf8`, are already in the file. The `ñ` takes two bytes.", "text": "    raw := []byte(\"añ!\")"},
+            {"mode": "ghost", "line": 10, "guide": "DecodeRune reads the first character and tells how many bytes it used. Move past them and repeat.", "notes": [{"on": "utf8.DecodeRune(raw)", "text": "Gives the first character and its size in bytes"}, {"on": "raw = raw[size:]", "text": "Drops the bytes just read"}], "text": "    for len(raw) > 0 {\n        r, size := utf8.DecodeRune(raw)\n        fmt.Println(string(r), size)\n        raw = raw[size:]\n    }"}
           ],
           "output": {
             "command": "go run main.go",
-            "text": "A\n65"
+            "text": "a 1\nñ 2\n! 1"
           }
         }
       ]
