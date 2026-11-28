@@ -445,6 +445,9 @@
           },
           {
             "text": "When the text has a known shape, `fmt.Sscan` and `fmt.Sscanf` read values straight into variables. They need the address of each variable, written with `&`: `&n` is where `n` lives, so the function can fill it in."
+          },
+          {
+            "text": "A `bufio.Reader` has no line limit. `ReadString` reads up to a delimiter and returns it with the text. At the end of the input it returns what is left, together with the error `io.EOF`."
           }
         ]
       },
@@ -546,7 +549,7 @@
                 },
                 {
                   "on": "&name",
-                  "text": "Lets Sscan fill name. Pointers come later"
+                  "text": "Gives Sscan the place where the value is stored"
                 }
               ],
               "text": "    n, err := fmt.Sscan(\"ana 31\", &name, &age)"
@@ -613,7 +616,7 @@
           "id": "scan-a-range",
           "title": "Read a range",
           "guide": "Read the two ends of a range with a format, then print them and how many values were read.",
-          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    var lo, hi int\n    n, err := fmt.___(\"3-9\", \"%d-%d\", &lo, &hi)\n    if err != nil {\n        return\n    }\n    fmt.Println(lo, hi, ___)\n}",
+          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    var a, b int\n    n, err := fmt.___(\"3-9\", \"%d-%d\", &a, ___b)\n    if err != nil {\n        return\n    }\n    fmt.Println(a, b, n)\n}",
           "gaps": [
             {
               "answers": [
@@ -622,7 +625,7 @@
             },
             {
               "answers": [
-                "n"
+                "&"
               ]
             }
           ]
