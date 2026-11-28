@@ -118,10 +118,10 @@
         },
         {
           "type": "fill-blank",
-          "id": "fill-the-builder",
+          "id": "text-and-size",
           "title": "Fill the builder",
-          "guide": "Declare a builder, write two pieces and print the text.",
-          "code": "package main\n\nimport (\n    \"fmt\"\n    \"strings\"\n)\n\nfunc main() {\n    var sb strings.___\n    sb.___(\"hello\")\n    sb.WriteString(\" world\")\n    fmt.Println(sb.___())\n}",
+          "guide": "Declare a builder, write a word, then print the text and its size in bytes.",
+          "code": "package main\n\nimport (\n    \"fmt\"\n    \"strings\"\n)\n\nfunc main() {\n    var sb strings.___\n    sb.WriteString(\"hello\")\n    fmt.Println(sb.___(), sb.___())\n}",
           "gaps": [
             {
               "answers": [
@@ -130,12 +130,12 @@
             },
             {
               "answers": [
-                "WriteString"
+                "String"
               ]
             },
             {
               "answers": [
-                "String"
+                "Len"
               ]
             }
           ]
@@ -256,10 +256,10 @@
         },
         {
           "type": "fill-blank",
-          "id": "dash-between",
-          "title": "A dash and a letter",
-          "guide": "Add the dash as a byte and the accented letter as a character.",
-          "code": "package main\n\nimport (\n    \"fmt\"\n    \"strings\"\n)\n\nfunc main() {\n    var sb strings.Builder\n    sb.WriteString(\"ab\")\n    sb.___('-')\n    sb.___('é')\n    fmt.Println(sb.String())\n}",
+          "id": "wide-character",
+          "title": "A dash and a wide character",
+          "guide": "Add a dash and a wide character to the text.",
+          "code": "package main\n\nimport (\n    \"fmt\"\n    \"strings\"\n)\n\nfunc main() {\n    var sb strings.Builder\n    sb.WriteString(\"go\")\n    sb.___('-')\n    sb.___('世')\n    fmt.Println(sb.String(), sb.Len())\n}",
           "gaps": [
             {
               "answers": [
@@ -364,12 +364,12 @@
                   "text": "Throws away the text written so far."
                 }
               ],
-              "text": "    sb.Reset()\n    fmt.Println(sb.Len())\n    sb.WriteString(\"final\")\n    fmt.Println(sb.String())"
+              "text": "    sb.Reset()\n    sb.WriteString(\"final\")\n    fmt.Println(sb.String())"
             }
           ],
           "output": {
             "command": "go run main.go",
-            "text": "0\n5\n0\nfinal"
+            "text": "0\n5\nfinal"
           }
         }
       ]
