@@ -50,22 +50,18 @@
             {
               "mode": "ghost",
               "line": 11,
-              "guide": "`ContainsAny` is true if any one of the characters appears. `ContainsRune` looks for a single rune.",
+              "guide": "`ContainsAny` is true if any one of the characters appears.",
               "notes": [
                 {
                   "on": "ContainsAny",
                   "text": "Each character of the second string is tried alone."
-                },
-                {
-                  "on": "ContainsRune",
-                  "text": "Takes one rune, not a string."
                 }
               ],
-              "text": "    fmt.Println(strings.ContainsAny(email, \"!#\"))\n    fmt.Println(strings.ContainsRune(email, '@'))"
+              "text": "    fmt.Println(strings.ContainsAny(email, \"!#\"))"
             },
             {
               "mode": "ghost",
-              "line": 13,
+              "line": 12,
               "guide": "`HasPrefix` and `HasSuffix` only look at the start and the end.",
               "notes": [
                 {
@@ -78,7 +74,7 @@
           ],
           "output": {
             "command": "go run main.go",
-            "text": "true\nfalse\ntrue\ntrue\nfalse"
+            "text": "true\nfalse\ntrue\nfalse"
           }
         },
         {
@@ -443,6 +439,12 @@
               "mode": "ghost",
               "line": 12,
               "guide": "Without the separator, found is false.",
+              "notes": [
+                {
+                  "on": "_, _, found =",
+                  "text": "Plain = reuses found, and each _ drops a value."
+                }
+              ],
               "text": "    _, _, found = strings.Cut(\"port\", \"=\")\n    fmt.Println(found)"
             },
             {
@@ -475,7 +477,11 @@
             "code": "name = \"ana\"\nbig = upper(name)  -> \"ANA\"\nname is still \"ana\""
           },
           {
-            "text": "`Trim` removes characters from a set, while `TrimPrefix` and `TrimSuffix` remove an exact piece of text. `Map` and `FieldsFunc` take a function that decides about each rune."
+            "text": "`Trim` removes characters from a set, while `TrimPrefix` and `TrimSuffix` remove an exact piece of text."
+          },
+          {
+            "text": "`Map` and `FieldsFunc` take a function that decides about each rune. A function literal is a function written in place, with no name: keep it in a variable or pass it straight in.",
+            "code": "isComma := func(r rune) bool {\n    return r == ','\n}"
           }
         ]
       },
@@ -565,36 +571,14 @@
             {
               "mode": "ghost",
               "line": 13,
-              "guide": "If the string does not end with it, nothing changes.",
-              "text": "    fmt.Println(strings.TrimSuffix(file, \".go\"))"
-            },
-            {
-              "mode": "ghost",
-              "line": 14,
               "guide": "`Trim` takes a set of characters, not a word. `TrimPrefix` takes the exact text.",
               "text": "    fmt.Println(strings.Trim(\"moon\", \"mo\"))\n    fmt.Println(strings.TrimPrefix(\"moon\", \"mo\"))"
             }
           ],
           "output": {
             "command": "go run main.go",
-            "text": "1.4.2\nreport\nreport.pdf\nn\non"
+            "text": "1.4.2\nreport\nn\non"
           }
-        },
-        {
-          "type": "quiz",
-          "kind": "output",
-          "id": "trim-output",
-          "title": "What does it print?",
-          "guide": "Read the code, then pick the output.",
-          "code": "package main\n\nimport (\n    \"fmt\"\n    \"strings\"\n)\n\nfunc main() {\n    a := strings.Trim(\"abcba\", \"ab\")\n    b := strings.TrimPrefix(\"abcba\", \"ab\")\n    fmt.Println(a, b)\n}",
-          "options": [
-            "c cba",
-            "cba c",
-            "c c",
-            "cba cba"
-          ],
-          "answer": 0,
-          "explanation": "`Trim` removes every `a` and `b` from both ends, leaving `c`. `TrimPrefix` removes the exact text `ab` once, leaving `cba`."
         },
         {
           "type": "typing",
@@ -737,6 +721,10 @@
               "guide": "The function gets a rune and returns the rune to use. Returning -1 drops it.",
               "notes": [
                 {
+                  "on": "func(r rune) rune",
+                  "text": "A function written in place and kept in a variable."
+                },
+                {
                   "on": "return -1",
                   "text": "A negative result removes the character."
                 }
@@ -763,6 +751,10 @@
                 {
                   "on": "strings.FieldsFunc(",
                   "text": "Like Split, but the separator is any rune you choose."
+                },
+                {
+                  "on": "func(r rune) bool",
+                  "text": "The same kind of function, passed straight in as the argument."
                 }
               ],
               "text": "    parts := strings.FieldsFunc(\"a;b,c\", func(r rune) bool {\n        return r == ';' || r == ','\n    })\n    fmt.Println(parts)"
