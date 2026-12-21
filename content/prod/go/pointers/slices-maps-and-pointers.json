@@ -125,47 +125,12 @@
               "mode": "ghost",
               "line": 8,
               "guide": "Pass the address of the slice variable.",
-              "text": "func main() {\n    tags := []string{\"go\"}\n    addTag(&tags, \"cli\")\n    addTag(&tags, \"tui\")\n    fmt.Println(tags, len(tags))\n}"
+              "text": "func main() {\n    tags := []string{\"go\"}\n\n    addTag(&tags, \"cli\")\n    addTag(&tags, \"tui\")\n\n    fmt.Println(tags, len(tags))\n}"
             }
           ],
           "output": {
             "command": "go run main.go",
             "text": "[go cli tui] 3"
-          }
-        },
-        {
-          "type": "typing",
-          "id": "index-through-pointer",
-          "title": "Index through the pointer",
-          "guide": "Reach the elements from a pointer to a slice.",
-          "chunks": [
-            {
-              "mode": "auto",
-              "line": 1,
-              "text": "package main\n\nimport \"fmt\"\n"
-            },
-            {
-              "mode": "ghost",
-              "line": 5,
-              "guide": "You cannot index a pointer. Dereference it first, in parentheses, then index.",
-              "notes": [
-                {
-                  "on": "(*tags)[0]",
-                  "text": "Dereference first, then index the slice."
-                }
-              ],
-              "text": "func setFirst(tags *[]string, tag string) {\n    (*tags)[0] = tag\n}\n"
-            },
-            {
-              "mode": "ghost",
-              "line": 8,
-              "guide": "Elements alone need no pointer: a plain slice would work here.",
-              "text": "func main() {\n    tags := []string{\"go\", \"cli\"}\n    setFirst(&tags, \"rust\")\n    fmt.Println(tags)\n}"
-            }
-          ],
-          "output": {
-            "command": "go run main.go",
-            "text": "[rust cli]"
           }
         },
         {
@@ -201,7 +166,7 @@
               "mode": "ghost",
               "line": 13,
               "guide": "Both calls change the caller's slice.",
-              "text": "func main() {\n    nums := []int{1, 2}\n    push(&nums, 3)\n    push(&nums, 4)\n    top := pop(&nums)\n    fmt.Println(top, nums)\n}"
+              "text": "func main() {\n    nums := []int{1, 2}\n\n    push(&nums, 3)\n    push(&nums, 4)\n    top := pop(&nums)\n\n    fmt.Println(top, nums)\n}"
             }
           ],
           "output": {
@@ -317,7 +282,7 @@
                   "text": "t is a copy of the element."
                 }
               ],
-              "text": "    tasks := []Task{{name: \"write\"}, {name: \"test\"}}\n    for _, t := range tasks {\n        t.done = true\n    }\n    fmt.Println(tasks)"
+              "text": "    tasks := []Task{{name: \"write\"}, {name: \"test\"}}\n\n    for _, t := range tasks {\n        t.done = true\n    }\n\n    fmt.Println(tasks)"
             }
           ],
           "output": {
@@ -356,7 +321,7 @@
                   "text": "The field of the element itself."
                 }
               ],
-              "text": "    tasks := []Task{{name: \"write\"}, {name: \"test\"}}\n    for i := range tasks {\n        tasks[i].done = true\n    }\n    fmt.Println(tasks)"
+              "text": "    tasks := []Task{{name: \"write\"}, {name: \"test\"}}\n\n    for i := range tasks {\n        tasks[i].done = true\n    }\n\n    fmt.Println(tasks)"
             }
           ],
           "output": {
@@ -411,32 +376,13 @@
                   "text": "Only touch the task when it was found."
                 }
               ],
-              "text": "    tasks := []Task{{name: \"write\"}, {name: \"test\"}}\n    t := find(tasks, \"test\")\n    if t != nil {\n        t.done = true\n    }\n    fmt.Println(tasks)\n    fmt.Println(find(tasks, \"ship\") == nil)"
+              "text": "    tasks := []Task{{name: \"write\"}, {name: \"test\"}}\n\n    t := find(tasks, \"test\")\n    if t != nil {\n        t.done = true\n    }\n\n    fmt.Println(tasks)\n    fmt.Println(find(tasks, \"ship\") == nil)"
             }
           ],
           "output": {
             "command": "go run main.go",
             "text": "[{write false} {test true}]\ntrue"
           }
-        },
-        {
-          "type": "fill-blank",
-          "id": "mark-all-done",
-          "title": "Mark every task",
-          "guide": "Mark all the tasks done through their index.",
-          "code": "package main\n\nimport \"fmt\"\n\ntype Task struct{ done bool }\n\nfunc main() {\n    tasks := []Task{{}}\n    for i := ___ tasks {\n        tasks[i].___ = true\n    }\n    fmt.Println(tasks)\n}",
-          "gaps": [
-            {
-              "answers": [
-                "range"
-              ]
-            },
-            {
-              "answers": [
-                "done"
-              ]
-            }
-          ]
         },
         {
           "type": "typing",
@@ -473,7 +419,7 @@
                   "text": "Dereference the element to print the struct."
                 }
               ],
-              "text": "    tasks := []*Task{{name: \"write\"}, {name: \"test\"}}\n    for _, t := range tasks {\n        t.done = true\n    }\n    fmt.Println(*tasks[0], *tasks[1])"
+              "text": "    tasks := []*Task{{name: \"write\"}, {name: \"test\"}}\n\n    for _, t := range tasks {\n        t.done = true\n    }\n\n    fmt.Println(*tasks[0], *tasks[1])"
             }
           ],
           "output": {
@@ -507,7 +453,7 @@
                   "text": "Points at the element in the current array."
                 }
               ],
-              "text": "    scores := []int{1, 2, 3}\n    first := &scores[0]\n    scores = append(scores, 4)\n    *first = 99\n    fmt.Println(scores[0], *first)"
+              "text": "    scores := []int{1, 2, 3}\n    first := &scores[0]\n\n    scores = append(scores, 4)\n    *first = 99\n\n    fmt.Println(scores[0], *first)"
             }
           ],
           "output": {
@@ -523,6 +469,9 @@
         "title": "Maps of structs",
         "slides": [
           {
+            "text": "A map works like a slice header: it is a small value that points at the entries. Assigning a map or passing it to a function shares the entries, so a write through any copy shows in all of them, with no pointer needed."
+          },
+          {
             "text": "A map value is not an address you can take, so the struct you read is a copy. Go will not even let you write `inv[key].stock--` when the values are structs.\n\nThe snippet is pseudo code, not Go.",
             "code": "item = copy of map[key]\nchange item\nmap[key] = item"
           },
@@ -532,6 +481,47 @@
         ]
       },
       "exercises": [
+        {
+          "type": "typing",
+          "id": "map-is-shared",
+          "title": "A map is shared",
+          "guide": "Write to one map through two names and a function.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "package main\n\nimport \"fmt\"\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "The function gets the same map, so its write reaches the caller.",
+              "notes": [
+                {
+                  "on": "stock[\"pen\"] += 5",
+                  "text": "Writes into the caller's map."
+                }
+              ],
+              "text": "func restock(stock map[string]int) {\n    stock[\"pen\"] += 5\n}\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 9,
+              "guide": "Both names reach one map, so both writes show.",
+              "notes": [
+                {
+                  "on": "alias := stock",
+                  "text": "Copies the map reference, not the entries."
+                }
+              ],
+              "text": "func main() {\n    stock := map[string]int{\"pen\": 10}\n    alias := stock\n\n    restock(stock)\n    alias[\"ink\"] = 4\n\n    fmt.Println(stock)\n}"
+            }
+          ],
+          "output": {
+            "command": "go run main.go",
+            "text": "map[ink:4 pen:15]"
+          }
+        },
         {
           "type": "typing",
           "id": "struct-from-map",
@@ -568,7 +558,7 @@
                   "text": "Writes the changed copy back."
                 }
               ],
-              "text": "    inv := map[string]Item{\"pen\": {stock: 10, price: 2}}\n    item := inv[\"pen\"]\n    item.stock--\n    fmt.Println(inv[\"pen\"].stock)\n    inv[\"pen\"] = item\n    fmt.Println(inv[\"pen\"].stock)"
+              "text": "    inv := map[string]Item{\"pen\": {stock: 10, price: 2}}\n\n    item := inv[\"pen\"]\n    item.stock--\n    fmt.Println(inv[\"pen\"].stock)\n\n    inv[\"pen\"] = item\n    fmt.Println(inv[\"pen\"].stock)"
             }
           ],
           "output": {
@@ -607,7 +597,7 @@
                   "text": "Changes the stored struct directly."
                 }
               ],
-              "text": "    inv := map[string]*Item{\"pen\": {stock: 10, price: 2}}\n    inv[\"pen\"].stock--\n    fmt.Println(inv[\"pen\"].stock)\n    inv[\"ink\"] = &Item{stock: 4, price: 5}\n    fmt.Println(len(inv))"
+              "text": "    inv := map[string]*Item{\"pen\": {stock: 10, price: 2}}\n\n    inv[\"pen\"].stock--\n    fmt.Println(inv[\"pen\"].stock)\n\n    inv[\"ink\"] = &Item{stock: 4, price: 5}\n    fmt.Println(len(inv))"
             }
           ],
           "output": {
@@ -646,7 +636,7 @@
                   "text": "A missing key gives a nil pointer."
                 }
               ],
-              "text": "    inv := map[string]*Item{\"pen\": {stock: 10}}\n    item, ok := inv[\"ink\"]\n    fmt.Println(item == nil, ok)\n    if ok {\n        item.stock--\n    } else {\n        fmt.Println(\"no ink\")\n    }"
+              "text": "    inv := map[string]*Item{\"pen\": {stock: 10}}\n\n    item, ok := inv[\"ink\"]\n    fmt.Println(item == nil, ok)\n\n    if ok {\n        item.stock--\n    } else {\n        fmt.Println(\"no ink\")\n    }"
             }
           ],
           "output": {
@@ -656,19 +646,19 @@
         },
         {
           "type": "fill-blank",
-          "id": "use-if-found",
-          "title": "Use it if found",
-          "guide": "Lower the stock only when the pen exists.",
-          "code": "package main\n\nimport \"fmt\"\n\ntype Item struct{ stock int }\n\nfunc main() {\n    inv := map[string]*Item{\"pen\": {stock: 10}}\n    ___, ok := inv[\"pen\"]\n    if ___ {\n        item.stock--\n    }\n    fmt.Println(inv[\"pen\"].stock)\n}",
+          "id": "lower-if-found",
+          "title": "Lower it if found",
+          "guide": "Make the map hold pointers, then lower the stock only if the pen exists.",
+          "code": "package main\n\nimport \"fmt\"\n\ntype Item struct{ stock int }\n\nfunc main() {\n    inv := map[string]___Item{\"pen\": {stock: 10}}\n    item := inv[\"pen\"]\n    if item != ___ {\n        item.stock--\n    }\n    fmt.Println(inv[\"pen\"].stock)\n}",
           "gaps": [
             {
               "answers": [
-                "item"
+                "*"
               ]
             },
             {
               "answers": [
-                "ok"
+                "nil"
               ]
             }
           ]
@@ -679,7 +669,7 @@
           "title": "Two keys, one item",
           "guide": "Pick what main prints.",
           "kind": "output",
-          "code": "func main() {\n    pen := &Item{stock: 10}\n    inv := map[string]*Item{\n        \"pen\":  pen,\n        \"biro\": pen,\n    }\n    inv[\"pen\"].stock = 3\n    fmt.Println(inv[\"biro\"].stock)\n}",
+          "code": "func main() {\n    pen := &Item{stock: 10}\n    inv := map[string]*Item{\n        \"pen\":  pen,\n        \"biro\": pen,\n    }\n\n    inv[\"pen\"].stock = 3\n    fmt.Println(inv[\"biro\"].stock)\n}",
           "options": [
             "10",
             "0",
@@ -727,7 +717,7 @@
           "title": "Copy a struct",
           "guide": "Pick what main prints.",
           "kind": "output",
-          "code": "type Team struct {\n    members []string\n}\n\nfunc main() {\n    a := Team{[]string{\"Ana\", \"Eva\"}}\n    b := a\n    b.members[0] = \"Zed\"\n    fmt.Println(a.members[0])\n}",
+          "code": "type Team struct {\n    members []string\n}\n\nfunc main() {\n    a := Team{[]string{\"Ana\", \"Eva\"}}\n    b := a\n\n    b.members[0] = \"Zed\"\n    fmt.Println(a.members[0])\n}",
           "options": [
             "Ana",
             "Zed",
@@ -772,7 +762,7 @@
                   "text": "Fills the new array from the old one."
                 }
               ],
-              "text": "    a := Team{members: []string{\"Ana\", \"Eva\"}}\n    b := Team{members: make([]string, len(a.members))}\n    copy(b.members, a.members)\n    b.members[0] = \"Zed\"\n    fmt.Println(a.members, b.members)"
+              "text": "    a := Team{members: []string{\"Ana\", \"Eva\"}}\n    b := Team{members: make([]string, len(a.members))}\n    copy(b.members, a.members)\n\n    b.members[0] = \"Zed\"\n    fmt.Println(a.members, b.members)"
             }
           ],
           "output": {
@@ -805,7 +795,7 @@
           "title": "Copy a slice of pointers",
           "guide": "Pick what main prints.",
           "kind": "output",
-          "code": "type Task struct {\n    name string\n}\n\nfunc main() {\n    a := []*Task{{name: \"write\"}}\n    b := make([]*Task, 1)\n    copy(b, a)\n    b[0].name = \"test\"\n    fmt.Println(a[0].name)\n}",
+          "code": "type Task struct {\n    name string\n}\n\nfunc main() {\n    a := []*Task{{name: \"write\"}}\n    b := make([]*Task, 1)\n    copy(b, a)\n\n    b[0].name = \"test\"\n    fmt.Println(a[0].name)\n}",
           "options": [
             "write",
             "test",
@@ -850,7 +840,7 @@
                   "text": "Stores a pointer to the new copy."
                 }
               ],
-              "text": "    a := map[string]*Item{\"pen\": {stock: 10}, \"ink\": {stock: 4}}\n    b := make(map[string]*Item, len(a))\n    for k, v := range a {\n        c := *v\n        b[k] = &c\n    }\n    b[\"pen\"].stock = 7\n    fmt.Println(a[\"pen\"].stock, b[\"pen\"].stock, b[\"ink\"].stock)"
+              "text": "    a := map[string]*Item{\"pen\": {stock: 10}, \"ink\": {stock: 4}}\n    b := make(map[string]*Item, len(a))\n\n    for k, v := range a {\n        c := *v\n        b[k] = &c\n    }\n\n    b[\"pen\"].stock = 7\n    fmt.Println(a[\"pen\"].stock, b[\"pen\"].stock, b[\"ink\"].stock)"
             }
           ],
           "output": {
