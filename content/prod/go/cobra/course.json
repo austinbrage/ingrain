@@ -1,0 +1,51 @@
+{
+  "id": "cobra",
+  "module_sections": [
+    {
+      "name": "Commands",
+      "tier": "basic",
+      "modules": [
+        { "id": "root-command", "name": "Root command", "sessions": 1 },
+        { "id": "subcommands", "name": "Subcommands", "sessions": 1 },
+        { "id": "flags", "name": "Flags", "sessions": 1 }
+      ]
+    },
+    {
+      "name": "Input",
+      "tier": "medium",
+      "modules": [
+        { "id": "persistent-flags", "name": "Persistent flags", "sessions": 1 },
+        { "id": "required-flags-and-groups", "name": "Required flags & groups", "sessions": 1 },
+        { "id": "positional-arguments", "name": "Positional arguments", "sessions": 1 }
+      ]
+    },
+    {
+      "name": "Command lifecycle",
+      "tier": "medium",
+      "modules": [
+        { "id": "run-with-errors", "name": "Run with errors", "sessions": 1 },
+        { "id": "hooks", "name": "Hooks", "sessions": 1 },
+        { "id": "input-and-output-streams", "name": "Input & output streams", "sessions": 1 },
+        { "id": "command-context", "name": "Command context", "sessions": 1 }
+      ]
+    },
+    {
+      "name": "Polishing a CLI",
+      "tier": "medium",
+      "modules": [
+        { "id": "help-and-usage", "name": "Help and usage", "sessions": 1 },
+        { "id": "aliases-and-suggestions", "name": "Aliases & suggestions", "sessions": 1 },
+        { "id": "hidden-and-deprecated", "name": "Hidden & deprecated", "sessions": 1 },
+        { "id": "project-layout", "name": "Project layout", "sessions": 1 }
+      ]
+    },
+    {
+      "name": "Completion and testing",
+      "tier": "advanced",
+      "modules": [
+        { "id": "shell-completion", "name": "Shell completion", "sessions": 1 },
+        { "id": "testing-commands", "name": "Testing commands", "sessions": 1 }
+      ]
+    }
+  ]
+}
