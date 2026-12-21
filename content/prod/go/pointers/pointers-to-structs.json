@@ -4,15 +4,15 @@
     "title": "Pointers to structs",
     "slides": [
       {
-        "text": "Go programs share a record by pointing at it instead of copying it. A function, a list or a tree node can all reach the same struct.\n\nYou will create a pointer to a struct, reach its fields, share it, copy it, pass it to functions and compare it."
+        "text": "A struct is a **value** in Go. Assigning it or passing it to a function copies every field.\n\nSo a function that changes the struct it received changes only its own copy, and the caller's record stays as it was. A big struct is also costly to copy again and again.",
+        "code": "type Player struct{ score int }\n\nfunc reward(p Player) {\n    p.score += 5\n}\n\nfunc main() {\n    ana := Player{score: 10}\n\n    reward(ana)\n\n    fmt.Println(ana.score) // 10\n}"
       },
       {
-        "text": "The examples use small structs: a group of named fields, declared with `type` and `struct`. Structs get their own course later, so here you only need their shape.",
-        "code": "type Player struct {\n    name  string\n    score int\n}"
+        "text": "A **pointer to a struct** holds the address of one record. Copying the pointer copies only the address, so every holder reaches that same record.\n\nThat is how a function changes the caller's struct, and how several parts of a program, a list or a tree share one record.",
+        "code": "type Player struct{ score int }\n\nfunc reward(p *Player) {\n    p.score += 5\n}\n\nfunc main() {\n    ana := &Player{score: 10}\n\n    reward(ana)\n\n    fmt.Println(ana.score) // 15\n}"
       },
       {
-        "text": "A literal builds a struct. A **keyed** literal names each field, a **positional** one lists the values in field order. A dot reaches a field.\n\nThe next modules use all three.",
-        "code": "p := Player{name: \"Ana\", score: 5}\nq := Player{\"Bo\", 7}\nfmt.Println(p.name, q.score)"
+        "text": "You will create a pointer to a struct, reach its fields, share it, copy it, pass it to functions and compare it."
       }
     ]
   },
@@ -23,8 +23,12 @@
         "title": "Reaching the fields",
         "slides": [
           {
-            "text": "With a pointer to a struct, a dot reaches a field directly. Go follows the pointer for you.\n\nThe snippet is pseudo code, not Go.",
+            "text": "Code that shares a record keeps its **address** and still has to use its fields. `&` before a struct literal builds the record and gives that address.\n\nGo has no `->`: a dot on a pointer follows it for you.\n\nThe snippet is pseudo code, not Go.",
             "code": "p = address of a Player\np.score = 5\n(*p).score = 5   same thing\n*p = the whole Player"
+          },
+          {
+            "text": "Printing the pointer shows `&` before the fields. A pointer can also aim at **one field**, for code that should change that value and nothing else.\n\nThe snippet is pseudo code, not Go.",
+            "code": "show p     -> & then the fields\nshow *p    -> the fields\n\ns = address of p.score\nchange *s  -> p.score changes"
           }
         ]
       },
@@ -44,12 +48,6 @@
               "mode": "ghost",
               "line": 5,
               "guide": "A struct with two fields. It is only the data we point at.",
-              "notes": [
-                {
-                  "on": "score int",
-                  "text": "Each field has a name and a type"
-                }
-              ],
               "text": "type Player struct {\n    name  string\n    score int\n}\n"
             },
             {
@@ -67,13 +65,17 @@
                   "text": "Builds a Player and gives you its address"
                 }
               ],
-              "text": "    p := &Player{name: \"Ana\", score: 10}"
+              "text": "    p := &Player{name: \"Ana\", score: 10}\n"
             },
             {
               "mode": "ghost",
-              "line": 12,
+              "line": 13,
               "guide": "Print the pointer, then the struct it points at.",
               "notes": [
+                {
+                  "on": "fmt.Println(p)",
+                  "text": "A pointer to a struct prints as & and its fields"
+                },
                 {
                   "on": "*p",
                   "text": "Follows the pointer to the whole struct"
@@ -113,100 +115,54 @@
               "mode": "ghost",
               "line": 11,
               "guide": "Point at a new player.",
-              "text": "    p := &Player{name: \"Bo\", score: 3}"
+              "text": "    p := &Player{name: \"Bo\", score: 3}\n"
             },
             {
               "mode": "ghost",
-              "line": 12,
-              "guide": "Set a field and read two, all through the pointer.",
+              "line": 13,
+              "guide": "Change the score twice: the short form, then the long one.",
               "notes": [
                 {
                   "on": "p.score = 8",
                   "text": "No * needed: Go follows the pointer for the dot"
-                }
-              ],
-              "text": "    p.score = 8\n    fmt.Println(p.name, p.score)"
-            }
-          ],
-          "output": {
-            "command": "go run main.go",
-            "text": "Bo 8"
-          }
-        },
-        {
-          "type": "typing",
-          "id": "explicit-dereference",
-          "title": "The long form",
-          "guide": "The dot on a pointer is a shortcut for following the pointer first.",
-          "chunks": [
-            {
-              "mode": "auto",
-              "line": 1,
-              "text": "package main\n\nimport \"fmt\"\n\ntype Player struct {\n    name  string\n    score int\n}\n\nfunc main() {\n}"
-            },
-            {
-              "mode": "ghost",
-              "line": 11,
-              "guide": "Point at a new player.",
-              "text": "    p := &Player{name: \"Cy\", score: 1}"
-            },
-            {
-              "mode": "ghost",
-              "line": 12,
-              "guide": "Follow the pointer, then pick the field. Both forms reach the same field.",
-              "notes": [
+                },
                 {
                   "on": "(*p).score",
                   "text": "The parentheses make the * apply to p, not to the field"
                 }
               ],
-              "text": "    (*p).score = 30\n    fmt.Println(p.score)"
+              "text": "    p.score = 8\n    (*p).score += 22\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 16,
+              "guide": "Read two fields through the pointer.",
+              "text": "    fmt.Println(p.name, p.score)"
             }
           ],
           "output": {
             "command": "go run main.go",
-            "text": "30"
+            "text": "Bo 30"
           }
         },
         {
           "type": "fill-blank",
           "id": "set-the-score",
           "title": "Set the score",
-          "guide": "Create a player through a pointer, set its score to 9 and print the whole struct.",
-          "code": "package main\n\nimport \"fmt\"\n\ntype Player struct {\n    name  string\n    score int\n}\n\nfunc main() {\n    p := &___{name: \"Ana\", score: 1}\n    p.___ = 9\n    fmt.Println(*___)\n}",
+          "guide": "Make `p` hold the address of a new player, and print the struct itself: `{9}`.",
+          "code": "package main\n\nimport \"fmt\"\n\ntype Player struct{ score int }\n\nfunc main() {\n    p := ___Player{score: 1}\n\n    p.score = 9\n\n    fmt.Println(___p)\n}",
           "gaps": [
             {
               "answers": [
-                "Player"
+                "&"
               ]
             },
             {
               "answers": [
-                "score"
-              ]
-            },
-            {
-              "answers": [
-                "p"
+                "*"
               ]
             }
           ]
-        },
-        {
-          "type": "quiz",
-          "kind": "output",
-          "id": "print-after-change",
-          "title": "What does it print?",
-          "guide": "Read the code, then pick the output.",
-          "code": "package main\n\nimport \"fmt\"\n\ntype Player struct {\n    name  string\n    score int\n}\n\nfunc main() {\n    p := &Player{name: \"Ana\", score: 1}\n    p.score = p.score + 4\n    fmt.Println(p)\n}",
-          "options": [
-            "{Ana 5}",
-            "&{Ana 5}",
-            "An address such as 0xc000012000",
-            "&{Ana 1}"
-          ],
-          "answer": 1,
-          "explanation": "Printing a pointer to a struct shows `&` followed by its fields. The assignment through the pointer changed the score to 5 first."
         },
         {
           "type": "typing",
@@ -223,11 +179,11 @@
               "mode": "ghost",
               "line": 11,
               "guide": "Point at a new player.",
-              "text": "    p := &Player{name: \"Ana\", score: 10}"
+              "text": "    p := &Player{name: \"Ana\", score: 10}\n"
             },
             {
               "mode": "ghost",
-              "line": 12,
+              "line": 13,
               "guide": "Take the address of the score field and change it through that pointer.",
               "notes": [
                 {
@@ -235,7 +191,13 @@
                   "text": "The address of the field, not of p"
                 }
               ],
-              "text": "    s := &p.score\n    *s += 5\n    fmt.Println(p.score)"
+              "text": "    s := &p.score\n    *s += 5\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 16,
+              "guide": "The struct shows the new score.",
+              "text": "    fmt.Println(p.score)"
             }
           ],
           "output": {
@@ -251,8 +213,12 @@
         "title": "Sharing and copying",
         "slides": [
           {
-            "text": "Copying a pointer copies only the address, so both reach one struct. Following the pointer in an assignment copies the whole struct.\n\nThe snippet is pseudo code, not Go.",
-            "code": "b = a        one struct, two names\nc = copy of *a   two structs"
+            "text": "Some code must see **one** record from two places, and some needs its own snapshot to change freely. Copying the pointer shares. Following it with `*` in an assignment copies every field.\n\nThe snippet is pseudo code, not Go.",
+            "code": "b = a     one struct, two names\nc = *a    a second struct"
+          },
+          {
+            "text": "Writing to `*a` overwrites the struct that every holder sees. Giving `a` another address moves only `a`.\n\nThe snippet is pseudo code, not Go.",
+            "code": "b = a\n\n*a = other values   b sees them\na = other address   b stays put"
           }
         ]
       },
@@ -278,11 +244,11 @@
                   "text": "Copies the address only: no new struct exists"
                 }
               ],
-              "text": "    a := &Player{name: \"Ana\", score: 10}\n    b := a"
+              "text": "    a := &Player{name: \"Ana\", score: 10}\n    b := a\n"
             },
             {
               "mode": "ghost",
-              "line": 13,
+              "line": 14,
               "guide": "Change a field through the second pointer and read it through the first.",
               "text": "    b.score = 50\n    fmt.Println(a.score)"
             }
@@ -313,11 +279,11 @@
                   "text": "c is a plain Player, separate from the original"
                 }
               ],
-              "text": "    a := &Player{name: \"Ana\", score: 10}\n    c := *a"
+              "text": "    a := &Player{name: \"Ana\", score: 10}\n    c := *a\n"
             },
             {
               "mode": "ghost",
-              "line": 13,
+              "line": 14,
               "guide": "Change the copy: the original stays as it was.",
               "text": "    c.score = 99\n    fmt.Println(a.score, c.score)"
             }
@@ -349,18 +315,18 @@
         {
           "type": "quiz",
           "kind": "output",
-          "id": "three-names",
+          "id": "overwrite-or-move",
           "title": "What does it print?",
           "guide": "Read the code, then pick the output.",
-          "code": "package main\n\nimport \"fmt\"\n\ntype Player struct{ score int }\n\nfunc main() {\n    a := &Player{score: 1}\n    b := a\n    c := *a\n    b.score = 7\n    c.score = 9\n    fmt.Println(a.score, b.score, c.score)\n}",
+          "code": "package main\n\nimport \"fmt\"\n\ntype Player struct{ score int }\n\nfunc main() {\n    a := &Player{score: 1}\n    b := a\n\n    *a = Player{score: 7}\n    a = &Player{score: 9}\n    fmt.Println(a.score, b.score)\n}",
           "options": [
-            "1 7 9",
-            "7 7 7",
-            "7 7 9",
-            "1 1 9"
+            "9 1",
+            "7 7",
+            "9 7",
+            "9 9"
           ],
           "answer": 2,
-          "explanation": "`b` points at the same struct as `a`, so the 7 shows in both. `c` is a copy, so the 9 stays in `c`."
+          "explanation": "`*a = ...` writes over the struct that `b` also points at. `a = ...` only moves `a` to another struct."
         }
       ]
     },
@@ -370,8 +336,12 @@
         "title": "Functions, constructors and comparing",
         "slides": [
           {
-            "text": "A struct pointer can be a parameter, so the function changes the caller's struct, and a function can return a pointer to a new struct. Comparing pointers compares addresses, comparing the structs behind them compares fields.\n\nThe snippet is pseudo code, not Go.",
-            "code": "takes a pointer -> changes the caller's\nreturns a pointer -> a new struct\na == b      same address?\n*a == *b    same fields?"
+            "text": "A **pointer parameter** lets a function change the caller's record without copying it.\n\nA **constructor** is a plain function that builds a struct and returns its address. Go has no special syntax for it, and `newPlayer` is the usual kind of name.\n\nThe snippet is pseudo code, not Go.",
+            "code": "takes a pointer   -> edits the caller's\nreturns a pointer -> a fresh struct"
+          },
+          {
+            "text": "Two questions look alike. `==` on two pointers asks whether they are **the same record**. `*a == *b` asks whether two records hold equal fields.\n\nThe snippet is pseudo code, not Go.",
+            "code": "a == b      same address?\n*a == *b    same fields?"
           }
         ]
       },
@@ -380,7 +350,7 @@
           "type": "typing",
           "id": "update-in-function",
           "title": "Change it in a function",
-          "guide": "A function that takes a pointer to a struct changes the caller's struct.",
+          "guide": "Pass a struct to a function by value, then by pointer.",
           "chunks": [
             {
               "mode": "auto",
@@ -390,6 +360,18 @@
             {
               "mode": "ghost",
               "line": 10,
+              "guide": "This one takes a plain `Player`.",
+              "notes": [
+                {
+                  "on": "p Player",
+                  "text": "A plain Player: every field is copied in"
+                }
+              ],
+              "text": "func addToCopy(p Player, n int) {\n    p.score += n\n}\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 14,
               "guide": "The parameter is a pointer, so the change reaches the caller.",
               "notes": [
                 {
@@ -401,14 +383,26 @@
             },
             {
               "mode": "ghost",
-              "line": 14,
-              "guide": "Pass the pointer in and read the score afterwards.",
-              "text": "func main() {\n    p := &Player{name: \"Ana\", score: 10}\n    addPoints(p, 5)\n    fmt.Println(p.score)\n}"
+              "line": 18,
+              "guide": "Hand the struct behind the pointer to the first function.",
+              "notes": [
+                {
+                  "on": "addToCopy(*p, 5)",
+                  "text": "Hands over a copy of the whole struct"
+                }
+              ],
+              "text": "func main() {\n    p := &Player{name: \"Ana\", score: 10}\n\n    addToCopy(*p, 5)\n    fmt.Println(p.score)\n\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 24,
+              "guide": "Now pass the pointer itself.",
+              "text": "    addPoints(p, 5)\n    fmt.Println(p.score)"
             }
           ],
           "output": {
             "command": "go run main.go",
-            "text": "15"
+            "text": "10\n15"
           }
         },
         {
@@ -438,7 +432,7 @@
               "mode": "ghost",
               "line": 14,
               "guide": "Use the pointer you got back.",
-              "text": "func main() {\n    p := newPlayer(\"Bo\")\n    p.score = 4\n    fmt.Println(*p)\n}"
+              "text": "func main() {\n    p := newPlayer(\"Bo\")\n    p.score = 4\n\n    fmt.Println(*p)\n}"
             }
           ],
           "output": {
@@ -480,11 +474,11 @@
               "mode": "ghost",
               "line": 11,
               "guide": "Two separate players with the same contents.",
-              "text": "    a := &Player{name: \"Ana\", score: 1}\n    b := &Player{name: \"Ana\", score: 1}"
+              "text": "    a := &Player{name: \"Ana\", score: 1}\n    b := &Player{name: \"Ana\", score: 1}\n"
             },
             {
               "mode": "ghost",
-              "line": 13,
+              "line": 14,
               "guide": "Compare the pointers, then the structs they point at.",
               "notes": [
                 {
@@ -503,22 +497,6 @@
             "command": "go run main.go",
             "text": "false\ntrue"
           }
-        },
-        {
-          "type": "quiz",
-          "kind": "output",
-          "id": "equal-or-not",
-          "title": "What does it print?",
-          "guide": "Read the code, then pick the output.",
-          "code": "package main\n\nimport \"fmt\"\n\ntype Player struct{ score int }\n\nfunc main() {\n    a := &Player{score: 1}\n    b := &Player{score: 1}\n    c := a\n    fmt.Println(a == b, a == c, *a == *b)\n}",
-          "options": [
-            "true true true",
-            "false false true",
-            "false true false",
-            "false true true"
-          ],
-          "answer": 3,
-          "explanation": "`a` and `b` are different structs, so their addresses differ. `c` is the same address as `a`. The structs `*a` and `*b` hold equal fields."
         }
       ]
     }
