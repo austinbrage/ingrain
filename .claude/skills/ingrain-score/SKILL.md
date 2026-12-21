@@ -55,6 +55,7 @@ Judgment, backed by counts. Every verdict quotes its evidence.
   - fill-blank: the code with the `___` gaps, and the answers
   - quiz: the code, then the options with the right one marked
 - **Every change to an existing exercise shows two snippets: "Now" and "Proposed".** "Now" is the code as it is in the file, copied from it, never retyped from memory. "Proposed" is the code after the change, in the same form. A change to one chunk of a typing exercise shows that chunk before and after. A note-only change shows the current code with a `Notes:` list below it, never a comment inside the code. A new exercise shows only the new code. The author must be able to compare without opening the file
+- **Every "Proposed" and new snippet separates concerns with blank lines** (`writing-rules.md`, "Blank lines")
 - **Optional block:** reorders and soft flags, each with a checkbox and no verdict. **Every item shows its code as a fenced Go block, like a weak exercise** (the exercise it is about, with the answers or the output), then one plain line on why it is flagged and what the change does. Never a description in prose alone: the author reads the code, not the explanation. An intro slide shows its text and snippet
 - **Last:** the engaging ids on one line, and the balance after the changes (typing share against "Balance" in `writing-rules.md`)
 - **One line per module** on what to keep, trim, merge, redo or reorder. On a whole-course call, one line on progression

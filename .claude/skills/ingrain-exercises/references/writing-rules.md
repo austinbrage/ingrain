@@ -71,6 +71,13 @@ The clearest case is the line every Go program starts with, `package main`: it i
 - A blank line between two pieces is the trailing `\n` of the first chunk
 - **A literal with several items (any language: a map, an object, an array, a struct) goes on several lines, one item per line.** Do not align the values: the reader would type extra spaces for nothing
 
+## Blank lines
+- **Blank lines separate concerns** (the author, 2026-11-28). Inside a body, put an empty line between groups of lines that do different jobs: the data, what is built on it, the change, the output. It applies to every snippet: typing chunks, quiz code, fill-blank code and intro snippets
+  - bad: eight lines of declarations, assignments and a print in one solid block
+  - good: `name, done :=` / empty line / the two `var` lines / empty line / the two assignments / empty line / the two writes / empty line / `fmt.Println`
+- Two or three lines that do one job stay together
+- When a quiz, fill-blank or intro snippet would pass its line limit, join the two groups closest in meaning
+
 ## Go code
 - **Indent with 4 spaces, never tabs.** `gofmt` uses tabs, but the editor of the exercise types a Tab key as 4 spaces and fills the indentation of a new line with spaces, so a tab in a chunk can never be typed correctly. That `gofmt` would reformat the code to tabs is fine (the author, 2026-11-02): the goal is to learn by seeing, typing and debugging the code
 - A typing exercise is a whole `main.go`: `package main`, the imports and `func main() {` ... `}` come first, as one `auto` chunk (ghost in the first module of the first course), and the other chunks go inside `main`, each at its `line`
