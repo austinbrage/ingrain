@@ -15,7 +15,6 @@
       "name": "Using traits",
       "tier": "medium",
       "modules": [
-        { "id": "impl-trait-arguments", "name": "impl Trait arguments", "sessions": 1 },
         { "id": "impl-trait", "name": "impl Trait", "sessions": 1 },
         { "id": "calling-trait-methods", "name": "Calling trait methods", "sessions": 1 }
       ]

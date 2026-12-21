@@ -6,7 +6,6 @@
       "tier": "medium",
       "modules": [
         { "id": "async-functions", "name": "Async functions", "sessions": 1 },
-        { "id": "await", "name": "Await", "sessions": 1 },
         { "id": "async-blocks", "name": "Async blocks", "sessions": 1 }
       ]
     },

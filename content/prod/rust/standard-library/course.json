@@ -6,8 +6,7 @@
       "tier": "basic",
       "modules": [
         { "id": "command-line-args", "name": "Command line arguments", "sessions": 1 },
-        { "id": "environment-variables", "name": "Environment variables", "sessions": 1 },
-        { "id": "exit-codes", "name": "Exit codes", "sessions": 1 }
+        { "id": "environment-variables", "name": "Environment variables", "sessions": 1 }
       ]
     },
     {

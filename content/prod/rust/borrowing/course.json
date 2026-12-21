@@ -15,7 +15,6 @@
       "tier": "medium",
       "modules": [
         { "id": "borrow-rules", "name": "The borrow rules", "sessions": 1 },
-        { "id": "non-lexical-lifetimes", "name": "Where a borrow ends", "sessions": 1 },
         { "id": "reborrowing", "name": "Reborrowing", "sessions": 1 },
         { "id": "dangling-references", "name": "Dangling references", "sessions": 1 }
       ]
@@ -24,8 +23,7 @@
       "name": "Slices",
       "tier": "medium",
       "modules": [
-        { "id": "slices", "name": "Slices as views", "sessions": 1 },
-        { "id": "mutable-slices", "name": "Mutable slices", "sessions": 1 }
+        { "id": "slices", "name": "Slices as views", "sessions": 1 }
       ]
     }
   ]

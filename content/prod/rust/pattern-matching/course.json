@@ -25,8 +25,7 @@
       "tier": "medium",
       "modules": [
         { "id": "let-else", "name": "Let else", "sessions": 1 },
-        { "id": "while-let", "name": "While let", "sessions": 1 },
-        { "id": "refutability", "name": "Refutability", "sessions": 1 }
+        { "id": "while-let", "name": "While let", "sessions": 1 }
       ]
     },
     {

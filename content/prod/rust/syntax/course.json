@@ -6,8 +6,7 @@
       "tier": "basic",
       "modules": [
         { "id": "printing", "name": "Hello Rust & printing", "sessions": 3 },
-        { "id": "variables", "name": "Variables and mutability", "sessions": 2 },
-        { "id": "shadowing", "name": "Shadowing", "sessions": 2 },
+        { "id": "immutability-and-shadowing", "name": "Immutability & shadowing", "sessions": 2 },
         { "id": "expressions-and-statements", "name": "Expressions & statements", "sessions": 2 }
       ]
     },
@@ -15,18 +14,17 @@
       "name": "Scalar types",
       "tier": "basic",
       "modules": [
-        { "id": "integers", "name": "Integers", "sessions": 3 },
+        { "id": "integer-types", "name": "Integer types", "sessions": 3 },
         { "id": "floats", "name": "Floats", "sessions": 3 },
-        { "id": "booleans-and-chars", "name": "Booleans and chars", "sessions": 3 },
-        { "id": "operators", "name": "Operators", "sessions": 4 }
+        { "id": "bool-and-char", "name": "bool and char", "sessions": 3 },
+        { "id": "operator-rules", "name": "Operator rules", "sessions": 4 }
       ]
     },
     {
       "name": "Constants",
       "tier": "basic",
       "modules": [
-        { "id": "constants", "name": "Constants", "sessions": 2 },
-        { "id": "type-aliases-and-statics", "name": "Type aliases and statics", "sessions": 1 }
+        { "id": "constants-and-statics", "name": "Constants & statics", "sessions": 2 }
       ]
     },
     {
@@ -43,9 +41,8 @@
       "modules": [
         { "id": "if-expressions", "name": "If expressions", "sessions": 3 },
         { "id": "match-basics", "name": "Match basics", "sessions": 2 },
-        { "id": "loop-and-while", "name": "Loop and while", "sessions": 3 },
-        { "id": "for-and-ranges", "name": "For and ranges", "sessions": 3 },
-        { "id": "loop-labels", "name": "Loop labels", "sessions": 2 }
+        { "id": "loops-and-labels", "name": "Loops & labels", "sessions": 3 },
+        { "id": "for-and-ranges", "name": "For and ranges", "sessions": 3 }
       ]
     },
     {

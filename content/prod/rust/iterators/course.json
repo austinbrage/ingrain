@@ -21,11 +21,6 @@
           "sessions": 1
         },
         {
-          "id": "for-loops-and-iterators",
-          "name": "For loops over iterators",
-          "sessions": 1
-        },
-        {
           "id": "consumers-sum-min-max",
           "name": "Consumers, sum, min/max",
           "sessions": 1
@@ -106,11 +101,6 @@
         {
           "id": "your-own-intoiterator",
           "name": "Your own IntoIterator",
-          "sessions": 1
-        },
-        {
-          "id": "doubleended-and-exactsize",
-          "name": "DoubleEnded & ExactSize",
           "sessions": 1
         },
         {

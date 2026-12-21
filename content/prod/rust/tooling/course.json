@@ -14,8 +14,7 @@
       "name": "Code quality tools",
       "tier": "basic",
       "modules": [
-        { "id": "rustfmt", "name": "rustfmt", "sessions": 1 },
-        { "id": "clippy", "name": "Clippy", "sessions": 1 },
+        { "id": "rustfmt-and-clippy", "name": "rustfmt & Clippy", "sessions": 1 },
         { "id": "rustdoc", "name": "rustdoc", "sessions": 1 }
       ]
     },
@@ -24,7 +23,6 @@
       "tier": "medium",
       "modules": [
         { "id": "cargo-features", "name": "Cargo features", "sessions": 1 },
-        { "id": "editions", "name": "Editions", "sessions": 1 },
         { "id": "test-flags", "name": "Test flags", "sessions": 1 },
         { "id": "workspaces", "name": "Workspaces", "sessions": 1 }
       ]

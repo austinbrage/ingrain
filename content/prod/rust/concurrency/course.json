@@ -14,8 +14,7 @@
       "name": "Message passing",
       "tier": "medium",
       "modules": [
-        { "id": "channels", "name": "Channels", "sessions": 1 },
-        { "id": "multiple-producers", "name": "Multiple producers", "sessions": 1 }
+        { "id": "channels", "name": "Channels", "sessions": 1 }
       ]
     },
     {
@@ -26,8 +25,7 @@
         { "id": "arc", "name": "Arc", "sessions": 1 },
         { "id": "mutex", "name": "Mutex", "sessions": 1 },
         { "id": "arc-mutex", "name": "Arc and Mutex together", "sessions": 1 },
-        { "id": "rwlock", "name": "RwLock", "sessions": 1 },
-        { "id": "mutex-poisoning", "name": "Mutex poisoning", "sessions": 1 }
+        { "id": "rwlock", "name": "RwLock", "sessions": 1 }
       ]
     },
     {

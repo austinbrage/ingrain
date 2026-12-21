@@ -23,8 +23,7 @@
       "modules": [
         { "id": "unit-test-modules", "name": "The tests module", "sessions": 1 },
         { "id": "integration-tests", "name": "Integration tests", "sessions": 1 },
-        { "id": "doc-tests", "name": "Doc tests", "sessions": 1 },
-        { "id": "ignored-tests", "name": "The ignore attribute", "sessions": 1 }
+        { "id": "doc-tests", "name": "Doc tests", "sessions": 1 }
       ]
     }
   ]

@@ -23,7 +23,6 @@
       "tier": "medium",
       "modules": [
         { "id": "ownership-in-calls", "name": "Ownership in calls", "sessions": 1 },
-        { "id": "returning-ownership", "name": "Returning ownership", "sessions": 1 },
         { "id": "drop-and-scope", "name": "Drop and scope", "sessions": 1 },
         { "id": "partial-moves", "name": "Partial moves", "sessions": 1 }
       ]
