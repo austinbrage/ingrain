@@ -4,7 +4,15 @@
     "title": "Pointer basics",
     "slides": [
       {
-        "text": "A variable lives at an address in memory. A pointer is a value that holds that address, so you can reach the variable without copying it.\n\nYou will take addresses, read and write through them, create variables with `new`, compare pointers and point at slice elements. Pointers in functions and structs come in the next modules."
+        "text": "Go **copies** a value when you assign it or pass it to a function. The copy is a separate variable, so changing it leaves the original as it was.",
+        "code": "func spend(coins int) {\n    coins = 0\n}\n\nfunc main() {\n    wallet := 50\n    saved := wallet\n    saved = 10\n\n    spend(wallet)\n\n    fmt.Println(wallet, saved) // 50 10\n}"
+      },
+      {
+        "text": "A **pointer** holds the memory address of a variable. Code that has it reaches that variable itself, not a copy, so a function can change it.\n\nIt also saves memory: passing a large value puts a whole copy of it on the stack, while passing its pointer copies only the address (8 bytes on 64-bit).\n\n`&` takes the address and `*` follows it.",
+        "code": "func spend(coins *int) {\n    *coins = 0\n}\n\nfunc main() {\n    wallet := 50\n\n    spend(&wallet)\n\n    fmt.Println(wallet) // 0\n}"
+      },
+      {
+        "text": "You will take addresses, read and write through them, create variables with `new`, compare pointers and point at slice elements. Pointers in functions and structs come in the next modules."
       }
     ]
   },
@@ -28,8 +36,8 @@
           "guide": "Store the address of a variable in a pointer and read the value back.",
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 6, "guide": "Make a variable, then a pointer holding its address.", "notes": [{"on": "&score", "text": "The address of score, not its value"}], "text": "    score := 42\n    p := &score"},
-            {"mode": "ghost", "line": 8, "guide": "Follow the pointer to get the value. The type of the pointer is a star plus the type it points to.", "notes": [{"on": "*p", "text": "Follows the pointer to the value it points at"}, {"on": "%T", "text": "Prints the type of the value"}], "text": "    fmt.Println(*p)\n    fmt.Printf(\"%T\\n\", p)"}
+            {"mode": "ghost", "line": 6, "guide": "Make a variable, then a pointer holding its address.", "notes": [{"on": "&score", "text": "The address of score, not its value"}], "text": "    score := 42\n    p := &score\n"},
+            {"mode": "ghost", "line": 9, "guide": "Follow the pointer to get the value. The type of the pointer is a star plus the type it points to.", "notes": [{"on": "*p", "text": "Follows the pointer to the value it points at"}, {"on": "%T", "text": "Shows *int here: the type of a pointer to an int"}], "text": "    fmt.Println(*p)\n    fmt.Printf(\"%T\\n\", p)"}
           ],
           "output": {
             "command": "go run main.go",
@@ -63,12 +71,12 @@
           "type": "quiz",
           "kind": "output",
           "id": "copy-or-share",
-          "title": "Copy or share?",
+          "title": "Read out, then change",
           "guide": "Read the code and pick what it prints.",
-          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    a := 1\n    b := a\n    p := &a\n    b = 2\n    *p = 9\n    fmt.Println(a, b)\n}",
-          "options": ["1 2", "9 2", "9 9", "2 9"],
-          "answer": 1,
-          "explanation": "`b := a` copies the value, so `b` is independent. `p` points at `a` itself, so `*p = 9` changes `a`."
+          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    price := 10\n    p := &price\n\n    before := *p\n    *p = 25\n    price++\n\n    fmt.Println(before, price, *p)\n}",
+          "options": ["26 26 26", "10 26 25", "10 11 25", "10 26 26"],
+          "answer": 3,
+          "explanation": "`before := *p` copies the value of that moment. `p` still points at `price`, so `price` and `*p` always show the same number."
         },
         {
           "type": "typing",
@@ -88,16 +96,17 @@
         {
           "type": "typing",
           "id": "other-types",
-          "title": "Pointers to other types",
-          "guide": "Any type can have a pointer, and the type is a star plus the type.",
+          "title": "Write the pointer type",
+          "guide": "Declare each pointer with its type first, then point it at a variable.",
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 6, "guide": "A pointer to a string. Build on the value it points at.", "notes": [{"on": "*p + \"pher\"", "text": "Reads the string, so the result is a new string"}], "text": "    name := \"go\"\n    p := &name\n    *p = *p + \"pher\"\n    fmt.Println(name)"},
-            {"mode": "ghost", "line": 10, "guide": "A pointer to a bool works the same way.", "text": "    done := false\n    flag := &done\n    *flag = true\n    fmt.Println(done)"}
+            {"mode": "ghost", "line": 6, "guide": "Two ordinary variables to point at.", "text": "    name := \"go\"\n    done := false\n"},
+            {"mode": "ghost", "line": 9, "guide": "Declare the pointers by type, then give each one an address.", "notes": [{"on": "*string", "text": "A pointer type: a star, then the type it points to"}, {"on": "label = &name", "text": "Declared by its type first, pointed at a variable later"}], "text": "    var label *string\n    var flag *bool\n\n    label = &name\n    flag = &done\n"},
+            {"mode": "ghost", "line": 15, "guide": "Write through both pointers and print the variables.", "text": "    *label = *label + \"pher\"\n    *flag = true\n\n    fmt.Println(name, done)"}
           ],
           "output": {
             "command": "go run main.go",
-            "text": "gopher\ntrue"
+            "text": "gopher true"
           }
         }
       ]
@@ -121,8 +130,8 @@
           "guide": "Two pointers are equal when they hold the same address.",
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 6, "guide": "Two variables with the same value, and three pointers. `q` is a copy of `p`.", "text": "    first := 8\n    second := 8\n    p := &first\n    q := p\n    r := &second"},
-            {"mode": "ghost", "line": 11, "guide": "Compare the addresses, then the values behind them.", "notes": [{"on": "p == r", "text": "Equal only if both point at the same variable"}, {"on": "*p == *r", "text": "Compares the values, not the addresses"}], "text": "    fmt.Println(p == q)\n    fmt.Println(p == r)\n    fmt.Println(*p == *r)"}
+            {"mode": "ghost", "line": 6, "guide": "Two variables with the same value, and three pointers. `q` is a copy of `p`.", "notes": [{"on": "q := p", "text": "Copies the address, so q reaches first too"}], "text": "    first := 8\n    second := 8\n\n    p := &first\n    q := p\n    r := &second\n"},
+            {"mode": "ghost", "line": 13, "guide": "Compare the addresses, then the values behind them.", "notes": [{"on": "p == r", "text": "Equal only if both point at the same variable"}, {"on": "*p == *r", "text": "Compares the values, not the addresses"}], "text": "    fmt.Println(p == q)\n    fmt.Println(p == r)\n    fmt.Println(*p == *r)"}
           ],
           "output": {
             "command": "go run main.go",
@@ -148,10 +157,10 @@
         {
           "type": "fill-blank",
           "id": "adjust-stock",
-          "title": "Adjust through a pointer",
-          "guide": "Subtract 5 from the variable through the pointer, then add one.",
-          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    stock := 20\n    p := &stock\n    *p ___ 5\n    *p ___\n    fmt.Println(stock)\n}",
-          "gaps": [{ "answers": ["-="] }, { "answers": ["++"] }]
+          "title": "Take from the stock",
+          "guide": "Point at the stock, create a second int with no variable behind it, and take its value from the stock.",
+          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    stock := 20\n    p := ___stock\n\n    spare := ___(int)\n    *spare = 3\n\n    *p -= *spare\n    fmt.Println(stock)\n}",
+          "gaps": [{ "answers": ["&"] }, { "answers": ["new"] }]
         },
         {
           "type": "typing",
@@ -172,16 +181,16 @@
           "type": "typing",
           "id": "swap-values",
           "title": "Swap through pointers",
-          "guide": "Swap two variables using only their pointers.",
+          "guide": "Swap two variables through their pointers, then swap the pointers.",
           "chunks": [
             {"mode": "auto", "line": 1, "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n}"},
-            {"mode": "ghost", "line": 6, "guide": "Two variables and a pointer to each.", "text": "    left := 1\n    right := 2\n    pl := &left\n    pr := &right"},
-            {"mode": "ghost", "line": 10, "guide": "Assign both values at once, so neither is lost.", "notes": [{"on": "*pl, *pr = *pr, *pl", "text": "The right side is read before either side is written"}], "text": "    *pl, *pr = *pr, *pl"},
-            {"mode": "ghost", "line": 11, "guide": "The variables swapped places.", "text": "    fmt.Println(left, right)"}
+            {"mode": "ghost", "line": 6, "guide": "Two variables and a pointer to each.", "text": "    left := 1\n    right := 2\n\n    pl := &left\n    pr := &right\n"},
+            {"mode": "ghost", "line": 12, "guide": "Assign both values at once, so neither is lost.", "notes": [{"on": "*pl, *pr = *pr, *pl", "text": "Swaps the values the two pointers point at"}], "text": "    *pl, *pr = *pr, *pl\n    fmt.Println(left, right)\n"},
+            {"mode": "ghost", "line": 15, "guide": "Now swap the pointers and look at both again.", "notes": [{"on": "pl, pr = pr, pl", "text": "No stars: the pointers trade targets, not the values"}], "text": "    pl, pr = pr, pl\n    fmt.Println(left, right)\n    fmt.Println(*pl, *pr)"}
           ],
           "output": {
             "command": "go run main.go",
-            "text": "2 1"
+            "text": "2 1\n2 1\n1 2"
           }
         },
         {
@@ -190,8 +199,8 @@
           "id": "repoint",
           "title": "Where does q point?",
           "guide": "Read the code and pick what it prints.",
-          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    x := 5\n    y := 5\n    p := &x\n    q := &y\n    q = p\n    *q = 6\n    fmt.Println(x, y, p == q)\n}",
-          "options": ["6 6 true", "5 5 false", "6 5 true", "6 5 false"],
+          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    x := 5\n    y := 5\n    p := &x\n    q := &y\n\n    q = p\n    *q = 6\n    fmt.Println(x, y, p == q)\n}",
+          "options": ["6 6 true", "5 6 false", "6 5 true", "6 5 false"],
           "answer": 2,
           "explanation": "`q = p` makes `q` hold the address of `x`. Writing through `q` changes `x`, `y` is untouched, and both pointers now hold the same address."
         }
