@@ -75,12 +75,12 @@ Every exercise, session and module ends with a recap. If you fail one, you retak
 
 ## 📚 What you can learn
 
-| | Core | Ecosystem |
+| | Ready now | Coming next |
 |---|---|---|
-| **Rust** | syntax, ownership, borrowing, lifetimes, traits, generics, iterators, closures, async, unsafe, macros... | tokio, serde, rayon, reqwest, regex, tracing, anyhow, thiserror... |
-| **Go** | syntax, pointers, interfaces, error handling, generics, concurrency, testing, tooling... | cobra, viper, gin, gorm... |
+| **Rust** | syntax | ownership, borrowing, lifetimes, traits, generics, iterators, closures, async, unsafe, macros... and tokio, serde, axum... |
+| **Go** | syntax, functions, collections, strings and text, pointers | structs, interfaces, error handling, generics, concurrency, testing... and cobra, gin, gorm... |
 
-**1,200+ exercises** and counting. The basics are free, the harder tiers are the paid ones.
+**800+ exercises** and counting. The basics are free, the harder tiers are the paid ones.
 
 ## 🏃 Quick start
 
@@ -90,6 +90,12 @@ You need [Rust](https://rustup.rs).
 git clone https://github.com/austinbrage/ingrain.git
 cd ingrain
 cargo run --release
+```
+
+Or install it once and run `ingrain` from anywhere:
+
+```bash
+cargo install --path .
 ```
 
 | Key | Does |
