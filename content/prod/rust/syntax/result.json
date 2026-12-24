@@ -1,0 +1,458 @@
+{
+  "id": "result",
+  "intro": {
+    "title": "Result: Ok & Err",
+    "slides": [
+      {
+        "text": "Rust has no exceptions. Something that can fail returns a `Result`, an enum with two variants: `Ok`, with the value, and `Err`, with the error. Both can be of any type: `Result<u32, u32>` names the two, in that order. A text error is often a `&'static str`: quoted text that lasts for the whole program.",
+        "code": "let paid: Result<u32, u32> = Ok(7);\nlet short: Result<u32, u32> = Err(15);"
+      },
+      {
+        "text": "As with `Option`, the value is inside a variant. `match` checks which one it is and takes it out.",
+        "code": "match paid {\n    Ok(change) => do_this(change),\n    Err(missing) => do_that(missing),\n}"
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "id": "session-1",
+      "exercises": [
+        {
+          "type": "typing",
+          "id": "make-result",
+          "title": "Return Ok or Err",
+          "guide": "Pay for something, or say how much is missing.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 1,
+              "guide": "A payment that can fail.",
+              "notes": [
+                {
+                  "on": "-> Result<u32, u32>",
+                  "text": "A u32 if it works, a u32 if it fails"
+                }
+              ],
+              "text": "fn pay(cash: u32, cost: u32) -> Result<u32, u32> {\n}\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Refuse, or give change.",
+              "notes": [
+                {
+                  "on": "return Err(cost - cash);",
+                  "text": "Fails early: the Err variant holds what is missing"
+                },
+                {
+                  "on": "Ok(cash - cost)",
+                  "text": "Works: the Ok variant holds the change"
+                }
+              ],
+              "text": "    if cost > cash {\n        return Err(cost - cash);\n    }\n\n    Ok(cash - cost)"
+            },
+            {
+              "mode": "ghost",
+              "line": 10,
+              "guide": "Try two prices.",
+              "text": "    println!(\"{:?}\", pay(10, 3));\n    println!(\"{:?}\", pay(10, 25));"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "Ok(7)\nErr(15)"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "read-result",
+          "title": "Handle both variants",
+          "guide": "Book seats in a room that holds five.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 1,
+              "guide": "A booking with a text error.",
+              "notes": [
+                {
+                  "on": "&'static str",
+                  "text": "The error is quoted text, there for the whole program"
+                }
+              ],
+              "text": "fn book(seats: u32) -> Result<u32, &'static str> {\n}\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Count the seats left.",
+              "text": "    if seats > 5 {\n        return Err(\"too many seats\");\n    }\n\n    Ok(5 - seats)"
+            },
+            {
+              "mode": "ghost",
+              "line": 10,
+              "guide": "Read the answer.",
+              "notes": [
+                {
+                  "on": "Ok(left)",
+                  "text": "Handles the Ok variant: extracts the seats left"
+                },
+                {
+                  "on": "Err(reason)",
+                  "text": "Handles the Err variant: extracts the message"
+                }
+              ],
+              "text": "    match book(8) {\n        Ok(left) => println!(\"booked, {left} left\"),\n        Err(reason) => println!(\"{reason}\"),\n    }"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "too many seats"
+          }
+        },
+        {
+          "type": "fill-blank",
+          "id": "fill-result",
+          "title": "Cash machine",
+          "guide": "Fail with the amount over the limit of 100.",
+          "code": "fn withdraw(cash: u32) -> ___<u32, u32> {\n    if cash > 100 {\n        return ___(cash - 100);\n    }\n\n    Ok(100 - cash)\n}\n\nfn main() {\n    println!(\"{:?}\", withdraw(150));\n}",
+          "gaps": [
+            {
+              "answers": [
+                "Result"
+              ]
+            },
+            {
+              "answers": [
+                "Err"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session-2",
+      "intro": {
+        "title": "Without match",
+        "slides": [
+          {
+            "text": "Ways to get the value without a `match`:\n\n- `unwrap` takes it out of `Ok`, and panics on `Err`\n- `unwrap_or` never panics: it uses your fallback\n- `expect` panics like `unwrap`, and prints your text in the error",
+            "code": "let paid: Result<u32, u32> = Ok(7);\nlet short: Result<u32, u32> = Err(15);\n\nlet a = paid.unwrap(); // 7\nlet b = short.unwrap_or(0); // 0\nlet c = short.expect(\"broke\"); // panic"
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "typing",
+          "id": "std-results",
+          "title": "Where Rust hands you one",
+          "guide": "Conversions that can fail return a `Result`.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Convert a small number.",
+              "notes": [
+                {
+                  "on": "u8::try_from(100)",
+                  "text": "Built-in method: returns Ok if it fits in a u8"
+                }
+              ],
+              "text": "    let small = u8::try_from(100);"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "Convert a big one.",
+              "notes": [
+                {
+                  "on": "unwrap_or(255)",
+                  "text": "Takes the value out of Ok, or uses 255 on Err"
+                }
+              ],
+              "text": "    let big = u8::try_from(300).unwrap_or(255);"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Convert a port.",
+              "notes": [
+                {
+                  "on": "expect(\"bad port\")",
+                  "text": "Takes the value out of Ok, or panics with this text"
+                }
+              ],
+              "text": "    let port = u16::try_from(8080).expect(\"bad port\");\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Show the result.",
+              "text": "    println!(\"{small:?}\");"
+            },
+            {
+              "mode": "ghost",
+              "line": 7,
+              "guide": "Show the big one.",
+              "text": "    println!(\"{big}\");"
+            },
+            {
+              "mode": "ghost",
+              "line": 8,
+              "guide": "Show the port.",
+              "text": "    println!(\"{port}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "Ok(100)\n255\n8080"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "result-shortcuts",
+          "title": "Skip the match",
+          "guide": "Fit two counts into a byte, and check them without a `match`.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Two counts.",
+              "text": "    let apples = u8::try_from(12);\n    let pears = u8::try_from(500);\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Did the apples fit?",
+              "notes": [
+                {
+                  "on": "is_ok()",
+                  "text": "True if it worked"
+                }
+              ],
+              "text": "    if apples.is_ok() {\n        println!(\"apples counted\");\n    }\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 9,
+              "guide": "Did the pears fail?",
+              "notes": [
+                {
+                  "on": "is_err()",
+                  "text": "True if it failed"
+                }
+              ],
+              "text": "    if pears.is_err() {\n        println!(\"too many pears\");\n    }\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 13,
+              "guide": "Count the pears.",
+              "notes": [
+                {
+                  "on": "unwrap_or(0)",
+                  "text": "Takes what pears holds in Ok, or 0 if it failed"
+                }
+              ],
+              "text": "    let total = pears.unwrap_or(0);\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 15,
+              "guide": "Show the count.",
+              "text": "    println!(\"{total} pears\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "apples counted\ntoo many pears\n0 pears"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "unwrap-expect",
+          "title": "Unwrap and expect",
+          "guide": "Take the values out of two results that worked.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Two results that worked.",
+              "text": "    let width: Result<u32, u32> = Ok(80);\n    let height: Result<u32, u32> = Ok(24);\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Take the width.",
+              "notes": [
+                {
+                  "on": "unwrap()",
+                  "text": "Takes the value out of Ok, panics on Err"
+                }
+              ],
+              "text": "    println!(\"{}\", width.unwrap());"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Take the height.",
+              "notes": [
+                {
+                  "on": "expect(\"no height\")",
+                  "text": "Like unwrap, and prints this text if it panics"
+                }
+              ],
+              "text": "    println!(\"{}\", height.expect(\"no height\"));"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "80\n24"
+          }
+        },
+        {
+          "type": "quiz",
+          "id": "expect-err",
+          "title": "A level that is too big",
+          "guide": "Read the conversion.",
+          "kind": "output",
+          "code": "fn main() {\n    let level = u8::try_from(300);\n\n    println!(\"{}\", level.expect(\"bad level\"));\n}",
+          "options": [
+            "44",
+            "It prints \"bad level\" and goes on",
+            "It panics with \"bad level\""
+          ],
+          "answer": 2,
+          "explanation": "300 does not fit in a `u8`, so `try_from` returns `Err`. `expect` stops the program and shows its message."
+        }
+      ]
+    },
+    {
+      "id": "session-3",
+      "intro": {
+        "title": "The ? operator",
+        "slides": [
+          {
+            "text": "After a call that returns a `Result`, the `?` operator takes the value out of `Ok`. On `Err` it leaves the function right away and returns that error.",
+            "code": "let left = pay(cash, 3)?;"
+          },
+          {
+            "text": "It replaces a `match` that only passes the error on, so it works inside a function that returns a `Result`.",
+            "code": "let left = match pay(cash, 3) {\n    Ok(value) => value,\n    Err(error) => return Err(error),\n};\n\n// the same in one line\nlet left = pay(cash, 3)?;"
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "typing",
+          "id": "question-mark",
+          "title": "Pass the error on",
+          "guide": "Buy bread, then milk, and stop when the money runs out.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 1,
+              "guide": "One payment.",
+              "text": "fn pay(cash: u32, cost: u32) -> Result<u32, u32> {\n}\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Refuse, or give change.",
+              "text": "    if cost > cash {\n        return Err(cost - cash);\n    }\n\n    Ok(cash - cost)"
+            },
+            {
+              "mode": "ghost",
+              "line": 9,
+              "guide": "Two payments in a row.",
+              "text": "fn buy_two(cash: u32) -> Result<u32, u32> {\n}\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 10,
+              "guide": "Pay twice.",
+              "notes": [
+                {
+                  "on": "pay(cash, 3)?",
+                  "text": "Puts the value in after_bread, or returns the Err"
+                }
+              ],
+              "text": "    let after_bread = pay(cash, 3)?;\n    let after_milk = pay(after_bread, 4)?;\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 13,
+              "guide": "Send back what is left.",
+              "notes": [
+                {
+                  "on": "Ok(after_milk)",
+                  "text": "If both worked, wrap what is left in Ok"
+                }
+              ],
+              "text": "    Ok(after_milk)"
+            },
+            {
+              "mode": "ghost",
+              "line": 17,
+              "guide": "Try two budgets.",
+              "text": "    println!(\"{:?}\", buy_two(10));\n    println!(\"{:?}\", buy_two(5));"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "Ok(3)\nErr(2)"
+          }
+        },
+        {
+          "type": "fill-blank",
+          "id": "fill-question",
+          "title": "A quarter",
+          "guide": "Pass on the error of `half`, and wrap the result.",
+          "code": "fn half(number: u32) -> Result<u32, u32> {\n    if number % 2 == 1 { return Err(number); }\n    Ok(number / 2)\n}\n\nfn quarter(number: u32) -> Result<u32, u32> {\n    let once = half(number)___;\n    ___(once / 2)\n}\n\nfn main() {\n    println!(\"{:?}\", quarter(12));\n}",
+          "gaps": [
+            {
+              "answers": [
+                "?"
+              ]
+            },
+            {
+              "answers": [
+                "Ok"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

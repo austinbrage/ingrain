@@ -1,0 +1,308 @@
+{
+  "id": "arrays",
+  "intro": {
+    "title": "Arrays",
+    "slides": [
+      {
+        "text": "An array holds values of one type, and its length is part of the type. It never grows. A list that grows is a `Vec`, which comes in collections.",
+        "code": "let scores: [i32; 3] = [90, 75, 88];"
+      },
+      {
+        "text": "Reading past the end is never allowed. With a fixed number the program does not compile. With an index only known while running, it panics and stops.",
+        "code": "let scores: [i32; 3] = [90, 75, 88];\n\n// == Does not Compile == //\n// there is no 4th value\nlet fourth = scores[3];"
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "id": "session-1",
+      "exercises": [
+        {
+          "type": "typing",
+          "id": "array-basics",
+          "title": "Index and length",
+          "guide": "Keep three scores together.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "List them.",
+              "notes": [
+                {
+                  "on": "[90, 75, 88]",
+                  "text": "Three values of the same type"
+                }
+              ],
+              "text": "    let scores = [90, 75, 88];\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Print the first.",
+              "notes": [
+                {
+                  "on": "scores[0]",
+                  "text": "Positions start at 0"
+                }
+              ],
+              "text": "    println!(\"{}\", scores[0]);"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Print how many.",
+              "text": "    println!(\"{}\", scores.len());"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Print them all.",
+              "text": "    println!(\"{scores:?}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "90\n3\n[90, 75, 88]"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "repeat-values",
+          "title": "Fill and change",
+          "guide": "Build a row and a grid without writing each value.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Make five zeros.",
+              "notes": [
+                {
+                  "on": "[u8; 5]",
+                  "text": "The type: what it holds, then how many"
+                },
+                {
+                  "on": "[0; 5]",
+                  "text": "The value 0, five times"
+                }
+              ],
+              "text": "    let mut board: [u8; 5] = [0; 5];"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "Change one.",
+              "text": "    board[2] = 7;"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Show the row.",
+              "text": "    println!(\"{board:?}\");\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Make a grid.",
+              "notes": [
+                {
+                  "on": "[[0; 3]; 2]",
+                  "text": "Two rows of three"
+                }
+              ],
+              "text": "    let mut grid = [[0; 3]; 2];"
+            },
+            {
+              "mode": "ghost",
+              "line": 7,
+              "guide": "Change a cell.",
+              "text": "    grid[1][0] = 5;"
+            },
+            {
+              "mode": "ghost",
+              "line": 8,
+              "guide": "Show the grid.",
+              "text": "    println!(\"{grid:?}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "[0, 0, 7, 0, 0]\n[[0, 0, 0], [5, 0, 0]]"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "index-type",
+          "title": "Indexes are usize",
+          "guide": "Pick a day by a stored position.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "List the days.",
+              "text": "    let days = [\"Mon\", \"Tue\", \"Wed\"];"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "Store a position.",
+              "notes": [
+                {
+                  "on": "usize",
+                  "text": "The number type for positions and lengths"
+                }
+              ],
+              "text": "    let today: usize = 1;\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Print that day.",
+              "text": "    println!(\"{}\", days[today]);"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Print the last one.",
+              "notes": [
+                {
+                  "on": "days.len() - 1",
+                  "text": "The last position"
+                }
+              ],
+              "text": "    println!(\"{}\", days[days.len() - 1]);"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "Tue\nWed"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "array-helpers",
+          "title": "Sort and search",
+          "guide": "Order the prices and look for one.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Start unordered.",
+              "text": "    let mut prices = [30, 10, 20];"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "Order them.",
+              "notes": [
+                {
+                  "on": "sort",
+                  "text": "Orders the array itself, so it needs mut"
+                }
+              ],
+              "text": "    prices.sort();"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Show them.",
+              "text": "    println!(\"{prices:?}\");\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Turn them around.",
+              "notes": [
+                {
+                  "on": "reverse",
+                  "text": "Flips the order in place, so it also needs mut"
+                }
+              ],
+              "text": "    prices.reverse();"
+            },
+            {
+              "mode": "ghost",
+              "line": 7,
+              "guide": "Show them again.",
+              "text": "    println!(\"{prices:?}\");"
+            },
+            {
+              "mode": "ghost",
+              "line": 8,
+              "guide": "Look for a price.",
+              "notes": [
+                {
+                  "on": "contains",
+                  "text": "True if any value in the array equals the one asked for"
+                },
+                {
+                  "on": "&20",
+                  "text": "Borrows 20, so contains can look without taking it"
+                }
+              ],
+              "text": "    println!(\"{}\", prices.contains(&20));"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "[10, 20, 30]\n[30, 20, 10]\ntrue"
+          }
+        },
+        {
+          "type": "fill-blank",
+          "id": "fill-times",
+          "title": "Fastest and slowest",
+          "guide": "A lower time is faster. Order them, then print the fastest first.",
+          "code": "fn main() {\n    let mut times = [42, 37, 51];\n    times.___();\n\n    println!(\"best: {}\", times[___]);\n    println!(\"worst: {}\", times[times.len() - 1]);\n}",
+          "gaps": [
+            {
+              "answers": [
+                "sort",
+                "sort_unstable"
+              ]
+            },
+            {
+              "answers": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "quiz",
+          "id": "array-copy",
+          "title": "Change the second one",
+          "guide": "Two names, one change.",
+          "kind": "output",
+          "code": "fn main() {\n    let original = [1, 2, 3];\n    let mut copy = original;\n    copy[0] = 9;\n\n    println!(\"{original:?}\");\n}",
+          "options": [
+            "[1, 2, 3]",
+            "[9, 2, 3]",
+            "It does not compile"
+          ],
+          "answer": 0,
+          "explanation": "`let copy = original` copies the whole array of numbers. In many languages both names would share it."
+        }
+      ]
+    }
+  ]
+}

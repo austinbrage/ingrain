@@ -1,0 +1,273 @@
+{
+  "id": "overflow",
+  "intro": {
+    "title": "Overflow",
+    "slides": [
+      {
+        "text": "A number that goes past the limit of its type is a bug. With `cargo run` the program stops with an error (a panic). A release build does not check, and the number wraps around.",
+        "code": "let mut total: u8 = 200;\ntotal += extra; // past 255: panic"
+      },
+      {
+        "text": "To choose what happens, use a method instead of `+`, `-`, `*` or `/`. The `checked_` ones return `Some` with the number, or `None` when it does not work.",
+        "code": "let level: u8 = 250;\n\nlet a = level.wrapping_add(10); // 4\nlet b = level.saturating_add(10); // 255\nlet c = level.checked_add(10); // None\nlet d = c.unwrap_or(0); // 0"
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "id": "session-1",
+      "exercises": [
+        {
+          "type": "typing",
+          "id": "wrapping",
+          "title": "Wrap around",
+          "guide": "A `u8` holds 0 to 255. Step past both ends.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "The two ends of a byte.",
+              "notes": [
+                {
+                  "on": "highest: u8",
+                  "text": "One byte: nothing below 0 or above 255 fits in it"
+                }
+              ],
+              "text": "    let highest: u8 = 255;\n    let lowest: u8 = 0;\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Step over the top.",
+              "notes": [
+                {
+                  "on": "wrapping_add(1)",
+                  "text": "Adds 1: past 255 it starts again at 0"
+                }
+              ],
+              "text": "    println!(\"{}\", highest.wrapping_add(1));"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Step under the bottom.",
+              "notes": [
+                {
+                  "on": "wrapping_sub(1)",
+                  "text": "Subtracts 1: below 0 it jumps to 255"
+                }
+              ],
+              "text": "    println!(\"{}\", lowest.wrapping_sub(1));"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "0\n255"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "saturating",
+          "title": "Stop at the limit",
+          "guide": "Keep health and volume inside their range.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Two bytes near the ends.",
+              "text": "    let health: u8 = 30;\n    let volume: u8 = 250;\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Take a big hit.",
+              "notes": [
+                {
+                  "on": "saturating_sub(50)",
+                  "text": "Subtracts 50: stops at 0 instead of going below"
+                }
+              ],
+              "text": "    println!(\"{}\", health.saturating_sub(50));"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Turn it up.",
+              "notes": [
+                {
+                  "on": "saturating_add(20)",
+                  "text": "Adds 20: stops at 255 instead of going past it"
+                }
+              ],
+              "text": "    println!(\"{}\", volume.saturating_add(20));"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "0\n255"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "checked",
+          "title": "Know when it fails",
+          "guide": "Sell more than there is, then restock.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Count the stock.",
+              "text": "    let stock: u32 = 5;\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Try to sell eight.",
+              "notes": [
+                {
+                  "on": "checked_sub(8)",
+                  "text": "Subtracts 8: None here, an unsigned number cannot be -3"
+                }
+              ],
+              "text": "    let left = stock.checked_sub(8);"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Try to add eight.",
+              "notes": [
+                {
+                  "on": "checked_add(8)",
+                  "text": "Adds 8: 13 fits, so the number is there"
+                }
+              ],
+              "text": "    let more = stock.checked_add(8);\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 7,
+              "guide": "Did the sale fail?",
+              "notes": [
+                {
+                  "on": "is_none()",
+                  "text": "True if there is no number"
+                }
+              ],
+              "text": "    println!(\"{}\", left.is_none());"
+            },
+            {
+              "mode": "ghost",
+              "line": 8,
+              "guide": "Show the new stock.",
+              "notes": [
+                {
+                  "on": "unwrap_or(0)",
+                  "text": "Takes the number, or 0 if there is none"
+                }
+              ],
+              "text": "    println!(\"{}\", more.unwrap_or(0));"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "true\n13"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "checked-div",
+          "title": "Divide by zero safely",
+          "guide": "Average the points before any game is played.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Points and games.",
+              "text": "    let points: u32 = 90;\n    let games: u32 = 0;\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Take the average.",
+              "notes": [
+                {
+                  "on": "checked_div(games)",
+                  "text": "Divides by games: None for 0, where / would stop the program"
+                },
+                {
+                  "on": "unwrap_or(0)",
+                  "text": "There is no number here, so it uses 0"
+                }
+              ],
+              "text": "    let average = points.checked_div(games).unwrap_or(0);\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 7,
+              "guide": "Show it.",
+              "text": "    println!(\"{average}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "0"
+          }
+        },
+        {
+          "type": "fill-blank",
+          "id": "fill-safe-math",
+          "title": "Seats and a counter",
+          "guide": "Subtract the booked seats from the total, using 0 if that fails. Then add 5 hits, stopping at 255.",
+          "code": "fn main() {\n    let seats: u32 = 40;\n    let booked: u32 = 45;\n    let hits: u8 = 254;\n\n    let free = seats.___(booked);\n\n    println!(\"{}\", free.unwrap_or(0));\n    println!(\"{}\", hits.___(5));\n}",
+          "gaps": [
+            {
+              "answers": [
+                "checked_sub"
+              ]
+            },
+            {
+              "answers": [
+                "saturating_add"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "quiz",
+          "id": "plain-plus",
+          "title": "One step too many",
+          "guide": "Run with cargo run.",
+          "kind": "output",
+          "code": "fn main() {\n    let mut total: u8 = 200;\n\n    for step in [30, 30] {\n        total += step;\n    }\n\n    println!(\"{total}\");\n}",
+          "options": [
+            "4",
+            "255",
+            "It panics"
+          ],
+          "answer": 2,
+          "explanation": "260 does not fit in a `u8`. `cargo run` checks every plain `+` and stops the program."
+        }
+      ]
+    }
+  ]
+}

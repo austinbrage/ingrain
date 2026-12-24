@@ -9,12 +9,6 @@
           "name": "Fundamentals",
           "courses": [
             { "id": "syntax", "name": "Syntax" },
-            { "id": "functions", "name": "Functions" }
-          ]
-        },
-        {
-          "name": "Ownership",
-          "courses": [
             { "id": "ownership", "name": "Ownership" },
             { "id": "borrowing", "name": "Borrowing" }
           ]

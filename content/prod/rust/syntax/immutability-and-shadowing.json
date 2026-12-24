@@ -1,0 +1,435 @@
+{
+  "id": "immutability-and-shadowing",
+  "intro": {
+    "title": "Bindings in Rust",
+    "slides": [
+      {
+        "text": "`let` binds a name, and the binding is **immutable**. A change needs `mut`, or a second `let`.",
+        "code": "let lives = 3;\nlet mut score = 0;"
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "id": "session-1",
+      "exercises": [
+        {
+          "type": "typing",
+          "id": "let-inline",
+          "title": "Names inside the braces",
+          "guide": "Bind two values and print them by name.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Bind a text.",
+              "notes": [
+                {
+                  "on": "let",
+                  "text": "Binds a name; it cannot change afterwards"
+                }
+              ],
+              "text": "    let name = \"Ferris\";"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "Bind a number.",
+              "text": "    let stars = 5;\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Print both by name.",
+              "notes": [
+                {
+                  "on": "{name}",
+                  "text": "A binding can go straight inside the braces"
+                }
+              ],
+              "text": "    println!(\"{name} has {stars} stars\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "Ferris has 5 stars"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "mut-score",
+          "title": "Allow the change",
+          "guide": "Make a score you can update.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Ask for a binding that can change.",
+              "notes": [
+                {
+                  "on": "mut",
+                  "text": "Without it, any new value is a compile error"
+                }
+              ],
+              "text": "    let mut score = 10;"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "Show where it starts.",
+              "text": "    println!(\"start: {score}\");\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Add to it.",
+              "notes": [
+                {
+                  "on": "+=",
+                  "text": "Adds in place; Rust has no ++"
+                }
+              ],
+              "text": "    score += 5;"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Double it.",
+              "text": "    score *= 2;"
+            },
+            {
+              "mode": "ghost",
+              "line": 7,
+              "guide": "Show where it ends.",
+              "text": "    println!(\"end: {score}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "start: 10\nend: 30"
+          }
+        },
+        {
+          "type": "fill-blank",
+          "id": "fill-mut",
+          "title": "Sell one item",
+          "guide": "The stock goes down, the price stays.",
+          "code": "fn main() {\n    let ___ stock = 8;\n    ___ price = 3;\n\n    stock -= 1;\n    println!(\"{stock} left at ${price}\");\n}",
+          "gaps": [
+            {
+              "answers": [
+                "mut"
+              ]
+            },
+            {
+              "answers": [
+                "let"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "typing",
+          "id": "type-annotations",
+          "title": "Say the type",
+          "guide": "Rust infers types. Write them when you want a specific one.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Name the type after the binding.",
+              "notes": [
+                {
+                  "on": ": u16",
+                  "text": "The type goes after the name; u16 is unsigned"
+                }
+              ],
+              "text": "    let port: u16 = 8080;"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "A decimal type.",
+              "text": "    let ratio: f64 = 0.5;"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "A true or false type.",
+              "text": "    let active: bool = true;\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Print all three.",
+              "text": "    println!(\"{port} {ratio} {active}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "8080 0.5 true"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "declare-later",
+          "title": "Assign later",
+          "guide": "Declare first, give the value once.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Declare without a value.",
+              "notes": [
+                {
+                  "on": "let total;",
+                  "text": "Fine if set before any use, without mut"
+                }
+              ],
+              "text": "    let total;"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "Keep an unused value.",
+              "notes": [
+                {
+                  "on": "_debug",
+                  "text": "A leading _ silences the unused warning"
+                }
+              ],
+              "text": "    let _debug = true;\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Give the value once.",
+              "text": "    total = 40 + 2;"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Use it.",
+              "text": "    println!(\"total: {total}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "total: 42"
+          }
+        }
+      ]
+    },
+    {
+      "id": "session-2",
+      "intro": {
+        "title": "Shadowing",
+        "slides": [
+          {
+            "text": "A second `let` with the same name makes a **new** binding that hides the old one. It is not a change, so no `mut` is needed, and the type can differ.",
+            "code": "let id = \"42\";\nlet id = id.len();"
+          },
+          {
+            "text": "A block `{ }` has its own scope. A binding made inside ends at the `}`."
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "typing",
+          "id": "shadow-steps",
+          "title": "One name, three values",
+          "guide": "Clean a text and measure it, keeping one name.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Start with a messy text.",
+              "text": "    let input = \"  ferris  \";"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "Show it.",
+              "text": "    println!(\"[{input}]\");\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Shadow it with a clean one.",
+              "notes": [
+                {
+                  "on": "let input = input.trim();",
+                  "text": "The right side still sees the old binding"
+                }
+              ],
+              "text": "    let input = input.trim();"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Show it again.",
+              "text": "    println!(\"[{input}]\");\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 8,
+              "guide": "Now keep only its size.",
+              "notes": [
+                {
+                  "on": "input.len()",
+                  "text": "The new binding is a number, not a text"
+                }
+              ],
+              "text": "    let input = input.len();"
+            },
+            {
+              "mode": "ghost",
+              "line": 9,
+              "guide": "Print the size.",
+              "text": "    println!(\"{input} bytes\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "[  ferris  ]\n[ferris]\n6 bytes"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "shadow-block",
+          "title": "Shadow inside a block",
+          "guide": "Borrow a name for a few lines.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Bind a level.",
+              "text": "    let level = 1;\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Open a block and shadow.",
+              "notes": [
+                {
+                  "on": "let level = level + 10;",
+                  "text": "Lives only until the closing brace"
+                }
+              ],
+              "text": "    {\n        let level = level + 10;\n        println!(\"inside: {level}\");\n    }\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 9,
+              "guide": "The first one is still there.",
+              "text": "    println!(\"outside: {level}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "inside: 11\noutside: 1"
+          }
+        },
+        {
+          "type": "quiz",
+          "id": "change-or-shadow",
+          "title": "Which one survives?",
+          "guide": "Pick what the program prints.",
+          "kind": "output",
+          "code": "fn main() {\n    let mut x = 5;\n\n    {\n        x += 1;\n        let x = x * 10;\n        print!(\"{x} \");\n    }\n\n    println!(\"{x}\");\n}",
+          "options": [
+            "60 5",
+            "60 6",
+            "60 60"
+          ],
+          "answer": 1,
+          "explanation": "`x += 1` changes the outer binding. The inner `let` makes a new one that ends with the block."
+        },
+        {
+          "type": "typing",
+          "id": "freeze",
+          "title": "Freeze a value",
+          "guide": "Build a value, then lock it.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Start open to change.",
+              "text": "    let mut total = 0;"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "Add to it.",
+              "text": "    total += 30;"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Add again.",
+              "text": "    total += 12;\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Shadow it without mut.",
+              "notes": [
+                {
+                  "on": "let total = total;",
+                  "text": "From here on total is read only"
+                }
+              ],
+              "text": "    let total = total;"
+            },
+            {
+              "mode": "ghost",
+              "line": 7,
+              "guide": "Print it.",
+              "text": "    println!(\"{total}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "42"
+          }
+        }
+      ]
+    }
+  ]
+}

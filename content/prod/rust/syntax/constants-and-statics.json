@@ -1,0 +1,337 @@
+{
+  "id": "constants-and-statics",
+  "intro": {
+    "title": "Constants and statics",
+    "slides": [
+      {
+        "text": "A `const` is a fixed value with a name. Every place that uses the name gets its own copy of the value. It is the usual choice, for limits, sizes and settings.",
+        "code": "const MAX_RETRIES: u32 = 3;\nconst TIMEOUT_SECS: u32 = 30;"
+      },
+      {
+        "text": "A `static` is a fixed value stored once, for the whole program. Every use reads that same one. It suits one big value, such as a long help text, or one thing the whole program shares. In doubt, use `const`.",
+        "code": "static HELP: &str =\n    \"Usage: ingrain [course]\";"
+      },
+      {
+        "text": "Text in quotes has the type `&str`, read \"string slice\". It borrows text stored elsewhere, here inside the program, so you can read it but not change it. The `&` means \"borrowed\".",
+        "code": "const TITLE: &str = \"Ingrain\";"
+      },
+      {
+        "text": "Quoted text is written into the program itself, so it is there from start to finish. Rust calls that `'static`, and the full type is `&'static str`.\n\nIn a `const` or `static` you can leave `'static` out. When a function returns the text, you write it.",
+        "code": "// 'static is inferred in a const\nconst SHORT: &str = \"Ingrain\";\n\n// the same type, written in full\nconst FULL: &'static str = \"Ingrain\";\n\n// here you must write it\nfn title() -> &'static str {\n    \"Ingrain\"\n}"
+      },
+      {
+        "text": "A `const fn` can run while the program compiles, so its result may fill a `const`. It still works as an ordinary function.",
+        "code": "const fn double(n: u32) -> u32 {\n    n * 2\n}\n\nconst LIMIT: u32 = double(50);"
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "id": "session-1",
+      "exercises": [
+        {
+          "type": "typing",
+          "id": "const-values",
+          "title": "Fixed at compile time",
+          "guide": "Declare two constants above `main`.",
+          "chunks": [
+            {
+              "mode": "ghost",
+              "line": 1,
+              "guide": "Name a fixed number.",
+              "notes": [
+                {
+                  "on": "const",
+                  "text": "A value that never changes. You must write its type"
+                }
+              ],
+              "text": "const MAX_PLAYERS: u32 = 4;"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Name a computed one.",
+              "notes": [
+                {
+                  "on": "60 * 60 * 24",
+                  "text": "Calculated while compiling, so the program just gets 86400"
+                }
+              ],
+              "text": "const DAY_SECONDS: u32 = 60 * 60 * 24;\n"
+            },
+            {
+              "mode": "auto",
+              "line": 4,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Print the first.",
+              "text": "    println!(\"{MAX_PLAYERS}\");"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Print the second.",
+              "text": "    println!(\"{DAY_SECONDS}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "4\n86400"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "const-fn",
+          "title": "A function for a const",
+          "guide": "Work out a floor size before the program runs.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 1,
+              "guide": "A function for constants.",
+              "notes": [
+                {
+                  "on": "const fn",
+                  "text": "A function the compiler can run too"
+                }
+              ],
+              "text": "const fn square(side: u32) -> u32 {\n}\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Multiply the side.",
+              "text": "    side * side"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Use it in a const.",
+              "notes": [
+                {
+                  "on": "square(12)",
+                  "text": "Runs while compiling: FLOOR is already 144"
+                }
+              ],
+              "text": "const FLOOR: u32 = square(12);\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 8,
+              "guide": "Print the constant.",
+              "text": "    println!(\"{FLOOR}\");"
+            },
+            {
+              "mode": "ghost",
+              "line": 9,
+              "guide": "Call it again.",
+              "notes": [
+                {
+                  "on": "square(3)",
+                  "text": "The same function, called while the program runs"
+                }
+              ],
+              "text": "    println!(\"{}\", square(3));"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "144\n9"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "static-values",
+          "title": "One place in memory",
+          "guide": "Declare two values that live as long as the program.",
+          "chunks": [
+            {
+              "mode": "ghost",
+              "line": 1,
+              "guide": "Store a text once.",
+              "notes": [
+                {
+                  "on": "static",
+                  "text": "One copy for the whole program"
+                },
+                {
+                  "on": "&str",
+                  "text": "The type of text in double quotes"
+                }
+              ],
+              "text": "static APP: &str = \"ingrain\";"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Store a number too.",
+              "text": "static PORT: u16 = 8080;\n"
+            },
+            {
+              "mode": "auto",
+              "line": 4,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Print both.",
+              "text": "    println!(\"{APP} on port {PORT}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "ingrain on port 8080"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "static-text",
+          "title": "Return quoted text",
+          "guide": "Return text that is written in the program.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 1,
+              "guide": "Name the app.",
+              "text": "const APP: &str = \"Ingrain\";\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "A function that hands back text.",
+              "notes": [
+                {
+                  "on": "-> &'static str",
+                  "text": "Returns text that lasts as long as the program"
+                }
+              ],
+              "text": "fn app_name() -> &'static str {\n}\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Return the const.",
+              "notes": [
+                {
+                  "on": "APP",
+                  "text": "Const text lives as long as the program, so it fits"
+                }
+              ],
+              "text": "    APP"
+            },
+            {
+              "mode": "ghost",
+              "line": 7,
+              "guide": "A second one.",
+              "text": "fn motto() -> &'static str {\n}\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 8,
+              "guide": "Return text written here.",
+              "notes": [
+                {
+                  "on": "\"type it yourself\"",
+                  "text": "A &'static str too: it lasts the whole program"
+                }
+              ],
+              "text": "    \"type it yourself\""
+            },
+            {
+              "mode": "ghost",
+              "line": 12,
+              "guide": "Print both.",
+              "text": "    println!(\"{}: {}\", app_name(), motto());"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "Ingrain: type it yourself"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "type-alias",
+          "title": "A second name for a type",
+          "guide": "Name a number after what it measures.",
+          "chunks": [
+            {
+              "mode": "ghost",
+              "line": 1,
+              "guide": "Give a type another name.",
+              "notes": [
+                {
+                  "on": "type Meters",
+                  "text": "Another name for u32, to read better"
+                }
+              ],
+              "text": "type Meters = u32;\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "Use it on a constant.",
+              "text": "const TRACK: Meters = 400;\n"
+            },
+            {
+              "mode": "auto",
+              "line": 5,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Count the laps.",
+              "text": "    let laps = 3;"
+            },
+            {
+              "mode": "ghost",
+              "line": 7,
+              "guide": "Multiply them.",
+              "text": "    let total: Meters = TRACK * laps;\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 9,
+              "guide": "Show the distance.",
+              "text": "    println!(\"{total} m\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "1200 m"
+          }
+        },
+        {
+          "type": "quiz",
+          "id": "alias-mix",
+          "title": "Meters plus seconds",
+          "guide": "Two aliases meet.",
+          "kind": "output",
+          "code": "type Meters = u32;\ntype Seconds = u32;\n\nfn main() {\n    let distance: Meters = 100;\n    let time: Seconds = 5;\n\n    println!(\"{}\", distance + time);\n}",
+          "options": [
+            "105",
+            "It does not compile",
+            "It panics"
+          ],
+          "answer": 0,
+          "explanation": "An alias is not a new type. Both are `u32`, so Rust adds them without complaint."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "id": "loops-and-labels",
+  "intro": {
+    "title": "Loops and labels",
+    "slides": [
+      {
+        "text": "`loop` repeats until a `break`, and `break` can hand a value back. `while` repeats as long as a `bool` is true, with no parentheses.",
+        "code": "let found = loop {\n    break answer;\n};\n\nwhile count < 10 {\n    do_this();\n}"
+      },
+      {
+        "text": "A label is a name starting with `'` in front of a loop. `break` and `continue` can use it to reach an outer loop.",
+        "code": "'search: loop {\n    loop {\n        break 'search;\n    }\n}"
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "id": "session-1",
+      "exercises": [
+        {
+          "type": "typing",
+          "id": "loop-value",
+          "title": "A value out of loop",
+          "guide": "Retry until the third time, then keep a code.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Count the tries.",
+              "text": "    let mut tries = 0;\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Take a value from a loop.",
+              "notes": [
+                {
+                  "on": "loop",
+                  "text": "Repeats with no condition"
+                }
+              ],
+              "text": "    let code = loop {\n    };\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Count one.",
+              "text": "        tries += 1;"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Stop on the third.",
+              "text": "        if tries == 3 {\n        }"
+            },
+            {
+              "mode": "ghost",
+              "line": 7,
+              "guide": "Leave with a value.",
+              "notes": [
+                {
+                  "on": "break tries * 100",
+                  "text": "Leaves the loop and gives it this value"
+                }
+              ],
+              "text": "            break tries * 100;"
+            },
+            {
+              "mode": "ghost",
+              "line": 11,
+              "guide": "Show the code.",
+              "text": "    println!(\"{code}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "300"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "while-skip",
+          "title": "Skip a turn",
+          "guide": "Print only the odd numbers.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Start at zero.",
+              "text": "    let mut n = 0;\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Loop while below five.",
+              "notes": [
+                {
+                  "on": "while n < 5",
+                  "text": "Repeats as long as this is true"
+                }
+              ],
+              "text": "    while n < 5 {\n    }"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Step forward.",
+              "text": "        n += 1;"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Find the even ones.",
+              "text": "        if n % 2 == 0 {\n        }"
+            },
+            {
+              "mode": "ghost",
+              "line": 7,
+              "guide": "Skip them.",
+              "notes": [
+                {
+                  "on": "continue",
+                  "text": "Jumps to the next turn"
+                }
+              ],
+              "text": "            continue;"
+            },
+            {
+              "mode": "ghost",
+              "line": 9,
+              "guide": "Print the rest.",
+              "text": "        println!(\"{n}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "1\n3\n5"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "labels",
+          "title": "Leave two loops",
+          "guide": "Find the first pair that makes 6.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Start the rows.",
+              "text": "    let mut row = 0;\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Name the outer loop.",
+              "notes": [
+                {
+                  "on": "'rows:",
+                  "text": "A label: a name for this loop"
+                }
+              ],
+              "text": "    'rows: loop {\n    }"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Next row.",
+              "text": "        row += 1;"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Restart the columns.",
+              "text": "        let mut col = 0;\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 8,
+              "guide": "Walk the columns.",
+              "text": "        while col < 5 {\n        }"
+            },
+            {
+              "mode": "ghost",
+              "line": 9,
+              "guide": "Next column.",
+              "text": "            col += 1;"
+            },
+            {
+              "mode": "ghost",
+              "line": 10,
+              "guide": "Check the pair.",
+              "text": "            if row * col == 6 {\n            }"
+            },
+            {
+              "mode": "ghost",
+              "line": 11,
+              "guide": "Show it.",
+              "text": "                println!(\"{row} x {col}\");"
+            },
+            {
+              "mode": "ghost",
+              "line": 12,
+              "guide": "Leave both loops.",
+              "notes": [
+                {
+                  "on": "break 'rows",
+                  "text": "Leaves the labeled loop, not only the inner one"
+                }
+              ],
+              "text": "                break 'rows;"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "2 x 3"
+          }
+        },
+        {
+          "type": "quiz",
+          "id": "continue-outer",
+          "title": "Continue the outer one",
+          "guide": "Follow the label.",
+          "kind": "output",
+          "code": "fn main() {\n    let mut i = 0;\n    'outer: while i < 3 {\n        i += 1;\n        loop {\n            if i == 2 {\n                continue 'outer;\n            }\n            break;\n        }\n        println!(\"{i}\");\n    }\n}",
+          "options": [
+            "1 and 3",
+            "1, 2 and 3",
+            "only 1"
+          ],
+          "answer": 0,
+          "explanation": "For `2`, `continue 'outer` jumps to the next turn of the outer loop, so its `println!` is skipped."
+        }
+      ]
+    }
+  ]
+}

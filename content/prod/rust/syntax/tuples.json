@@ -1,0 +1,295 @@
+{
+  "id": "tuples",
+  "intro": {
+    "title": "Tuples",
+    "slides": [
+      {
+        "text": "A tuple keeps a few values together, and each can have its own type. Its length is fixed, and positions start at 0.",
+        "code": "let user: (&str, u32) = (\"Ana\", 30);"
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "id": "session-1",
+      "exercises": [
+        {
+          "type": "typing",
+          "id": "tuple-fields",
+          "title": "Read by position",
+          "guide": "Group a name, an age and a flag.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Put them together.",
+              "notes": [
+                {
+                  "on": "(\"Ana\", 30, true)",
+                  "text": "Three values of three types in one"
+                }
+              ],
+              "text": "    let user = (\"Ana\", 30, true);\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Print the name.",
+              "notes": [
+                {
+                  "on": "user.0",
+                  "text": "The first value; a dot and its position"
+                }
+              ],
+              "text": "    println!(\"{}\", user.0);"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Print the age.",
+              "text": "    println!(\"{}\", user.1);"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Print the whole tuple.",
+              "text": "    println!(\"{user:?}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "Ana\n30\n(\"Ana\", 30, true)"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "unpack",
+          "title": "One name per value",
+          "guide": "Take tuples apart into names.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Name two of three.",
+              "notes": [
+                {
+                  "on": "_",
+                  "text": "Skips one value"
+                }
+              ],
+              "text": "    let (red, green, _) = (255, 128, 0);"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "Keep both ends.",
+              "notes": [
+                {
+                  "on": "..",
+                  "text": "Skips all the values in between"
+                }
+              ],
+              "text": "    let (first, .., last) = (1, 2, 3, 4);"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Open a nested one.",
+              "notes": [
+                {
+                  "on": "((x, y), label)",
+                  "text": "Tuples inside tuples open the same way"
+                }
+              ],
+              "text": "    let ((x, y), label) = ((3, 4), \"home\");\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Print the colors.",
+              "text": "    println!(\"{red} {green}\");"
+            },
+            {
+              "mode": "ghost",
+              "line": 7,
+              "guide": "Print the ends.",
+              "text": "    println!(\"{first} {last}\");"
+            },
+            {
+              "mode": "ghost",
+              "line": 8,
+              "guide": "Print the place.",
+              "text": "    println!(\"{label}: {x}, {y}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "255 128\n1 4\nhome: 3, 4"
+          }
+        },
+        {
+          "type": "fill-blank",
+          "id": "fill-order",
+          "title": "Name and price",
+          "guide": "Keep only the first value, then add 50 to the price.",
+          "code": "fn main() {\n    let order = (\"tea\", \"large\", 350);\n    let (item, ___) = order;\n    let total = order.___ + 50;\n\n    println!(\"{item}: {total}\");\n}",
+          "gaps": [
+            {
+              "answers": [
+                ".."
+              ]
+            },
+            {
+              "answers": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "typing",
+          "id": "change-and-swap",
+          "title": "Change and swap",
+          "guide": "Update one position, then swap two values.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Make a point you can move.",
+              "notes": [
+                {
+                  "on": "(i32, i32)",
+                  "text": "The type lists every position"
+                }
+              ],
+              "text": "    let mut point: (i32, i32) = (0, 5);"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "Move it.",
+              "text": "    point.0 += 10;"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Show it.",
+              "text": "    println!(\"{point:?}\");\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Two values in the wrong order.",
+              "text": "    let (mut low, mut high) = (9, 2);"
+            },
+            {
+              "mode": "ghost",
+              "line": 7,
+              "guide": "Swap them.",
+              "notes": [
+                {
+                  "on": "(low, high) = (high, low)",
+                  "text": "Swaps in one line, no temporary name"
+                }
+              ],
+              "text": "    (low, high) = (high, low);"
+            },
+            {
+              "mode": "ghost",
+              "line": 8,
+              "guide": "Show them.",
+              "text": "    println!(\"{low} {high}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "(10, 5)\n2 9"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "two-values",
+          "title": "Return two values",
+          "guide": "Turn seconds into minutes and seconds.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 1,
+              "guide": "A function with two results.",
+              "notes": [
+                {
+                  "on": "-> (u32, u32)",
+                  "text": "One function, two values back, as a tuple"
+                }
+              ],
+              "text": "fn split_time(seconds: u32) -> (u32, u32) {\n}\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Split the seconds.",
+              "text": "    (seconds / 60, seconds % 60)"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Take both.",
+              "notes": [
+                {
+                  "on": "let (minutes, rest)",
+                  "text": "Unpacks both at once"
+                }
+              ],
+              "text": "    let (minutes, rest) = split_time(200);\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 8,
+              "guide": "Show them.",
+              "text": "    println!(\"{minutes}m {rest}s\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "3m 20s"
+          }
+        },
+        {
+          "type": "quiz",
+          "id": "compare",
+          "title": "Is an update needed?",
+          "guide": "Compare two versions.",
+          "kind": "output",
+          "code": "fn main() {\n    let installed = (1, 9); // major, minor\n    let latest = (2, 0);\n\n    println!(\"{}\", latest > installed);\n}",
+          "options": [
+            "true",
+            "false",
+            "It does not compile"
+          ],
+          "answer": 0,
+          "explanation": "Tuples compare from the first position. Major `2` beats `1`, so the minor numbers do not matter."
+        }
+      ]
+    }
+  ]
+}

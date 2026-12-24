@@ -1,0 +1,317 @@
+{
+  "id": "match-basics",
+  "intro": {
+    "title": "Match",
+    "slides": [
+      {
+        "text": "`match` compares a value with patterns, from top to bottom. The first one that fits runs, and nothing falls through, so there is no `break`.",
+        "code": "match value {\n    pattern_a => do_this(),\n    pattern_b => do_that(),\n}"
+      },
+      {
+        "text": "A `match` must be exhaustive: every possible value needs an arm, or the program does not compile. `_` means \"anything else\".",
+        "code": "let number: u8 = 3; // 0 to 255\n\nmatch number {\n    1 => do_this(),\n    2 => do_that(),\n    // other numbers need an arm: use _\n    _ => do_the_rest(),\n}"
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "id": "session-1",
+      "exercises": [
+        {
+          "type": "typing",
+          "id": "match-number",
+          "title": "Arms",
+          "guide": "Name what a status code means.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Store a code.",
+              "text": "    let code = 404;\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Open the match.",
+              "text": "    match code {\n    }"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "First arm.",
+              "text": "        200 => println!(\"ok\"),"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Second arm.",
+              "notes": [
+                {
+                  "on": "404 =>",
+                  "text": "The pattern, then what runs for it"
+                }
+              ],
+              "text": "        404 => println!(\"not found\"),"
+            },
+            {
+              "mode": "ghost",
+              "line": 7,
+              "guide": "Cover the rest.",
+              "notes": [
+                {
+                  "on": "_",
+                  "text": "Catches every other value"
+                }
+              ],
+              "text": "        _ => println!(\"other\"),"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "not found"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "match-value",
+          "title": "A value from match",
+          "guide": "Turn a command into a number.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Store a command.",
+              "text": "    let command = \"stop\";\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Take a value from the match.",
+              "text": "    let code = match command {\n    };\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "First arm.",
+              "text": "        \"start\" => 1,"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Second arm.",
+              "text": "        \"stop\" => 0,"
+            },
+            {
+              "mode": "ghost",
+              "line": 7,
+              "guide": "Cover all other text.",
+              "notes": [
+                {
+                  "on": "_",
+                  "text": "Required: text has endless values, too many to list"
+                }
+              ],
+              "text": "        _ => -1,"
+            },
+            {
+              "mode": "ghost",
+              "line": 10,
+              "guide": "Show it.",
+              "text": "    println!(\"{code}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "0"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "match-binding",
+          "title": "Keep the value",
+          "guide": "Report the command you did not expect.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Store a command.",
+              "text": "    let command = \"jump\";\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Take a value from the match.",
+              "text": "    let code = match command {\n    };\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "First arm.",
+              "text": "        \"start\" => 1,"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Bind what is left.",
+              "notes": [
+                {
+                  "on": "other =>",
+                  "text": "Binding: takes the value into a name. Covers the rest, like _"
+                }
+              ],
+              "text": "        other => {\n        }"
+            },
+            {
+              "mode": "ghost",
+              "line": 7,
+              "guide": "Use the name.",
+              "text": "            println!(\"unknown: {other}\");"
+            },
+            {
+              "mode": "ghost",
+              "line": 8,
+              "guide": "Give the arm its value.",
+              "notes": [
+                {
+                  "on": "-1",
+                  "text": "The last line of a block, without ;, is the arm's value"
+                }
+              ],
+              "text": "            -1"
+            },
+            {
+              "mode": "ghost",
+              "line": 12,
+              "guide": "Show it.",
+              "text": "    println!(\"{code}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "unknown: jump\n-1"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "match-tuple",
+          "title": "Two values at once",
+          "guide": "Describe a door from two flags.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Is it open?",
+              "text": "    let open = false;"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "Is it locked?",
+              "text": "    let locked = true;\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Match both at once.",
+              "text": "    let state = match (open, locked) {\n    };\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Handle open.",
+              "notes": [
+                {
+                  "on": "(true, _)",
+                  "text": "Open, whatever the lock says"
+                }
+              ],
+              "text": "        (true, _) => \"open\","
+            },
+            {
+              "mode": "ghost",
+              "line": 7,
+              "guide": "Handle locked.",
+              "text": "        (false, true) => \"locked\","
+            },
+            {
+              "mode": "ghost",
+              "line": 8,
+              "guide": "Handle closed.",
+              "notes": [
+                {
+                  "on": "(false, false)",
+                  "text": "The last case left, so no lone _ is needed"
+                }
+              ],
+              "text": "        (false, false) => \"closed\","
+            },
+            {
+              "mode": "ghost",
+              "line": 11,
+              "guide": "Show it.",
+              "text": "    println!(\"{state}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "locked"
+          }
+        },
+        {
+          "type": "fill-blank",
+          "id": "fill-grade",
+          "title": "A letter grade",
+          "guide": "Choose a text, with one arm for every other letter.",
+          "code": "fn main() {\n    let grade = 'C';\n\n    let text = ___ grade {\n        'A' => \"great\",\n        'B' => \"good\",\n        ___ => \"keep going\",\n    };\n\n    println!(\"{text}\");\n}",
+          "gaps": [
+            {
+              "answers": [
+                "match"
+              ]
+            },
+            {
+              "answers": [
+                "_"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "quiz",
+          "id": "name-first",
+          "title": "A name before zero",
+          "guide": "Watch the order of the arms.",
+          "kind": "output",
+          "code": "fn main() {\n    let n = 0;\n\n    match n {\n        x => println!(\"got {x}\"),\n        0 => println!(\"zero\"),\n    }\n}",
+          "options": [
+            "got 0",
+            "zero",
+            "It does not compile"
+          ],
+          "answer": 0,
+          "explanation": "A new name matches any value, so the first arm takes it. The `0` arm is never reached, and the compiler only warns."
+        }
+      ]
+    }
+  ]
+}

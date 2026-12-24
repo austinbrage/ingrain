@@ -8,11 +8,12 @@ Rules:
 - A line here wins over what the module name suggests
 - When a module is renamed, moved or removed, change its line here
 
+There is no `functions` course (removed 2026-12-24): `syntax` teaches the basic form. Function pointers, nested functions and functions that never return have no module yet.
+
 ## Where each course stops
 | Course | Leaves to |
 |---|---|
-| syntax | functions, `String`, `Vec`, enums and patterns (only the basic `match` of `match-basics`) |
-| functions | ownership of arguments, references, generics, closures |
+| syntax | functions beyond the basic form, `String` beyond creating and growing it, `Vec`, enums and patterns (only the basic `match` of `match-basics`, and `Option` and `Result` as values you read) |
 | ownership | references (borrowing), the `Drop` trait and `Rc` (smart-pointers) |
 | borrowing | lifetime annotations, `RefCell`, `&str` slicing (strings-and-text) |
 | strings-and-text | `Display` impls (standard-traits), `Cow` (smart-pointers) |
@@ -24,7 +25,7 @@ Rules:
 | generics | `dyn Trait`, lifetimes |
 | standard-traits | smart-pointer behavior, error types |
 | trait-objects | generics, `Rc<dyn>` |
-| closures | iterator adapters, function pointers (functions) |
+| closures | iterator adapters, function pointers |
 | iterators | closure mechanics, collection APIs |
 | error-handling | the `Result` data shape (enums) |
 | testing | cargo flags (tooling) |
@@ -40,30 +41,54 @@ Rules:
 ## Rules per module
 **syntax**
 - A module covers what is specific to Rust (immutability and shadowing, expressions as values, no implicit conversion, overflow, exhaustive `match`) and shows the syntax forms dense and side by side (the loop forms, ranges, labels), never a concept from zero
-- `printing`: the first module of the course, and it presents the language: the `fn main` program, `println!` with `{}` values, `use` and `std::` paths (`std::cmp::max`, `std::f64::consts::PI`), a few simple methods on a text literal (`to_uppercase`, `repeat`, `len`) as a taste, one brief comments exercise, then the formatting forms (positional, `{:?}`, width, alignment, bases). No variables, `let`, `if` or loops. `format!` and real `String` work belong to strings-and-text
-- `match-basics`: integers, literals and `_`; no enums. It is the first contact with `match`
-- No exercise needs a function other than `main`, a `String` or a `Vec`
-- `constants-and-statics`: also type aliases
+- `printing`: the first module of the course, and it presents the language: the `fn main` program, `println!` with `{}` values, `use` and `std::` paths (`std::cmp::max`, `std::f64::consts::PI`), a few simple methods on a text literal (`to_uppercase`, `repeat`, `len`) as a taste, then the formatting forms (positional, `{:?}`, width, alignment, bases). No variables, `let`, `if` or loops. `format!` and real `String` work belong to strings-and-text
+- `match-basics`: integers, literals and `_`; no enums. It is the first contact with `match`. Also `match` as a value, on a tuple, and on a `bool` or a `char`
+- `expressions-and-statements`: its second session is the first contact with functions (argument and return types, `return`, the last line as the value, no `->` gives `()`)
+- No exercise before that session needs a function other than `main`; none needs a `Vec`, and none before `string-and-str` needs a `String`
+- `string-and-str`: the two text types, 2 sessions. `&str` first: `contains`, `starts_with`, `ends_with`, `trim`, `to_lowercase`, `replace` (the original stays the same), `&str` arguments. Then `String`: `String::from`, `to_string`, `String::new`, `push_str`, `push`, `is_empty`, `len` (bytes, not letters), and `&String` where `&str` is expected (deref coercion). No walking chars beyond counting them, no slicing, no splitting, no `format!`, no `+` (strings-and-text), no moves or `clone` (ownership), no `&mut str` (strings-and-text)
+- `option`: the first contact with `Some` and `None`, called variants. First small functions of our own that return one or the other depending on a condition, then the sources in the standard library (`checked_`, `get`, `first`, `to_digit`). Reading with `match` and `Some(n)`, `unwrap_or`, `is_some`, `is_none`, and the panic of `unwrap` on `None` and `expect`, both typed. 3 sessions: return and read it, without `match`, and `?` (first met here, `result` shows it again). No `if let`, no combinators, no enum definitions. Functions are explained only as far as needed (`-> Option<u32>`, the last line is the returned value)
+- `result`: 3 sessions. Return and read it (own functions first, `match`), without `match` (`unwrap`, `unwrap_or`, `expect`, `is_ok`, `is_err`, with `try_from` as the standard source), and `?`. No `parse` and no `::<>`, no custom errors, no mixing error types
+- `constants-and-statics`: also type aliases. `&str` is used simply, as the type of quoted text (strings-and-text teaches it in depth). Also `&'static str`, as the full type of quoted text and in a function's return type; lifetimes in general belong to the lifetimes course. Also a `const fn` filling a `const`, one light exercise
+- `tuples`: also a function returning two values
+- `arrays`: also `usize` for indexes and lengths
+- `if-expressions`: also `if` as a value (there is no ternary), and `if` on a `bool` or a `char`
+- `loops-and-labels`: also `break` with a value
+- `casts`: also `as`, `From` and `TryFrom`, floats to integers and back, and `char` to number (`as`, `to_digit`)
+- `overflow`: also the `checked_`, `wrapping_` and `saturating_` methods
+- `for-and-ranges`: also looping over an array
 
-**functions**
-- `returns-and-tail-values`: also early return
-- `function-pointers`: also nested functions
+**traits, standard-traits**
+- `newtype-pattern`: a new type that cannot be mixed up with another, unlike a `type` alias
+- `display`: `Display` for your own types
+- `operator-overloading`: the operators on your own types
+
+**tooling, unsafe-rust**
+- `rustdoc`: doc comments (`///`)
+- `static-mut`: `static mut`
 
 **ownership, borrowing**
 - `ownership-in-calls`: also returning ownership
 - `borrow-rules`: also where a borrow ends
 - ownership exercises use no references; borrowing starts the `&`
-- `slices`: `&[T]` and `&mut [T]` only, not `&str`
+- `slices`: `&[T]` and `&mut [T]` only, not `&str`. Also part of an array (`&a[1..3]`)
 
 **collections**
-- `vec-access`, `hashmap`: use `Option` only as a black box (`unwrap`, `unwrap_or`, `if let Some`), because enums comes later
+- `vec-access`, `hashmap`: use `Option` only to get the value out (`unwrap`, `unwrap_or`, `if let Some`), as `syntax` showed it
+- `vec-access`: also safe reading with `get`
+- `vec-basics`: the list that grows, after the fixed array in syntax
 - `sort-dedup-and-search`: only `sort`, `sort_unstable`, `dedup`, `binary_search`, `contains`; no closure-keyed variants
 
 **strings-and-text**
+- `syntax` showed `String` and `&str`, and `ownership` uses `String`, so each module here starts with a short recap and goes deeper
+- `building-strings`: real `String` work
+- `char`: walking the chars of a text
+- `string-and-str`: clarifies that double quotes make a `&str` even with one letter (`"a"`), while single quotes make a `char` (`'a'`). Also explains `&mut str`: a view that changes text in place without changing its length (`make_ascii_uppercase`). It is rare, so one light mention, no module of its own. This is the only place it is taught: not `syntax`, `ownership` or `borrowing`
 - `format-macro`: `format!` only, no `Display` impl
-- `parsing-numbers`: use `Result` only as a black box (`unwrap`, `unwrap_or`, `if let Ok`); no `match` teaching, no `?`
+- `parsing-numbers`: also text to number (`parse`), left out of `casts` in syntax
+- `parsing-numbers`: use `Result` only to get the value out (`unwrap`, `unwrap_or`, `if let Ok`); no `match` teaching, no `?`
 
 **structs-and-methods**
+- `tuple-and-unit-structs`: tuple structs, after plain tuples in syntax
 - `named-structs`: also the update syntax
 - `methods`: also multiple `impl` blocks
 - `associated-functions`: also associated consts
@@ -71,11 +96,14 @@ Rules:
 
 **enums**
 - Use `match` only as `match-basics` showed it; no guards or deep destructuring
-- `option`, `result`: the data shape only, no combinators and no `?`
+- `option`, `result`: the data shape only, no combinators and no `?`. `syntax` showed both, so each starts with a short recap (what it is, the variants, how to read it) and then goes deeper
+- error-handling does the same for `Option` and `Result`, and `the-question-mark` starts with a recap of `?` from `syntax`
 
 **pattern-matching**
+- `if-let`: `if let` and `while let`, left out of `if-expressions` and `loops-and-labels` in syntax
 - `let-else`: also refutability
 - `enums-and-exhaustiveness`: matching on enums and exhaustiveness, not the first contact with `match`
+- `guards`: `if` in a match arm, left out of `match-basics` in syntax
 - `literal-and-range-patterns`: owns plain or-patterns (`1 | 2`) and ranges
 - `nested-and-or-patterns`: patterns inside patterns, including or-patterns inside them (`Some(1 | 2)`); it never re-teaches plain `x | y`
 
@@ -88,6 +116,7 @@ Rules:
 - `turbofish-and-inference`: `collect::<Vec<_>>()` and `parse::<i32>()` are the examples
 
 **standard-traits**
+- `from-and-into`: also `into()` on numbers, left out of `casts` in syntax
 - `clone-and-copy-traits`: derive vs manual impl, and `Copy` requires `Clone`; move and copy semantics stay in ownership
 - `deref`: the trait only, no `Rc` or `Box`
 
@@ -96,13 +125,14 @@ Rules:
 - No iterator adapters (iterators comes next)
 
 **iterators**
-- `the-three-iter-methods`: also `for` loops over iterators
+- `the-three-iter-methods`: also `for` loops over iterators, and changing values while looping (`iter_mut`)
 - `custom-iterators`: also `DoubleEndedIterator` and `ExactSizeIterator`
 - `custom-iterators`, `returning-iterators`: owned data only; no `&'a [T]` struct and no `+ '_` (borrowed iterators belong to lifetimes)
 - `enumerate-and-friends`: still covers `rev` and `chain` as ways of shaping which items you walk
 
 **error-handling**
 - Closures are allowed in the combinator modules: functional style comes first
+- error-handling also covers the `Result` of `try_from`, which `casts` only tests with `is_ok`
 - `handling-results`: the decision to recover or propagate, not the `match` on `Ok`/`Err`
 - `the-question-mark`: covers `?` on both `Result` and `Option`
 
@@ -127,8 +157,16 @@ Rules:
 - `command-line-args`: also exit codes
 
 **tooling**
-- `cargo-toml`: also editions
+- `cargo-toml`: also editions, and turning overflow checks on in release builds (`overflow-checks`), left out of `overflow` in syntax
 
 **async**
 - `async-functions`: also `.await`
 - No runtime crate: executors are hand-written (`wakers`, `block-on`, `task-queue`, `join`)
+
+## Left out on purpose
+No module teaches these, so no later draft adds them.
+- `&&`, `||`, `!`: the same as in other languages
+- `i128`, `isize`, a width taken from a value (`{:w$}`), the one-value tuple `(5,)`, `if` without `else` used as a value: too rare
+- Bit operations: not everyday work
+- `overflowing_add` and its family: too rare
+- Sorting floats (`total_cmp`): needs a closure, and is not an everyday need

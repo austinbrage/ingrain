@@ -1,0 +1,376 @@
+{
+  "id": "integer-types",
+  "intro": {
+    "title": "Integer types",
+    "slides": [
+      {
+        "text": "The name says the sign and the size: `i32` is signed and 32 bits, `u8` is unsigned and 8 bits. A plain number is an `i32`.",
+        "code": "let delta: i64 = -5;\nlet age: u8 = 30;"
+      },
+      {
+        "text": "A number must fit its type, or the program does not compile.",
+        "code": "// ==== Does not Compile ==== //\n// big number on a small type\nlet tiny: i8 = 10000;"
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "id": "session-1",
+      "exercises": [
+        {
+          "type": "typing",
+          "id": "sizes",
+          "title": "Pick a size",
+          "guide": "Give each number the type it needs.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "An unsigned byte.",
+              "text": "    let red: u8 = 200;"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "Type the number with its type.",
+              "notes": [
+                {
+                  "on": "-40_i64",
+                  "text": "Same as balance: i64 = -40; the type ends the number"
+                }
+              ],
+              "text": "    let balance = -40_i64;"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "A big number, easy to read.",
+              "notes": [
+                {
+                  "on": "3_000_000",
+                  "text": "Just 3000000; Rust ignores _ between digits"
+                }
+              ],
+              "text": "    let views = 3_000_000_u32;\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Print all three.",
+              "text": "    println!(\"{red} {balance} {views}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "200 -40 3000000"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "bases",
+          "title": "Hex, binary and bytes",
+          "guide": "Write numbers the way low-level code does.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "A color channel.",
+              "notes": [
+                {
+                  "on": "0xff",
+                  "text": "A hex number: 0x, then digits 0 to f"
+                }
+              ],
+              "text": "    let color = 0xff;"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "A bit mask.",
+              "notes": [
+                {
+                  "on": "0b1010",
+                  "text": "A binary number: 0b, then 0s and 1s"
+                }
+              ],
+              "text": "    let mask = 0b1010;"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "A single byte.",
+              "notes": [
+                {
+                  "on": "b'A'",
+                  "text": "b turns 'A' into its number, 65, stored as a u8"
+                }
+              ],
+              "text": "    let letter = b'A';\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "They print as plain numbers.",
+              "text": "    println!(\"{color} {mask} {letter}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "255 10 65"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "limits",
+          "title": "Ask for the limits",
+          "guide": "Every type knows its range.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "The largest byte.",
+              "notes": [
+                {
+                  "on": "u8::MAX",
+                  "text": "A constant that belongs to the type"
+                }
+              ],
+              "text": "    println!(\"{}\", u8::MAX);"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "The smallest signed byte.",
+              "text": "    println!(\"{}\", i8::MIN);"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "The largest default integer.",
+              "text": "    println!(\"{}\", i32::MAX);"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "255\n-128\n2147483647"
+          }
+        },
+        {
+          "type": "fill-blank",
+          "id": "fill-types",
+          "title": "Choose the types",
+          "guide": "Use the smallest type that holds each value.",
+          "code": "fn main() {\n    let age: ___ = 255;\n    let change: ___ = -128;\n\n    println!(\"{age} {change}\");\n}",
+          "gaps": [
+            {
+              "answers": [
+                "u8"
+              ]
+            },
+            {
+              "answers": [
+                "i8"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "quiz",
+          "id": "no-mixing",
+          "title": "Two sizes, one sum",
+          "guide": "Pick what happens.",
+          "code": "fn main() {\n    let small: i32 = 10;\n    let big: i64 = 20;\n\n    println!(\"{}\", small + big);\n}",
+          "options": [
+            "It prints 30",
+            "It does not compile",
+            "It panics"
+          ],
+          "answer": 1,
+          "explanation": "There is no automatic conversion, not even to a bigger type."
+        }
+      ]
+    },
+    {
+      "id": "session-2",
+      "exercises": [
+        {
+          "type": "typing",
+          "id": "division",
+          "title": "Divide whole numbers",
+          "guide": "Split seconds into minutes and seconds.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "The total.",
+              "text": "    let seconds = 200;\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Whole minutes.",
+              "notes": [
+                {
+                  "on": "seconds / 60",
+                  "text": "Between integers, the fraction is dropped"
+                }
+              ],
+              "text": "    let minutes = seconds / 60;"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "What is left.",
+              "text": "    let rest = seconds % 60;"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Print both.",
+              "text": "    println!(\"{minutes}m {rest}s\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "3m 20s"
+          }
+        },
+        {
+          "type": "quiz",
+          "id": "negative-division",
+          "title": "Below zero",
+          "guide": "Pick what the program prints.",
+          "kind": "output",
+          "code": "fn main() {\n    let debt = -7;\n\n    println!(\"{} {}\", debt / 2, debt % 2);\n}",
+          "options": [
+            "-3 -1",
+            "-4 1",
+            "-3 1"
+          ],
+          "answer": 0,
+          "explanation": "Division cuts toward zero, and the remainder keeps the sign of the left side."
+        },
+        {
+          "type": "typing",
+          "id": "euclid",
+          "title": "Never negative",
+          "guide": "Wrap an hour around the clock.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Three hours before midnight.",
+              "text": "    let hour: i32 = -3;\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "The plain remainder.",
+              "text": "    println!(\"{}\", hour % 24);"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "The clock remainder.",
+              "notes": [
+                {
+                  "on": "rem_euclid",
+                  "text": "Like %, but the result is never negative"
+                }
+              ],
+              "text": "    println!(\"{}\", hour.rem_euclid(24));"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "-3\n21"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "methods",
+          "title": "Math on the number",
+          "guide": "Integers carry their own math.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "A side length.",
+              "text": "    let side: u32 = 12;\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Square it.",
+              "notes": [
+                {
+                  "on": "pow",
+                  "text": "Raises to a power; there is no power operator"
+                }
+              ],
+              "text": "    println!(\"{}\", side.pow(2));"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Distance to 20.",
+              "notes": [
+                {
+                  "on": "abs_diff",
+                  "text": "Distance between two values, safe for unsigned"
+                }
+              ],
+              "text": "    println!(\"{}\", side.abs_diff(20));"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Take the larger.",
+              "notes": [
+                {
+                  "on": "side.max(100)",
+                  "text": "Gives the larger of the two"
+                }
+              ],
+              "text": "    println!(\"{}\", side.max(100));"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "144\n8\n100"
+          }
+        }
+      ]
+    }
+  ]
+}

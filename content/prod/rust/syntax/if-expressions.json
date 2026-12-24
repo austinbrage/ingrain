@@ -1,0 +1,164 @@
+{
+  "id": "if-expressions",
+  "intro": {
+    "title": "If expressions",
+    "slides": [
+      {
+        "text": "The condition takes no parentheses, the braces are required, and it must be a `bool`. A number or a text is never \"truthy\".",
+        "code": "if count != 0 {\n    println!(\"some\");\n}"
+      },
+      {
+        "text": "`if` gives a value, so there is no `? :` operator. Each branch ends without a `;`, and both give the same type.",
+        "code": "let size = if big { 10 } else { 1 };"
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "id": "session-1",
+      "exercises": [
+        {
+          "type": "typing",
+          "id": "if-chain",
+          "title": "Branches",
+          "guide": "Say how much stock is left.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Count the stock.",
+              "text": "    let stock = 3;\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Open the three branches.",
+              "notes": [
+                {
+                  "on": "if stock == 0 {",
+                  "text": "No parentheses, and the braces are required"
+                }
+              ],
+              "text": "    if stock == 0 {\n    } else if stock < 5 {\n    } else {\n    }"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Handle none left.",
+              "text": "        println!(\"sold out\");"
+            },
+            {
+              "mode": "ghost",
+              "line": 7,
+              "guide": "Handle a few.",
+              "text": "        println!(\"few left\");"
+            },
+            {
+              "mode": "ghost",
+              "line": 9,
+              "guide": "Handle the rest.",
+              "text": "        println!(\"available\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "few left"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "if-value",
+          "title": "A value from if",
+          "guide": "Choose a price in one line.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Set an age.",
+              "text": "    let age = 20;"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "Pick the price.",
+              "notes": [
+                {
+                  "on": "else { 10 };",
+                  "text": "The ; closes the let"
+                }
+              ],
+              "text": "    let price = if age < 18 { 5 } else { 10 };\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Show it.",
+              "text": "    println!(\"price: {price}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "price: 10"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "chars-and-bools",
+          "title": "Test what you have",
+          "guide": "Keep a condition in a name, then use it.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Store a grade.",
+              "text": "    let grade = 'B';"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "Name the condition.",
+              "text": "    let passed = grade == 'A' || grade == 'B';\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Use the name.",
+              "notes": [
+                {
+                  "on": "passed",
+                  "text": "A bool is already a condition, no == true needed"
+                }
+              ],
+              "text": "    if passed && grade != 'A' {\n    }"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Report it.",
+              "text": "        println!(\"passed, not top\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "passed, not top"
+          }
+        }
+      ]
+    }
+  ]
+}

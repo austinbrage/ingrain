@@ -1,0 +1,708 @@
+{
+  "id": "printing",
+  "intro": {
+    "title": "Printing in Rust",
+    "slides": [
+      {
+        "text": "A program starts at `fn main`. `println!` is a **macro**, not a function: the `!` says so. Rust checks its placeholders against the values when it compiles.",
+        "code": "fn main() {\n    println!(\"{} scored {}\", \"Ana\", 90);\n}"
+      },
+      {
+        "text": "A `use` line shortens a path into the standard library. `::` walks the path.",
+        "code": "use std::cmp::max;"
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "id": "session-1",
+      "exercises": [
+        {
+          "type": "typing",
+          "id": "first-program",
+          "title": "Your first program",
+          "guide": "Print a greeting, then fill placeholders with values.",
+          "chunks": [
+            {
+              "mode": "ghost",
+              "line": 1,
+              "guide": "The program starts in `main`.",
+              "notes": [
+                {
+                  "on": "fn",
+                  "text": "Declares a function"
+                }
+              ],
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Print a line of text.",
+              "notes": [
+                {
+                  "on": "println!",
+                  "text": "A macro that prints a line; the ! marks macros"
+                }
+              ],
+              "text": "    println!(\"Hello, Rust!\");"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "Fill placeholders with values.",
+              "notes": [
+                {
+                  "on": "{} scored {}",
+                  "text": "Each {} takes the next value, text or number"
+                }
+              ],
+              "text": "    println!(\"{} scored {}\", \"Ana\", 120);"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "Hello, Rust!\nAna scored 120"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "use-paths",
+          "title": "Import from std",
+          "guide": "Import two functions and a constant.",
+          "chunks": [
+            {
+              "mode": "ghost",
+              "line": 1,
+              "guide": "Bring two functions into reach.",
+              "notes": [
+                {
+                  "on": "std::cmp",
+                  "text": "A path into the standard library"
+                },
+                {
+                  "on": "{max, min}",
+                  "text": "Imports several names from one path"
+                }
+              ],
+              "text": "use std::cmp::{max, min};"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Constants are imported the same way.",
+              "text": "use std::f64::consts::PI;\n"
+            },
+            {
+              "mode": "auto",
+              "line": 4,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "`max` gives the larger value.",
+              "text": "    println!(\"Best: {}\", max(72, 95));"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "`min` gives the smaller one.",
+              "text": "    println!(\"Worst: {}\", min(72, 95));\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 8,
+              "guide": "Print the constant.",
+              "text": "    println!(\"Pi: {}\", PI);"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "Best: 95\nWorst: 72\nPi: 3.141592653589793"
+          }
+        },
+        {
+          "type": "fill-blank",
+          "id": "fill-import",
+          "title": "Complete the imports",
+          "guide": "Make both names in `main` available.",
+          "code": "use std::cmp::___;\n___ std::f64::consts::E;\n\nfn main() {\n    println!(\"{}\", min(4, 9));\n    println!(\"{}\", E);\n}",
+          "gaps": [
+            {
+              "answers": [
+                "min"
+              ]
+            },
+            {
+              "answers": [
+                "use"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "typing",
+          "id": "full-path",
+          "title": "Skip the import",
+          "guide": "A full path works with no `use`.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Call `max` by its full path.",
+              "text": "    println!(\"{}\", std::cmp::max(3, 8));"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "A constant works the same way.",
+              "text": "    println!(\"{}\", std::f64::consts::E);"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "8\n2.718281828459045"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "print-family",
+          "title": "Beyond println",
+          "guide": "Build one line in parts, then warn.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Print without ending the line.",
+              "notes": [
+                {
+                  "on": "print!(\"Loading\")",
+                  "text": "No new line at the end"
+                }
+              ],
+              "text": "    print!(\"Loading\");"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "Keep adding to the same line.",
+              "text": "    print!(\"...\");"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Now end the line.",
+              "text": "    println!(\" done\");\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Leave a gap.",
+              "notes": [
+                {
+                  "on": "println!()",
+                  "text": "Prints an empty line"
+                }
+              ],
+              "text": "    println!();"
+            },
+            {
+              "mode": "ghost",
+              "line": 7,
+              "guide": "Send a warning apart.",
+              "notes": [
+                {
+                  "on": "eprintln!",
+                  "text": "Writes to stderr, kept apart from normal output"
+                }
+              ],
+              "text": "    eprintln!(\"warning: low disk\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "Loading... done\n\nwarning: low disk"
+          }
+        }
+      ]
+    },
+    {
+      "id": "session-2",
+      "intro": {
+        "title": "Text in Rust",
+        "slides": [
+          {
+            "text": "Text in double quotes has methods. They give back a result and never change the literal.",
+            "code": "\"ok\".to_uppercase()"
+          },
+          {
+            "text": "`{}` shows a value for users. `{:?}` shows it for debugging: quotes and escapes stay visible, and it also prints values `{}` cannot.",
+            "code": "println!(\"{:?}\", [1, 2]);"
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "typing",
+          "id": "banner",
+          "title": "Shout a banner",
+          "guide": "Draw a title between two lines.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Text has methods.",
+              "notes": [
+                {
+                  "on": "repeat",
+                  "text": "Gives the text copied that many times"
+                }
+              ],
+              "text": "    println!(\"{}\", \"=\".repeat(16));"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "Shout the title.",
+              "notes": [
+                {
+                  "on": "to_uppercase",
+                  "text": "Gives a new text in capitals"
+                }
+              ],
+              "text": "    println!(\"{}\", \"game over\".to_uppercase());"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Close the banner.",
+              "text": "    println!(\"{}\", \"=\".repeat(16));"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "================\nGAME OVER\n================"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "text-methods",
+          "title": "Inspect and clean text",
+          "guide": "Count, lower and trim.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Measure a text.",
+              "notes": [
+                {
+                  "on": "len",
+                  "text": "Gives the size of the text in bytes"
+                }
+              ],
+              "text": "    println!(\"{} letters\", \"ferris\".len());"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "Lower the capitals.",
+              "text": "    println!(\"{}\", \"RUST\".to_lowercase());"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Clean the edges.",
+              "notes": [
+                {
+                  "on": "trim",
+                  "text": "Drops the spaces at both ends"
+                }
+              ],
+              "text": "    println!(\"[{}]\", \"  hi  \".trim());"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "6 letters\nrust\n[hi]"
+          }
+        },
+        {
+          "type": "quiz",
+          "id": "len-bytes",
+          "title": "How long is it?",
+          "guide": "Pick what the program prints.",
+          "kind": "output",
+          "code": "fn main() {\n    println!(\"{}\", \"café\".len());\n}",
+          "options": [
+            "4",
+            "5",
+            "8"
+          ],
+          "answer": 1,
+          "explanation": "`len` counts bytes, and `é` takes two."
+        },
+        {
+          "type": "fill-blank",
+          "id": "fill-methods",
+          "title": "Draw a menu header",
+          "guide": "Print ten dashes, then `MENU`.",
+          "code": "fn main() {\n    println!(\"{}\", \"-\".___(10));\n    println!(\"{}\", \"menu\".___());\n}",
+          "gaps": [
+            {
+              "answers": [
+                "repeat"
+              ]
+            },
+            {
+              "answers": [
+                "to_uppercase"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "typing",
+          "id": "escapes",
+          "title": "Quotes and braces",
+          "guide": "Print characters that have a special meaning.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Quotes need a backslash.",
+              "notes": [
+                {
+                  "on": "\\n",
+                  "text": "A new line inside the text"
+                }
+              ],
+              "text": "    println!(\"Name:\\n\\\"Ferris\\\"\");"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "Braces are doubled, not escaped.",
+              "notes": [
+                {
+                  "on": "{{{}}}",
+                  "text": "Doubled braces print one; the middle pair is the value"
+                }
+              ],
+              "text": "    println!(\"Set: {{{}}}\", 42);"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "A backslash needs one too.",
+              "text": "    println!(\"C:\\\\temp\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "Name:\n\"Ferris\"\nSet: {42}\nC:\\temp"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "debug-format",
+          "title": "Debug format",
+          "guide": "Look at values the way a debugger would.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Show a text as written.",
+              "notes": [
+                {
+                  "on": "{:?}",
+                  "text": "Debug format, made for the programmer"
+                }
+              ],
+              "text": "    println!(\"{:?}\", \"a \\\"b\\\"\");"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "A list needs this format.",
+              "text": "    println!(\"{:?}\", [3, 1, 2]);"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Add `#` for a tall layout.",
+              "notes": [
+                {
+                  "on": "{:#?}",
+                  "text": "Debug format spread over several lines"
+                }
+              ],
+              "text": "    println!(\"{:#?}\", (7, true));"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "\"a \\\"b\\\"\"\n[3, 1, 2]\n(\n    7,\n    true,\n)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "session-3",
+      "intro": {
+        "title": "Format specs",
+        "slides": [
+          {
+            "text": "After `:` inside the braces comes the spec: how to show the value.",
+            "code": "println!(\"{:>8}\", 42);"
+          },
+          {
+            "text": "A number or a name before the `:` picks which value fills the place.",
+            "code": "println!(\"{0} {name}\", 1, name = 2);"
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "typing",
+          "id": "positional",
+          "title": "Pick by position or name",
+          "guide": "Reuse a value, then name the values.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Number the placeholders.",
+              "notes": [
+                {
+                  "on": "{0} wins",
+                  "text": "A number picks a value, so it can repeat"
+                }
+              ],
+              "text": "    println!(\n        \"{0} vs {1}, {0} wins\",\n        \"Ana\", \"Bo\",\n    );\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 7,
+              "guide": "Name the values.",
+              "notes": [
+                {
+                  "on": "item = \"Tea\"",
+                  "text": "A named value, used as {item}"
+                }
+              ],
+              "text": "    println!(\n        \"{item}: ${price}\",\n        item = \"Tea\",\n        price = 3,\n    );"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "Ana vs Bo, Ana wins\nTea: $3"
+          }
+        },
+        {
+          "type": "quiz",
+          "id": "mixed-order",
+          "title": "Numbered and empty together",
+          "guide": "Pick what the program prints.",
+          "kind": "output",
+          "code": "fn main() {\n    println!(\"{1} {} {0} {}\", 1, 2);\n}",
+          "options": [
+            "2 1 2 1",
+            "2 2 1 1",
+            "2 1 1 2"
+          ],
+          "answer": 2,
+          "explanation": "The empty `{}` count on their own from the first value, whatever the numbered ones pick."
+        },
+        {
+          "type": "typing",
+          "id": "precision",
+          "title": "Decimals and signs",
+          "guide": "Round a number, show a sign, cut a text.",
+          "chunks": [
+            {
+              "mode": "ghost",
+              "line": 1,
+              "guide": "Import the number to round.",
+              "text": "use std::f64::consts::PI;\n"
+            },
+            {
+              "mode": "auto",
+              "line": 3,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Round it.",
+              "notes": [
+                {
+                  "on": "{:.2}",
+                  "text": "Two digits after the point"
+                }
+              ],
+              "text": "    println!(\"{:.2}\", PI);"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Show the sign.",
+              "notes": [
+                {
+                  "on": "{:+}",
+                  "text": "Always shows the sign"
+                }
+              ],
+              "text": "    println!(\"{:+}\", 5);"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Try precision on a text.",
+              "notes": [
+                {
+                  "on": "{:.3}",
+                  "text": "On text, precision keeps the first 3 characters"
+                }
+              ],
+              "text": "    println!(\"{:.3}\", \"abcdef\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "3.14\n+5\nabc"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "width-align",
+          "title": "Columns",
+          "guide": "Align values in a column of 6.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Align to the left.",
+              "notes": [
+                {
+                  "on": "{:<6}",
+                  "text": "At least 6 wide, aligned left"
+                }
+              ],
+              "text": "    println!(\"|{:<6}|\", \"tea\");"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "Align to the right.",
+              "notes": [
+                {
+                  "on": "{:>6}",
+                  "text": "Aligned right"
+                }
+              ],
+              "text": "    println!(\"|{:>6}|\", 42);"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Center it.",
+              "notes": [
+                {
+                  "on": "{:^6}",
+                  "text": "Centered"
+                }
+              ],
+              "text": "    println!(\"|{:^6}|\", \"ok\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "|tea   |\n|    42|\n|  ok  |"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "number-bases",
+          "title": "Hex and binary",
+          "guide": "Show a number in another base.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Print in hex.",
+              "notes": [
+                {
+                  "on": "{:x}",
+                  "text": "Hexadecimal"
+                }
+              ],
+              "text": "    println!(\"{:x}\", 255);"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "Print in binary.",
+              "notes": [
+                {
+                  "on": "{:08b}",
+                  "text": "Binary, padded with zeros to 8 digits"
+                }
+              ],
+              "text": "    println!(\"{:08b}\", 5);"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "ff\n00000101"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "id": "casts",
+  "intro": {
+    "title": "Casts",
+    "slides": [
+      {
+        "text": "Rust never converts a number on its own. `as` converts anything numeric and never fails, but the value can change to fit.",
+        "code": "let big: i32 = 255_000;\nlet small = big as u8; // 24, data lost"
+      },
+      {
+        "text": "`from` is for conversions that always fit. `try_from` is for those that may not: it returns `Ok` with the number, or `Err` when it does not fit.",
+        "code": "let small: i32 = 100;\nlet big: i32 = 300;\n\nlet wide = i64::from(small); // 100\nlet ok = u8::try_from(small); // Ok(100)\nlet err = u8::try_from(big); // Err"
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "id": "session-1",
+      "exercises": [
+        {
+          "type": "typing",
+          "id": "as-cast",
+          "title": "Mix two number types",
+          "guide": "Multiply a count by a price.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "A count and a price.",
+              "text": "    let items: i32 = 7;\n    let price: f64 = 2.5;"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Multiply them.",
+              "notes": [
+                {
+                  "on": "items as f64",
+                  "text": "Converts the count so the two can multiply"
+                }
+              ],
+              "text": "    let total = items as f64 * price;\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Show the total.",
+              "text": "    println!(\"{total}\");"
+            },
+            {
+              "mode": "ghost",
+              "line": 7,
+              "guide": "Show it whole.",
+              "notes": [
+                {
+                  "on": "total as i32",
+                  "text": "Cuts the decimals, no rounding"
+                }
+              ],
+              "text": "    println!(\"{}\", total as i32);"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "17.5\n17"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "as-loss",
+          "title": "When the value changes",
+          "guide": "Force three values into one byte.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Three values too big or too low.",
+              "text": "    let big: i32 = 300;\n    let below: i32 = -1;\n    let tall: f64 = 999.9;\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Cast the large one.",
+              "notes": [
+                {
+                  "on": "big as u8",
+                  "text": "Keeps only the low byte: 300 - 256"
+                }
+              ],
+              "text": "    println!(\"{}\", big as u8);"
+            },
+            {
+              "mode": "ghost",
+              "line": 7,
+              "guide": "Cast the negative one.",
+              "notes": [
+                {
+                  "on": "below as u8",
+                  "text": "A negative number wraps to the top"
+                }
+              ],
+              "text": "    println!(\"{}\", below as u8);"
+            },
+            {
+              "mode": "ghost",
+              "line": 8,
+              "guide": "Cast the float.",
+              "notes": [
+                {
+                  "on": "tall as u8",
+                  "text": "A float stops at the largest value"
+                }
+              ],
+              "text": "    println!(\"{}\", tall as u8);"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "44\n255\n255"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "safe-casts",
+          "title": "Convert with a check",
+          "guide": "Widen one number, and test whether another fits.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Widen a small number.",
+              "notes": [
+                {
+                  "on": "i64::from(small)",
+                  "text": "Always fits, so there is nothing to check"
+                }
+              ],
+              "text": "    let small: u8 = 200;\n    let wide = i64::from(small);\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Try a narrow type.",
+              "notes": [
+                {
+                  "on": "u8::try_from(big)",
+                  "text": "Might not fit, so it says if it worked"
+                }
+              ],
+              "text": "    let big: i32 = 300;\n    let fits = u8::try_from(big);\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 8,
+              "guide": "Show the wide one.",
+              "text": "    println!(\"{wide}\");"
+            },
+            {
+              "mode": "ghost",
+              "line": 9,
+              "guide": "Did it fit?",
+              "notes": [
+                {
+                  "on": "fits.is_ok()",
+                  "text": "True if the conversion worked"
+                }
+              ],
+              "text": "    println!(\"{}\", fits.is_ok());"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "200\nfalse"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "chars-and-numbers",
+          "title": "Characters as numbers",
+          "guide": "Move to the next letter and read a digit.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Get the number of a letter.",
+              "notes": [
+                {
+                  "on": "'A' as u8",
+                  "text": "The character's number"
+                }
+              ],
+              "text": "    let code = 'A' as u8;"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "Go to the next letter.",
+              "text": "    let next = (code + 1) as char;"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Read a digit.",
+              "notes": [
+                {
+                  "on": "to_digit(10)",
+                  "text": "The digit's value, if it is a digit"
+                },
+                {
+                  "on": "unwrap_or(0)",
+                  "text": "Uses 0 if the char is not a digit"
+                }
+              ],
+              "text": "    let seven = '7'.to_digit(10).unwrap_or(0);\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Show all three.",
+              "text": "    println!(\"{code} {next} {seven}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "65 B 7"
+          }
+        },
+        {
+          "type": "fill-blank",
+          "id": "fill-widen",
+          "title": "Pixels on screen",
+          "guide": "Widen the width safely, then turn the total into a float.",
+          "code": "fn main() {\n    let width: u16 = 1920;\n    let total = u32::___(width) * 1080;\n\n    println!(\"{}\", total ___ f64 / 1000.0);\n}",
+          "gaps": [
+            {
+              "answers": [
+                "from"
+              ]
+            },
+            {
+              "answers": [
+                "as"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "quiz",
+          "id": "cut-negative",
+          "title": "A negative float",
+          "guide": "Cast it to an integer.",
+          "kind": "output",
+          "code": "fn main() {\n    let change: f64 = -3.9;\n\n    println!(\"{}\", change as i32);\n}",
+          "options": [
+            "-3",
+            "-4",
+            "It does not compile"
+          ],
+          "answer": 0,
+          "explanation": "`as` drops the decimals, toward zero. It does not round down or to the nearest."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,508 @@
+{
+  "id": "string-and-str",
+  "intro": {
+    "title": "String & &str",
+    "slides": [
+      {
+        "text": "Rust has two text types:\n\n- `&str` is fixed text, like anything in quotes\n- `String` is text your program owns, so it can change and grow",
+        "code": "// fixed, written in the program\nlet motto: &str = \"type it\";\n\n// your own copy, can grow\nlet line = String::from(\"type it\");"
+      },
+      {
+        "text": "A `&str` cannot be changed. Methods such as `trim` and `replace` give back a new text and leave the first one as it was.",
+        "code": "let input = \"  Ingrain  \";\n\nlet clean = input.trim(); // \"Ingrain\"\nlet loud = clean.to_uppercase(); // new"
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "id": "session-1",
+      "exercises": [
+        {
+          "type": "typing",
+          "id": "ask-text",
+          "title": "Ask about a text",
+          "guide": "Ask a file name three questions.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Name a text.",
+              "notes": [
+                {
+                  "on": "file: &str",
+                  "text": "Borrowed text: you can read it but not change it"
+                }
+              ],
+              "text": "    let file: &str = \"report.pdf\";\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Look inside.",
+              "notes": [
+                {
+                  "on": "contains(\"port\")",
+                  "text": "True if the text appears anywhere inside"
+                }
+              ],
+              "text": "    println!(\"{}\", file.contains(\"port\"));"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Check the start.",
+              "notes": [
+                {
+                  "on": "starts_with(\"re\")",
+                  "text": "True if the text begins with it"
+                }
+              ],
+              "text": "    println!(\"{}\", file.starts_with(\"re\"));"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Check the end.",
+              "notes": [
+                {
+                  "on": "ends_with(\".txt\")",
+                  "text": "True if the text ends with it"
+                }
+              ],
+              "text": "    println!(\"{}\", file.ends_with(\".txt\"));"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "true\ntrue\nfalse"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "clean-text",
+          "title": "New text from old",
+          "guide": "Clean up what a user typed, and check the original.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Text with spaces.",
+              "text": "    let input: &str = \"  Ingrain  \";"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "Trim it.",
+              "notes": [
+                {
+                  "on": "input.trim()",
+                  "text": "Gives it without outer spaces, input stays the same"
+                }
+              ],
+              "text": "    let name = input.trim();\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Lower the letters.",
+              "notes": [
+                {
+                  "on": "to_lowercase()",
+                  "text": "Gives it in small letters, name stays the same"
+                }
+              ],
+              "text": "    println!(\"{}\", name.to_lowercase());"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Swap a piece.",
+              "notes": [
+                {
+                  "on": "replace(\"In\", \"Out\")",
+                  "text": "Gives it with In swapped, name stays the same"
+                }
+              ],
+              "text": "    println!(\"{}\", name.replace(\"In\", \"Out\"));"
+            },
+            {
+              "mode": "ghost",
+              "line": 7,
+              "guide": "Show the original.",
+              "text": "    println!(\"[{input}]\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "ingrain\nOutgrain\n[  Ingrain  ]"
+          }
+        },
+        {
+          "type": "fill-blank",
+          "id": "fill-clean",
+          "title": "Check an address",
+          "guide": "Drop the spaces around it, then check how it ends.",
+          "code": "fn main() {\n    let email = \"  ana@mail.com  \";\n    let clean = email.___();\n\n    println!(\"{}\", clean.___(\".com\"));\n}",
+          "gaps": [
+            {
+              "answers": [
+                "trim"
+              ]
+            },
+            {
+              "answers": [
+                "ends_with"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "typing",
+          "id": "take-str",
+          "title": "Take text in",
+          "guide": "Check who is an admin from the name.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 1,
+              "guide": "A function that reads text.",
+              "notes": [
+                {
+                  "on": "name: &str",
+                  "text": "The way a function takes text it only reads"
+                }
+              ],
+              "text": "fn is_admin(name: &str) -> bool {\n}\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Check the start.",
+              "text": "    name.starts_with(\"admin\")"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Ask about one.",
+              "text": "    println!(\"{}\", is_admin(\"admin_ana\"));"
+            },
+            {
+              "mode": "ghost",
+              "line": 7,
+              "guide": "And another.",
+              "text": "    println!(\"{}\", is_admin(\"bob\"));"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "true\nfalse"
+          }
+        }
+      ]
+    },
+    {
+      "id": "session-2",
+      "intro": {
+        "title": "String",
+        "slides": [
+          {
+            "text": "A `String` needs `mut` to change. `push_str` adds text and `push` adds one `char`. A `&str` has neither.",
+            "code": "let mut line = String::from(\"type\");\n\nline.push_str(\" it\");\nline.push('!');"
+          },
+          {
+            "text": "A function that takes `&str` also accepts `&String`.\n\nRust turns `&String` into `&str` automatically for you, which is called **deref coercion**.",
+            "code": "fn greet(name: &str) {}\n\nlet owned = String::from(\"Ana\");\n\ngreet(\"Bo\");     // a &str already\ngreet(&owned);   // &String to &str\ngreet(owned);    // does not compile"
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "typing",
+          "id": "make-string",
+          "title": "Make a String",
+          "guide": "Turn two quoted texts into `String`s.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Make the first.",
+              "notes": [
+                {
+                  "on": "String::from(\"Ingrain\")",
+                  "text": "Copies the quoted text into a String you own"
+                }
+              ],
+              "text": "    let app = String::from(\"Ingrain\");"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "Make the second.",
+              "notes": [
+                {
+                  "on": "\"Rust\".to_string()",
+                  "text": "The same thing, written as a method"
+                }
+              ],
+              "text": "    let language = \"Rust\".to_string();\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Show both.",
+              "text": "    println!(\"{app} teaches {language}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "Ingrain teaches Rust"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "grow-string",
+          "title": "Add to it",
+          "guide": "Build a sentence one piece at a time.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Start a String.",
+              "notes": [
+                {
+                  "on": "mut line",
+                  "text": "mut lets the String change, so the push methods work"
+                }
+              ],
+              "text": "    let mut line = String::from(\"type\");\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Add some text.",
+              "notes": [
+                {
+                  "on": "push_str(\" it\")",
+                  "text": "Adds text to the end"
+                }
+              ],
+              "text": "    line.push_str(\" it\");"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Add one char.",
+              "notes": [
+                {
+                  "on": "push('!')",
+                  "text": "Adds one char, so it takes single quotes"
+                }
+              ],
+              "text": "    line.push('!');\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 7,
+              "guide": "Show it.",
+              "text": "    println!(\"{line}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "type it!"
+          }
+        },
+        {
+          "type": "fill-blank",
+          "id": "fill-push",
+          "title": "A letter more",
+          "guide": "Let the word change, and add one letter.",
+          "code": "fn main() {\n    let ___ word = String::from(\"rust\");\n\n    word.___('y');\n\n    println!(\"{word}\");\n}",
+          "gaps": [
+            {
+              "answers": [
+                "mut"
+              ]
+            },
+            {
+              "answers": [
+                "push"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "typing",
+          "id": "measure",
+          "title": "How long is it?",
+          "guide": "Start with nothing, then measure what you added.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Start empty.",
+              "notes": [
+                {
+                  "on": "String::new()",
+                  "text": "An empty String, ready to fill"
+                }
+              ],
+              "text": "    let mut order = String::new();"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "Check it.",
+              "notes": [
+                {
+                  "on": "is_empty()",
+                  "text": "True if there is no text in it yet"
+                }
+              ],
+              "text": "    println!(\"{}\", order.is_empty());\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Add a word.",
+              "text": "    order.push_str(\"café\");\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 7,
+              "guide": "Measure it.",
+              "notes": [
+                {
+                  "on": "order.len()",
+                  "text": "Counts bytes, not letters: é takes two"
+                }
+              ],
+              "text": "    println!(\"{}\", order.len());"
+            },
+            {
+              "mode": "ghost",
+              "line": 8,
+              "guide": "Count again.",
+              "notes": [
+                {
+                  "on": "chars().count()",
+                  "text": "Counts the letters"
+                }
+              ],
+              "text": "    println!(\"{}\", order.chars().count());"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "true\n5\n4"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "as-str",
+          "title": "Hand a String to a function",
+          "guide": "Take any text in, and give a new one back.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 1,
+              "guide": "A function that greets.",
+              "notes": [
+                {
+                  "on": "name: &str",
+                  "text": "Takes quoted text as is, or a String lent with &"
+                },
+                {
+                  "on": "-> String",
+                  "text": "The new text belongs to whoever receives it"
+                }
+              ],
+              "text": "fn greet(name: &str) -> String {\n}\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Start the line.",
+              "text": "    let mut line = String::from(\"hi \");"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "Add the name.",
+              "text": "    line.push_str(name);"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Hand it back.",
+              "text": "    line"
+            },
+            {
+              "mode": "ghost",
+              "line": 8,
+              "guide": "Make your own text.",
+              "text": "    let owned = String::from(\"Ana\");\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 10,
+              "guide": "Pass quoted text.",
+              "text": "    println!(\"{}\", greet(\"Bo\"));"
+            },
+            {
+              "mode": "ghost",
+              "line": 11,
+              "guide": "Pass your String.",
+              "notes": [
+                {
+                  "on": "&owned",
+                  "text": "Lends the String as a &str"
+                }
+              ],
+              "text": "    println!(\"{}\", greet(&owned));"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "hi Bo\nhi Ana"
+          }
+        }
+      ]
+    }
+  ]
+}

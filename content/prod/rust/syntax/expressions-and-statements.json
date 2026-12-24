@@ -1,0 +1,364 @@
+{
+  "id": "expressions-and-statements",
+  "intro": {
+    "title": "Expressions in Rust",
+    "slides": [
+      {
+        "text": "A block `{ }` is an expression: its value is the last line **without** a `;`.",
+        "code": "let area = {\n    let side = 5;\n    side * side\n};"
+      },
+      {
+        "text": "A `;` turns an expression into a statement, and the block then gives `()`, the empty value called **unit**.",
+        "code": "let nothing = {\n    5;\n};"
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "id": "session-1",
+      "exercises": [
+        {
+          "type": "typing",
+          "id": "block-value",
+          "title": "A block gives a value",
+          "guide": "Compute a value inside a block.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Bind the input.",
+              "text": "    let width = 4;\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "The last line is the result.",
+              "notes": [
+                {
+                  "on": "side * side",
+                  "text": "No semicolon: this is the value of the block"
+                },
+                {
+                  "on": "};",
+                  "text": "This semicolon ends the let statement"
+                }
+              ],
+              "text": "    let area = {\n        let side = width + 1;\n        side * side\n    };\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 9,
+              "guide": "Print the result.",
+              "text": "    println!(\"{area}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "25"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "block-setup",
+          "title": "Keep the mess inside",
+          "guide": "Build with `mut` inside, keep the result immutable.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Do the work in a block.",
+              "notes": [
+                {
+                  "on": "let mut sum = 0;",
+                  "text": "Only the block can change it"
+                }
+              ],
+              "text": "    let total = {\n        let mut sum = 0;\n        sum += 30;\n        sum += 12;\n        sum\n    };\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 9,
+              "guide": "Print the result.",
+              "text": "    println!(\"{total}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "42"
+          }
+        },
+        {
+          "type": "quiz",
+          "id": "semicolon-trap",
+          "title": "One semicolon",
+          "guide": "Pick what the program prints.",
+          "kind": "output",
+          "code": "fn main() {\n    let bonus = 10;\n\n    let score = {\n        bonus * 2;\n    };\n\n    println!(\"{score:?}\");\n}",
+          "options": [
+            "20",
+            "10",
+            "()"
+          ],
+          "answer": 2,
+          "explanation": "The `;` throws the result away, so the block gives `()`."
+        },
+        {
+          "type": "typing",
+          "id": "unit-value",
+          "title": "The empty value",
+          "guide": "See what a block gives when it only does work.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Type the block that returns nothing.",
+              "notes": [
+                {
+                  "on": ": ()",
+                  "text": "Unit: the type of no value"
+                }
+              ],
+              "text": "    let done: () = {\n        println!(\"saving\");\n    };\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Show it.",
+              "notes": [
+                {
+                  "on": "{done:?}",
+                  "text": "Unit can only be shown with the debug format"
+                }
+              ],
+              "text": "    println!(\"{done:?}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "saving\n()"
+          }
+        },
+        {
+          "type": "fill-blank",
+          "id": "fill-unit",
+          "title": "Name what comes back",
+          "guide": "Give `sent` its type and print it.",
+          "code": "fn main() {\n    let sent: ___ = {\n        println!(\"sending\");\n    };\n\n    println!(\"{sent:___}\");\n}",
+          "gaps": [
+            {
+              "answers": [
+                "()"
+              ]
+            },
+            {
+              "answers": [
+                "?"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session-2",
+      "intro": {
+        "title": "Functions",
+        "slides": [
+          {
+            "text": "`fn` starts a function. Every argument writes its type, and `->` says what is returned. A function can sit above or below `main`.",
+            "code": "fn total(price: u32, qty: u32) -> u32 {\n    price * qty\n}"
+          },
+          {
+            "text": "`return` is optional at the end: the last line without a `;` is the value. Lines before it end with `;`. With no `->`, the function gives `()`.",
+            "code": "fn next_id() -> u32 {\n    let last = 40;\n    last + 1\n}"
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "typing",
+          "id": "fn-value",
+          "title": "Return a value",
+          "guide": "Work out the area of a room.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 1,
+              "guide": "A function above main.",
+              "notes": [
+                {
+                  "on": "width: i32",
+                  "text": "Every argument must say its type, i32 is a whole number"
+                },
+                {
+                  "on": "-> i32",
+                  "text": "The type of the value returned"
+                }
+              ],
+              "text": "fn area(width: i32, height: i32) -> i32 {\n}\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Send back the area.",
+              "notes": [
+                {
+                  "on": "return width * height;",
+                  "text": "Returns this value, and the function ends here"
+                }
+              ],
+              "text": "    return width * height;"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Call it.",
+              "text": "    let room = area(4, 3);\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 8,
+              "guide": "Show the area.",
+              "text": "    println!(\"{room}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "12"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "fn-steps",
+          "title": "Work, then the value",
+          "guide": "Add tax to a price in two steps.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 1,
+              "guide": "A price goes in and out.",
+              "text": "fn with_tax(price: f64) -> f64 {\n}\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Work out the tax, then add it.",
+              "notes": [
+                {
+                  "on": "let tax = price * 0.25;",
+                  "text": "A statement: ends with ; and gives no value"
+                },
+                {
+                  "on": "price + tax",
+                  "text": "No return and no ; so this value is returned"
+                }
+              ],
+              "text": "    let tax = price * 0.25;\n\n    price + tax"
+            },
+            {
+              "mode": "ghost",
+              "line": 8,
+              "guide": "Show the total.",
+              "text": "    println!(\"{}\", with_tax(80.0));"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "100"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "fn-unit",
+          "title": "Return nothing",
+          "guide": "Save a score and look at what is returned.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 1,
+              "guide": "No arrow this time.",
+              "notes": [
+                {
+                  "on": "fn save(score: u16)",
+                  "text": "No arrow: it returns (), the unit value"
+                }
+              ],
+              "text": "fn save(score: u16) {\n}\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Report the save.",
+              "text": "    println!(\"saving {score}\");"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Keep what it returns.",
+              "text": "    let done = save(90);\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 8,
+              "guide": "Show it.",
+              "text": "    println!(\"{done:?}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "saving 90\n()"
+          }
+        },
+        {
+          "type": "fill-blank",
+          "id": "fill-signature",
+          "title": "Split the bill",
+          "guide": "Finish the signature: a total divided by a number of people.",
+          "code": "fn split(total: f64, people: ___) ___ f64 {\n    total / people\n}\n\nfn main() {\n    println!(\"{}\", split(90.0, 4.0));\n}",
+          "gaps": [
+            {
+              "answers": [
+                "f64"
+              ]
+            },
+            {
+              "answers": [
+                "->"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

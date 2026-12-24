@@ -5,52 +5,54 @@
       "name": "Foundations",
       "tier": "basic",
       "modules": [
-        { "id": "printing", "name": "Hello Rust & printing", "sessions": 3 },
-        { "id": "immutability-and-shadowing", "name": "Immutability & shadowing", "sessions": 2 },
-        { "id": "expressions-and-statements", "name": "Expressions & statements", "sessions": 2 }
+        { "id": "printing", "name": "Printing", "sessions": 3 },
+        { "id": "immutability-and-shadowing", "name": "Immutability", "sessions": 2 },
+        { "id": "expressions-and-statements", "name": "Expressions", "sessions": 2 },
+        { "id": "constants-and-statics", "name": "Constants", "sessions": 1 }
       ]
     },
     {
-      "name": "Scalar types",
+      "name": "Basic types",
       "tier": "basic",
       "modules": [
-        { "id": "integer-types", "name": "Integer types", "sessions": 3 },
-        { "id": "floats", "name": "Floats", "sessions": 3 },
-        { "id": "bool-and-char", "name": "bool and char", "sessions": 3 },
-        { "id": "operator-rules", "name": "Operator rules", "sessions": 4 }
-      ]
-    },
-    {
-      "name": "Constants",
-      "tier": "basic",
-      "modules": [
-        { "id": "constants-and-statics", "name": "Constants & statics", "sessions": 2 }
+        { "id": "integer-types", "name": "Integer types", "sessions": 2 },
+        { "id": "floats", "name": "Floats", "sessions": 1 },
+        { "id": "bool-and-char", "name": "bool and char", "sessions": 1 },
+        { "id": "string-and-str", "name": "String & &str", "sessions": 2 }
       ]
     },
     {
       "name": "Compound values",
       "tier": "basic",
       "modules": [
-        { "id": "tuples", "name": "Tuples", "sessions": 3 },
-        { "id": "arrays", "name": "Arrays", "sessions": 3 }
+        { "id": "tuples", "name": "Tuples", "sessions": 1 },
+        { "id": "arrays", "name": "Arrays", "sessions": 1 }
       ]
     },
     {
       "name": "Control flow",
       "tier": "basic",
       "modules": [
-        { "id": "if-expressions", "name": "If expressions", "sessions": 3 },
-        { "id": "match-basics", "name": "Match basics", "sessions": 2 },
-        { "id": "loops-and-labels", "name": "Loops & labels", "sessions": 3 },
-        { "id": "for-and-ranges", "name": "For and ranges", "sessions": 3 }
+        { "id": "if-expressions", "name": "If expressions", "sessions": 1 },
+        { "id": "match-basics", "name": "Match basics", "sessions": 1 },
+        { "id": "loops-and-labels", "name": "Loops & labels", "sessions": 1 },
+        { "id": "for-and-ranges", "name": "For and ranges", "sessions": 1 }
+      ]
+    },
+    {
+      "name": "Essential enums",
+      "tier": "basic",
+      "modules": [
+        { "id": "option", "name": "Option: Some & None", "sessions": 3 },
+        { "id": "result", "name": "Result: Ok & Err", "sessions": 3 }
       ]
     },
     {
       "name": "Numeric conversions",
       "tier": "medium",
       "modules": [
-        { "id": "casts", "name": "Casts", "sessions": 3 },
-        { "id": "overflow", "name": "Overflow", "sessions": 2 }
+        { "id": "casts", "name": "Casts", "sessions": 1 },
+        { "id": "overflow", "name": "Overflow", "sessions": 1 }
       ]
     }
   ]

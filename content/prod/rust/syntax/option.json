@@ -1,0 +1,462 @@
+{
+  "id": "option",
+  "intro": {
+    "title": "Option: Some & None",
+    "slides": [
+      {
+        "text": "Rust has no `null`. For a value that may be missing it has `Option`, an enum: a type with a fixed list of choices, called variants. An `Option` has two variants: `Some`, with the value inside, and `None`.",
+        "code": "let found: Option<u32> = Some(5);\nlet missing: Option<u32> = None;"
+      },
+      {
+        "text": "An `Option<u32>` is not a number, the number is inside `Some`. `match` checks which variant it is and takes the value out.",
+        "code": "match found {\n    Some(n) => do_this(n),\n    None => do_that(),\n}"
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "id": "session-1",
+      "exercises": [
+        {
+          "type": "typing",
+          "id": "make-option",
+          "title": "Return Some or None",
+          "guide": "Give a discount only from 100 up.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 1,
+              "guide": "A discount that may not exist.",
+              "notes": [
+                {
+                  "on": "-> Option<u32>",
+                  "text": "Returns a u32 or nothing"
+                }
+              ],
+              "text": "fn discount(total: u32) -> Option<u32> {\n}\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Turn small totals away.",
+              "notes": [
+                {
+                  "on": "return None;",
+                  "text": "Too small: leaves early with no discount"
+                },
+                {
+                  "on": "Some(total / 10)",
+                  "text": "Wraps the value: there is a discount"
+                }
+              ],
+              "text": "    if total < 100 {\n        return None;\n    }\n\n    Some(total / 10)"
+            },
+            {
+              "mode": "ghost",
+              "line": 10,
+              "guide": "Try two totals.",
+              "text": "    println!(\"{:?}\", discount(250));\n    println!(\"{:?}\", discount(40));"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "Some(25)\nNone"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "read-option",
+          "title": "Take the value out",
+          "guide": "Order a coffee in a size that may not exist.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 1,
+              "guide": "A price by size.",
+              "text": "fn coffee_price(size: char) -> Option<u32> {\n}\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Sell only the small one.",
+              "notes": [
+                {
+                  "on": "None",
+                  "text": "Any other size is not sold: returns the None variant"
+                }
+              ],
+              "text": "    if size == 'S' {\n        return Some(3);\n    }\n\n    None"
+            },
+            {
+              "mode": "ghost",
+              "line": 10,
+              "guide": "Read the answer.",
+              "notes": [
+                {
+                  "on": "Some(price)",
+                  "text": "Handles the Some variant: extracts the value"
+                },
+                {
+                  "on": "None =>",
+                  "text": "Handles the None variant: both need an arm"
+                }
+              ],
+              "text": "    match coffee_price('S') {\n        Some(price) => println!(\"that is ${price}\"),\n        None => println!(\"we do not sell that size\"),\n    }"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "that is $3"
+          }
+        },
+        {
+          "type": "fill-blank",
+          "id": "fill-option",
+          "title": "Adults only",
+          "guide": "Give back the age of an adult, and nothing for anyone younger.",
+          "code": "fn adult(age: u32) -> ___<u32> {\n    if age < 18 {\n        return ___;\n    }\n\n    Some(age)\n}\n\nfn main() {\n    println!(\"{:?}\", adult(12));\n}",
+          "gaps": [
+            {
+              "answers": [
+                "Option"
+              ]
+            },
+            {
+              "answers": [
+                "None"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session-2",
+      "intro": {
+        "title": "Without match",
+        "slides": [
+          {
+            "text": "Ways to get the value without a `match`:\n\n- `unwrap` takes it out of `Some`, and panics on `None`\n- `unwrap_or` never panics: it uses your fallback\n- `expect` panics like `unwrap`, and prints your text in the error",
+            "code": "let found: Option<u32> = Some(5);\nlet missing: Option<u32> = None;\n\nlet a = found.unwrap(); // 5\nlet b = missing.unwrap_or(0); // 0\nlet c = missing.expect(\"none\"); // panic"
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "typing",
+          "id": "std-options",
+          "title": "Where Rust hands you one",
+          "guide": "Many built-in methods return an `Option`. Try three of them.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "List the scores.",
+              "text": "    let scores = [90, 72, 85];\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Ask for the first.",
+              "notes": [
+                {
+                  "on": "scores.first()",
+                  "text": "The first item, or None if the array is empty"
+                }
+              ],
+              "text": "    println!(\"{:?}\", scores.first());"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Ask past the end.",
+              "notes": [
+                {
+                  "on": "scores.get(10)",
+                  "text": "Like scores[10], but None instead of a crash"
+                }
+              ],
+              "text": "    println!(\"{:?}\", scores.get(10));"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Subtract too much.",
+              "notes": [
+                {
+                  "on": "checked_sub(8)",
+                  "text": "Subtracts 8: None, a u32 cannot go below 0"
+                }
+              ],
+              "text": "    println!(\"{:?}\", 5_u32.checked_sub(8));"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "Some(90)\nNone\nNone"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "option-shortcuts",
+          "title": "Skip the match",
+          "guide": "Check a dessert and a snack without a `match`.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Start with ten coins.",
+              "text": "    let balance: u32 = 10;"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "A dessert costs 25.",
+              "notes": [
+                {
+                  "on": "checked_sub(25)",
+                  "text": "Takes 25 away: None, as a u32 cannot go below 0"
+                }
+              ],
+              "text": "    let dessert = balance.checked_sub(25);"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "A snack costs 3.",
+              "text": "    let snack = balance.checked_sub(3);\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "No dessert?",
+              "notes": [
+                {
+                  "on": "is_none()",
+                  "text": "True when empty: 25 is more than the balance holds"
+                }
+              ],
+              "text": "    if dessert.is_none() {\n        println!(\"no dessert today\");\n    }\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 10,
+              "guide": "Got the snack?",
+              "notes": [
+                {
+                  "on": "is_some()",
+                  "text": "True when a value is there: the balance covers 3"
+                }
+              ],
+              "text": "    if snack.is_some() {\n        println!(\"snack bought\");\n    }\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 14,
+              "guide": "Count what is left.",
+              "notes": [
+                {
+                  "on": "unwrap_or(balance)",
+                  "text": "Takes what snack holds in Some, or balance if it is None"
+                }
+              ],
+              "text": "    let left = snack.unwrap_or(balance);\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 16,
+              "guide": "Show it.",
+              "text": "    println!(\"{left} coins left\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "no dessert today\nsnack bought\n7 coins left"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "unwrap-expect",
+          "title": "Unwrap and expect",
+          "guide": "Take both ends of a list you know is not empty.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "List the scores.",
+              "text": "    let scores = [90, 72, 85];\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Take the first.",
+              "notes": [
+                {
+                  "on": "unwrap()",
+                  "text": "Takes the value out of Some, panics on None"
+                }
+              ],
+              "text": "    let first = scores.first().unwrap();"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Take the last.",
+              "notes": [
+                {
+                  "on": "expect(\"no scores\")",
+                  "text": "Like unwrap, and prints this text if it panics"
+                }
+              ],
+              "text": "    let last = scores.last().expect(\"no scores\");\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 7,
+              "guide": "Show both.",
+              "text": "    println!(\"{first} {last}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "90 85"
+          }
+        },
+        {
+          "type": "quiz",
+          "id": "unwrap-none",
+          "title": "Taking it by force",
+          "guide": "Read the last two lines.",
+          "kind": "output",
+          "code": "fn main() {\n    let prices = [30, 45];\n    let third = prices.get(2);\n\n    println!(\"{}\", third.unwrap());\n}",
+          "options": [
+            "0",
+            "None",
+            "It panics"
+          ],
+          "answer": 2,
+          "explanation": "`unwrap` takes the value out of `Some`. On `None` it panics, so the program stops."
+        }
+      ]
+    },
+    {
+      "id": "session-3",
+      "intro": {
+        "title": "The ? operator",
+        "slides": [
+          {
+            "text": "After a call that returns an `Option`, the `?` operator takes the value out of `Some`. On `None` it leaves the function right away and returns `None`.",
+            "code": "let price = price_of(size)?;"
+          },
+          {
+            "text": "It replaces a `match` that only passes `None` on, so it works inside a function that returns an `Option`.",
+            "code": "let price = match price_of(size) {\n    Some(value) => value,\n    None => return None,\n};\n\n// the same in one line\nlet price = price_of(size)?;"
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "typing",
+          "id": "question-option",
+          "title": "Use ? inside a sum",
+          "guide": "Add up two coffees, and give no total if a size does not exist.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 1,
+              "guide": "A price by size.",
+              "text": "fn price_of(size: char) -> Option<u32> {\n}\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "Two sizes are sold.",
+              "text": "    if size == 'S' {\n        return Some(3);\n    }\n    if size == 'L' {\n        return Some(5);\n    }\n\n    None"
+            },
+            {
+              "mode": "ghost",
+              "line": 12,
+              "guide": "An order of two.",
+              "text": "fn order(first: char, second: char) -> Option<u32> {\n}\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 13,
+              "guide": "Add the prices.",
+              "notes": [
+                {
+                  "on": "price_of(first)?",
+                  "text": "Gives the price, or returns None from order"
+                },
+                {
+                  "on": "+ price_of(second)?",
+                  "text": "Used in place: no variable and no match needed"
+                }
+              ],
+              "text": "    Some(price_of(first)? + price_of(second)?)"
+            },
+            {
+              "mode": "ghost",
+              "line": 17,
+              "guide": "Try two orders.",
+              "text": "    println!(\"{:?}\", order('S', 'L'));\n    println!(\"{:?}\", order('S', 'X'));"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "Some(8)\nNone"
+          }
+        },
+        {
+          "type": "fill-blank",
+          "id": "fill-question",
+          "title": "Twice the change",
+          "guide": "Pass on a missing value, and wrap the result.",
+          "code": "fn double_change(cash: u32) -> Option<u32> {\n    let left = cash.checked_sub(3)___;\n\n    ___(left * 2)\n}\n\nfn main() {\n    println!(\"{:?}\", double_change(10));\n}",
+          "gaps": [
+            {
+              "answers": [
+                "?"
+              ]
+            },
+            {
+              "answers": [
+                "Some"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

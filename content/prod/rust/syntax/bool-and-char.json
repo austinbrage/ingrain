@@ -1,0 +1,232 @@
+{
+  "id": "bool-and-char",
+  "intro": {
+    "title": "bool and char",
+    "slides": [
+      {
+        "text": "A `char` uses single quotes and holds one Unicode character, in 4 bytes. Double quotes make text, even with one letter.",
+        "code": "let letter = 'z';\nlet text = \"z\";"
+      },
+      {
+        "text": "A `bool` is only `true` or `false`. Numbers never count as one.",
+        "code": "let count = 0;\nlet empty: bool = count == 0;"
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "id": "session-1",
+      "exercises": [
+        {
+          "type": "typing",
+          "id": "char-basics",
+          "title": "One character",
+          "guide": "A char holds any character, not only ASCII.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "A letter.",
+              "notes": [
+                {
+                  "on": "'z'",
+                  "text": "Single quotes make a char, not a text"
+                }
+              ],
+              "text": "    let letter = 'z';"
+            },
+            {
+              "mode": "ghost",
+              "line": 3,
+              "guide": "An accented letter.",
+              "notes": [
+                {
+                  "on": "'\\u{E9}'",
+                  "text": "A character by its Unicode number, in hex"
+                }
+              ],
+              "text": "    let accent = '\\u{E9}';"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "An emoji is one char too.",
+              "text": "    let crab = '\\u{1F980}';\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Print all three.",
+              "text": "    println!(\"{letter} {accent} {crab}\");"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "z é 🦀"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "char-checks",
+          "title": "Ask a character",
+          "guide": "Find out what kind of character a key is.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "A pressed key.",
+              "text": "    let key = '7';\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Is it a letter?",
+              "notes": [
+                {
+                  "on": "is_alphabetic",
+                  "text": "True for a letter in any alphabet"
+                }
+              ],
+              "text": "    println!(\"{}\", key.is_alphabetic());"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Is it a number?",
+              "text": "    println!(\"{}\", key.is_numeric());"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "Is it a space?",
+              "text": "    println!(\"{}\", key.is_whitespace());"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "false\ntrue\nfalse"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "char-case",
+          "title": "Change the case",
+          "guide": "Turn a grade into a capital.",
+          "chunks": [
+            {
+              "mode": "auto",
+              "line": 1,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 2,
+              "guide": "A small letter.",
+              "text": "    let grade = 'b';\n"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "Print it as a capital.",
+              "notes": [
+                {
+                  "on": "to_ascii_uppercase",
+                  "text": "Gives a new char; grade itself stays small"
+                }
+              ],
+              "text": "    println!(\"{}\", grade.to_ascii_uppercase());"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "Check the original.",
+              "text": "    println!(\"{}\", grade.is_ascii_uppercase());"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "B\nfalse"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "char-size",
+          "title": "How big is it?",
+          "guide": "Compare a char in memory and inside a text.",
+          "chunks": [
+            {
+              "mode": "ghost",
+              "line": 1,
+              "guide": "Import the size helper.",
+              "text": "use std::mem::size_of;\n"
+            },
+            {
+              "mode": "auto",
+              "line": 3,
+              "text": "fn main() {\n}"
+            },
+            {
+              "mode": "ghost",
+              "line": 4,
+              "guide": "The size of a char.",
+              "notes": [
+                {
+                  "on": "size_of::<char>()",
+                  "text": "The bytes a type takes; the type goes in ::<>"
+                }
+              ],
+              "text": "    println!(\"{}\", size_of::<char>());"
+            },
+            {
+              "mode": "ghost",
+              "line": 5,
+              "guide": "The size of a bool.",
+              "text": "    println!(\"{}\", size_of::<bool>());"
+            },
+            {
+              "mode": "ghost",
+              "line": 6,
+              "guide": "The size of é inside a text.",
+              "notes": [
+                {
+                  "on": "len_utf8",
+                  "text": "The bytes this character takes inside a text"
+                }
+              ],
+              "text": "    println!(\"{}\", 'é'.len_utf8());"
+            }
+          ],
+          "output": {
+            "command": "cargo run",
+            "text": "4\n1\n2"
+          }
+        },
+        {
+          "type": "quiz",
+          "id": "char-order",
+          "title": "Which comes first?",
+          "guide": "Pick what the program prints.",
+          "kind": "output",
+          "code": "fn main() {\n    println!(\"{}\", 'Z' < 'a');\n}",
+          "options": [
+            "true",
+            "false",
+            "It does not compile"
+          ],
+          "answer": 0,
+          "explanation": "Chars compare by their Unicode number, and every ASCII capital comes before the small letters."
+        }
+      ]
+    }
+  ]
+}
