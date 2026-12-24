@@ -6,6 +6,7 @@ What a test cannot check. The schema, the limits and the ids are in `docs/conten
 The reader is a programmer who already codes. They come to learn a new language from scratch, to reinforce one they know, or to learn a library of its ecosystem. They never come to learn what programming is.
 - **Assume general programming.** The reader knows what a variable, a function, a loop, a conditional, a type, recursion, an error and a collection are. They need how this language writes them, and what is not obvious beyond the syntax
 - **Core course:** assume programming, know nothing about the language. **Ecosystem course:** assume the language too, know nothing about the library
+- **No module teaches comments** (the author, 2026-12-21): they work the same in every language. No exercise, quiz or slide is about them
 - **Never define a general concept.** Guides, notes and intros name the form and the difference, never the idea
   - bad: "A variable gives a name to a value"
   - good: "`let` is immutable here. Add `mut` to allow a change"
@@ -54,6 +55,13 @@ A module may use a concept that a later course teaches in depth, when leaving it
 - **Explain it briefly, never point to a course:** the intro says what the concept is and how it behaves, only as far as this module needs. No slide, guide or note says it is "taught later" or names the course that teaches it
 - **It raises no questions:** no exercise, quiz or fill-blank is about the later concept. If the reader would need to ask what it is, show less of it
 - Using a later concept this way is not a gap for the scorer
+
+## Concepts shown earlier
+An earlier module may show a concept simply, and a later course then teaches it in depth (`syntax` shows `Option` and `Result`, `enums` and `error-handling` go deeper). People forget what they saw some modules ago, so the deeper module never skips the basics.
+- **Recap first, briefly:** the module intro says where the concept was first seen, what it is and how it works, then says what this module adds. A first light exercise on the basics is welcome
+- **Then go deeper:** most of the module is the new material
+- The recap is not a repeat for the non-obvious test or the scorer
+- Only intros name the earlier course, never guides or notes
 
 ## Modes
 **Ghost is the majority at every tier,** around 90% of the chunks of a typing exercise. The rest is `auto` and `copy`, and what decides between them is how many times the user has already written the piece (`docs/content-structure.md`, "The mode of a chunk"):
