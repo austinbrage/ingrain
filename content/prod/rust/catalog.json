@@ -96,8 +96,7 @@
           "courses": [
             { "id": "regex", "name": "regex" },
             { "id": "rand", "name": "rand" },
-            { "id": "tracing", "name": "tracing" },
-            { "id": "reqwest", "name": "reqwest" }
+            { "id": "tracing", "name": "tracing" }
           ]
         },
         {
@@ -117,6 +116,7 @@
         {
           "name": "Web",
           "courses": [
+            { "id": "reqwest", "name": "reqwest" },
             { "id": "axum", "name": "axum" },
             { "id": "sqlx", "name": "sqlx" }
           ]

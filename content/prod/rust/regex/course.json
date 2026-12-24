@@ -42,8 +42,7 @@
       "tier": "advanced",
       "modules": [
         { "id": "compile-once", "name": "Compile once", "sessions": 1 },
-        { "id": "regex-set", "name": "RegexSet", "sessions": 1 },
-        { "id": "cost-model", "name": "Cost model", "sessions": 1 }
+        { "id": "regex-set", "name": "RegexSet", "sessions": 1 }
       ]
     }
   ]

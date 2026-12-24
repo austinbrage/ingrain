@@ -11,20 +11,12 @@
       ]
     },
     {
-      "name": "Adding context",
+      "name": "Context & messages",
       "tier": "medium",
       "modules": [
         { "id": "adding-context", "name": "Adding context", "sessions": 1 },
-        { "id": "lazy-context", "name": "Lazy context", "sessions": 1 },
-        { "id": "context-on-option", "name": "Context on Option", "sessions": 1 }
-      ]
-    },
-    {
-      "name": "Reading errors",
-      "tier": "medium",
-      "modules": [
-        { "id": "display-formats", "name": "Display formats", "sessions": 1 },
-        { "id": "walking-the-chain", "name": "Walking the chain", "sessions": 1 }
+        { "id": "context-on-option", "name": "Context on Option", "sessions": 1 },
+        { "id": "printing-error-chains", "name": "Printing error chains", "sessions": 1 }
       ]
     },
     {

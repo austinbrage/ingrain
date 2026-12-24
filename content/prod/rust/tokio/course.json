@@ -7,15 +7,17 @@
       "modules": [
         { "id": "runtime-and-main", "name": "Runtime & main", "sessions": 1 },
         { "id": "spawn", "name": "Spawning tasks", "sessions": 1 },
-        { "id": "join-handles", "name": "Join handles", "sessions": 1 }
+        { "id": "join-handles", "name": "Join handles", "sessions": 1 },
+        { "id": "join-set", "name": "JoinSet", "sessions": 1 }
       ]
     },
     {
-      "name": "Time",
+      "name": "Time & testing",
       "tier": "medium",
       "modules": [
         { "id": "sleep-and-timeout", "name": "Sleep & timeout", "sessions": 1 },
-        { "id": "intervals", "name": "Intervals", "sessions": 1 }
+        { "id": "intervals", "name": "Intervals", "sessions": 1 },
+        { "id": "testing-async", "name": "Testing async code", "sessions": 1 }
       ]
     },
     {
@@ -58,17 +60,9 @@
       ]
     },
     {
-      "name": "Testing",
-      "tier": "medium",
-      "modules": [
-        { "id": "testing-async", "name": "Testing async code", "sessions": 1 }
-      ]
-    },
-    {
       "name": "Robust tasks",
       "tier": "advanced",
       "modules": [
-        { "id": "join-set", "name": "JoinSet", "sessions": 1 },
         { "id": "spawn-blocking", "name": "spawn_blocking", "sessions": 1 },
         { "id": "cancellation-safety", "name": "Cancellation safety", "sessions": 1 },
         { "id": "graceful-shutdown", "name": "Graceful shutdown", "sessions": 1 }
