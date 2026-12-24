@@ -32,8 +32,8 @@
           "sessions": 1
         },
         {
-          "id": "sorting",
-          "name": "Sorting",
+          "id": "custom-sorting",
+          "name": "Custom sorting",
           "sessions": 1
         }
       ]
@@ -156,6 +156,22 @@
         {
           "id": "http-middleware",
           "name": "HTTP middleware",
+          "sessions": 1
+        }
+      ]
+    },
+    {
+      "name": "Databases",
+      "tier": "advanced",
+      "modules": [
+        {
+          "id": "queries-and-rows",
+          "name": "Queries & rows",
+          "sessions": 1
+        },
+        {
+          "id": "transactions",
+          "name": "Transactions",
           "sessions": 1
         }
       ]

@@ -5,10 +5,9 @@
       "name": "Everyday commands",
       "tier": "basic",
       "modules": [
-        { "id": "run-and-build", "name": "Run and build", "sessions": 1 },
+        { "id": "run-and-build", "name": "Run, build & env", "sessions": 1 },
         { "id": "format-and-vet", "name": "Format and vet", "sessions": 1 },
-        { "id": "documentation", "name": "Documentation", "sessions": 1 },
-        { "id": "go-env", "name": "Go env", "sessions": 1 }
+        { "id": "documentation", "name": "Documentation", "sessions": 1 }
       ]
     },
     {
@@ -33,7 +32,6 @@
       "tier": "medium",
       "modules": [
         { "id": "go-test-flags", "name": "Go test flags", "sessions": 1 },
-        { "id": "race-detector", "name": "Race detector", "sessions": 1 },
         { "id": "debugging-with-delve", "name": "Debugging with Delve", "sessions": 1 }
       ]
     },

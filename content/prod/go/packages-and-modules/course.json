@@ -16,7 +16,7 @@
       "modules": [
         { "id": "go-modules", "name": "Go modules", "sessions": 1 },
         { "id": "dependencies", "name": "Dependencies", "sessions": 1 },
-        { "id": "semantic-versioning", "name": "Semantic versioning", "sessions": 1 }
+        { "id": "major-version-paths", "name": "Major version paths", "sessions": 1 }
       ]
     },
     {

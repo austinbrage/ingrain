@@ -12,6 +12,12 @@ Rules:
 - A function declared below its caller cannot be shown in a typing exercise. Say it on an intro slide
 - A short map or slice literal stays on one line. Split it only when it is long (many items, long values or a wide line)
 
+## Output that cannot be predicted
+Exercises are never run, so every `output` must follow from reading the program.
+- No `output` that depends on goroutine order, map iteration order, time, random numbers, a network or a database
+- Order it first (wait, collect, sort), or leave out `output`
+- A quiz never asks for output that can vary
+
 ## Where each course stops
 | Course | Leaves to |
 |---|---|
@@ -46,6 +52,29 @@ Rules:
   - a `defer` inside a loop runs when the function ends, not at the end of each iteration
   - `recover` and `panic` belong to error-handling and are never used here
 - `what-go-leaves-out` (medium, named `No overloads & init`): there is no overloading (a second `connect` is a "redeclared" compile error), no default arguments and no optional parameters. The substitutes taught are a different name and a zero value that means "not set". A struct of options and functional options are only named on the intro, never typed or quizzed: they need structs and belong to `structs-and-methods`. Then `init()`: runs automatically before `main`, once per package, may appear more than once in a package, and is never called by hand. `main` itself was taught in `syntax` (`program-structure`)
+
+**generics**
+- `generic-methods`: methods on generic types, and methods with their own type parameters (Go 1.27). A generic method cannot satisfy an interface
+- `range-over-functions` (advanced): writing an iterator function that `range` can loop over
+- `iter-package` (advanced): `iter.Seq`, `iter.Seq2` and what `maps.Keys` returns
+
+**standard-library**
+- `json`: `encoding/json`; `json/v2` gets a short mention
+- `custom-sorting`: `slices.SortFunc`, stable sorting and several keys; plain `slices.Sort` was taught in `collections`
+- `queries-and-rows`, `transactions` (advanced): `database/sql` only; the driver is a copied import line, and `gorm` belongs to the ecosystem
+
+**concurrency**
+- `races-and-leaks`: includes running with `-race`, so `tooling` has no module for it
+
+**packages-and-modules**
+- `init-and-package-state`: a short recap of `init` from `functions`, then package state
+- `major-version-paths`: the `/v2` import paths, not versioning in general
+
+**error-handling**
+- `errors-as-values`: a recap of `(value, error)` from `functions`, then deeper
+
+**tooling**
+- `run-and-build`: also `go env`
 
 ## What `functions` leaves to other courses
 
