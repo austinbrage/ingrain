@@ -73,7 +73,7 @@ There is no `functions` course (removed 2026-12-24): `syntax` teaches the basic 
 - `slices`: `&[T]` and `&mut [T]` only, not `&str`. Also part of an array (`&a[1..3]`)
 
 **collections**
-- `vec-access`, `hashmap`: use `Option` only to get the value out (`unwrap`, `unwrap_or`, `if let Some`), as `syntax` showed it
+- `vec-access`, `hashmap`: use `Option` only to get the value out (`unwrap`, `unwrap_or` or `match`, as `syntax` showed them); no `if let`, which pattern-matching teaches
 - `vec-access`: also safe reading with `get`
 - `vec-basics`: the list that grows, after the fixed array in syntax
 - `sort-dedup-and-search`: only `sort`, `sort_unstable`, `dedup`, `binary_search`, `contains`; no closure-keyed variants
@@ -82,10 +82,11 @@ There is no `functions` course (removed 2026-12-24): `syntax` teaches the basic 
 - `syntax` showed `String` and `&str`, and `ownership` uses `String`, so each module here starts with a short recap and goes deeper
 - `building-strings`: real `String` work
 - `char`: walking the chars of a text
-- `string-and-str`: clarifies that double quotes make a `&str` even with one letter (`"a"`), while single quotes make a `char` (`'a'`). Also explains `&mut str`: a view that changes text in place without changing its length (`make_ascii_uppercase`). It is rare, so one light mention, no module of its own. This is the only place it is taught: not `syntax`, `ownership` or `borrowing`
+- `string-and-str`: a recap of `syntax`, then deeper: when a function should take or return `&str` or `String`. Clarifies that double quotes make a `&str` even with one letter (`"a"`), while single quotes make a `char` (`'a'`). Also explains `&mut str`: a view that changes text in place without changing its length (`make_ascii_uppercase`). It is rare, so one light mention, no module of its own. This is the only place it is taught: not `syntax`, `ownership` or `borrowing`
 - `format-macro`: `format!` only, no `Display` impl
+- `string-methods`: a recap of `contains`, `trim` and `replace` from `syntax`, then `find`, `split`, `split_whitespace`, `trim_start`, `strip_prefix`
 - `parsing-numbers`: also text to number (`parse`), left out of `casts` in syntax
-- `parsing-numbers`: use `Result` only to get the value out (`unwrap`, `unwrap_or`, `if let Ok`); no `match` teaching, no `?`
+- `parsing-numbers`: use `Result` only to get the value out (`unwrap`, `unwrap_or` or `match`); no `if let`, no `?`
 
 **structs-and-methods**
 - `tuple-and-unit-structs`: tuple structs, after plain tuples in syntax
@@ -96,11 +97,12 @@ There is no `functions` course (removed 2026-12-24): `syntax` teaches the basic 
 
 **enums**
 - Use `match` only as `match-basics` showed it; no guards or deep destructuring
-- `option`, `result`: the data shape only, no combinators and no `?`. `syntax` showed both, so each starts with a short recap (what it is, the variants, how to read it) and then goes deeper
+- `option`, `result`: `syntax` showed both, so each starts with a recap (what it is, the variants, how to read it) and then goes deeper: how each is defined as an enum, holding values of your own types, and as a struct field. The data shape only, no combinators and no `?`
 - error-handling does the same for `Option` and `Result`, and `the-question-mark` starts with a recap of `?` from `syntax`
 
 **pattern-matching**
-- `if-let`: `if let` and `while let`, left out of `if-expressions` and `loops-and-labels` in syntax
+- `if-let`: `if let` only, first met here (`syntax` never shows it)
+- `while-let`: `while let` only, left out of `loops-and-labels` in syntax
 - `let-else`: also refutability
 - `enums-and-exhaustiveness`: matching on enums and exhaustiveness, not the first contact with `match`
 - `guards`: `if` in a match arm, left out of `match-basics` in syntax
@@ -132,12 +134,13 @@ There is no `functions` course (removed 2026-12-24): `syntax` teaches the basic 
 
 **error-handling**
 - Closures are allowed in the combinator modules: functional style comes first
+- `panics`: `panic!` and when to panic, plus a recap of `unwrap` and `expect` from `syntax`
 - error-handling also covers the `Result` of `try_from`, which `casts` only tests with `is_ok`
 - `handling-results`: the decision to recover or propagate, not the `match` on `Ok`/`Err`
 - `the-question-mark`: covers `?` on both `Result` and `Option`
 
 **testing**
-- `unit-test-modules`: the `#[cfg(test)] mod tests` + `use super::*` idiom as boilerplate; `mod`, `pub` and `use` are taught in modules-and-crates
+- `unit-test-modules`: the `#[cfg(test)] mod tests` + `use super::*` idiom; `mod`, `pub` and `use` were taught in modules-and-crates, which comes before
 - `integration-tests`, `doc-tests`: no module concepts beyond that idiom
 - `test-functions`: includes the `#[ignore]` attribute; the flags that run ignored tests belong to tooling `test-flags`
 
@@ -155,6 +158,7 @@ There is no `functions` course (removed 2026-12-24): `syntax` teaches the basic 
 
 **standard-library**
 - `command-line-args`: also exit codes
+- `once-lock-and-lazy-lock`: a `static` whose value is built at runtime, on first use. No threads, which concurrency owns
 
 **tooling**
 - `cargo-toml`: also editions, and turning overflow checks on in release builds (`overflow-checks`), left out of `overflow` in syntax

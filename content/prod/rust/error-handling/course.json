@@ -5,8 +5,7 @@
       "name": "Failing and propagating",
       "tier": "basic",
       "modules": [
-        { "id": "panics", "name": "Panics", "sessions": 1 },
-        { "id": "unwrap-and-expect", "name": "Unwrap and expect", "sessions": 1 },
+        { "id": "panics", "name": "Panics & unwrap", "sessions": 1 },
         { "id": "handling-results", "name": "Recover or propagate", "sessions": 1 },
         { "id": "the-question-mark", "name": "The question mark", "sessions": 1 }
       ]

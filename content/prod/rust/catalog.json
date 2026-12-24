@@ -40,9 +40,10 @@
           ]
         },
         {
-          "name": "Reliable code",
+          "name": "Real projects",
           "courses": [
             { "id": "error-handling", "name": "Error handling" },
+            { "id": "modules-and-crates", "name": "Modules and crates" },
             { "id": "testing", "name": "Testing" }
           ]
         },
@@ -57,7 +58,6 @@
         {
           "name": "Larger programs",
           "courses": [
-            { "id": "modules-and-crates", "name": "Modules and crates" },
             { "id": "macros", "name": "Macros" },
             { "id": "concurrency", "name": "Concurrency" },
             { "id": "async", "name": "Async" }

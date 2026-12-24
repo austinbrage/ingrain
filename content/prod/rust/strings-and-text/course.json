@@ -23,8 +23,7 @@
       "name": "String methods & parsing",
       "tier": "medium",
       "modules": [
-        { "id": "searching-and-splitting", "name": "Searching and splitting", "sessions": 1 },
-        { "id": "trimming-and-replacing", "name": "Trimming and replacing", "sessions": 1 },
+        { "id": "string-methods", "name": "String methods", "sessions": 1 },
         { "id": "parsing-numbers", "name": "Parsing numbers", "sessions": 1 }
       ]
     }

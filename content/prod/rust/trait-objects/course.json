@@ -16,7 +16,7 @@
       "tier": "advanced",
       "modules": [
         { "id": "sized-and-unsized", "name": "Sized and unsized types", "sessions": 1 },
-        { "id": "object-safety", "name": "Object safety", "sessions": 1 },
+        { "id": "dyn-compatibility", "name": "Dyn compatibility", "sessions": 1 },
         { "id": "dyn-any", "name": "Dyn Any", "sessions": 1 }
       ]
     }
