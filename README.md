@@ -128,3 +128,7 @@ cargo test    # end-to-end tests: drive the app with keys and read the screen
 ```
 
 To see what a test sees, add `println!("{}", screen.text());` to it and run `cargo test <test_name> -- --nocapture`.
+
+## 📄 License
+
+[MIT](LICENSE), for both the app and the courses.
