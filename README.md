@@ -9,8 +9,6 @@
   <img src="docs/assets/ingrain-home.png" alt="Ingrain home screen" width="820">
 </p>
 
-## 🎬 Demo
-
 <!-- 🎞️ DEMO: the typing GIF → docs/assets/typing-demo.gif -->
 <!-- ![Ingrain typing demo](docs/assets/typing-demo.gif) -->
 
@@ -80,7 +78,7 @@ Every exercise, session and module ends with a recap. If you fail one, you retak
 | **Rust** | syntax | ownership, borrowing, lifetimes, traits, generics, iterators, closures, async, unsafe, macros... and tokio, serde, axum... |
 | **Go** | syntax, functions, collections, strings and text, pointers | structs, interfaces, error handling, generics, concurrency, testing... and cobra, gin, gorm... |
 
-**800+ exercises** and counting. The basics are free, the harder tiers are the paid ones.
+**800+ exercises** and counting, all free and open source.
 
 ## 🏃 Quick start
 
@@ -100,9 +98,9 @@ cargo install --path .
 
 | Key | Does |
 |---|---|
-| `↑` `↓` | move |
-| `→` `←` | open and go back in the explorer |
-| `Enter` | select, start or continue |
+| `↑` `↓` or `k` `j` | move |
+| `→` `←` or `l` `h` | open and go back in the explorer |
+| `Enter` or `Tab` | select, start or continue |
 | `Ctrl-F` | finish the current chunk |
 | `Ctrl-P` | go back a chunk |
 | `Esc` | go back |
@@ -117,6 +115,7 @@ src/
   app/        state and key events
   content/    JSON parsing
   ui/         screen drawing
+  highlight/  syntax colors
   progress/   what the user has done
 content/      the courses, embedded in the binary
 docs/         structure, UI sketches, glossary
