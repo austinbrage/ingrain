@@ -1,0 +1,2 @@
+[env]
+INGRAIN_DATA_DIR = { value = ".dev-data", relative = true }
