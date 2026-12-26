@@ -26,7 +26,11 @@ curl --proto '=https' --tlsv1.2 -LsSf https://github.com/austinbrage/ingrain/rel
 powershell -ExecutionPolicy Bypass -c "irm https://github.com/austinbrage/ingrain/releases/latest/download/ingrain-installer.ps1 | iex"
 ```
 
-Then open a new terminal and run `ingrain`. You don't need Rust.
+Then open a new terminal and run it. You don't need Rust.
+
+```bash
+ingrain
+```
 
 Prefer to download it yourself? Grab your build from the [latest release](https://github.com/austinbrage/ingrain/releases/latest). The builds are unsigned, so your OS may ask you to allow it the first time.
 
