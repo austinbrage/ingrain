@@ -12,6 +12,24 @@
 <!-- 🎞️ DEMO: the typing GIF → docs/assets/typing-demo.gif -->
 <!-- ![Ingrain typing demo](docs/assets/typing-demo.gif) -->
 
+## 📦 Install
+
+**macOS and Linux**
+
+```bash
+curl --proto '=https' --tlsv1.2 -LsSf https://github.com/austinbrage/ingrain/releases/latest/download/ingrain-installer.sh | sh
+```
+
+**Windows** (PowerShell)
+
+```powershell
+powershell -ExecutionPolicy Bypass -c "irm https://github.com/austinbrage/ingrain/releases/latest/download/ingrain-installer.ps1 | iex"
+```
+
+Then open a new terminal and run `ingrain`. You don't need Rust.
+
+Prefer to download it yourself? Grab your build from the [latest release](https://github.com/austinbrage/ingrain/releases/latest). The builds are unsigned, so your OS may ask you to allow it the first time.
+
 ## 🧠 Why Ingrain
 
 Agents write the code now. Engineers ship things they could not write alone, and the syntax, the idioms and the debugging instincts fade.
@@ -80,9 +98,9 @@ Every exercise, session and module ends with a recap. If you fail one, you retak
 
 **800+ exercises** and counting, all free and open source.
 
-## 🏃 Quick start
+## 🛠️ Build from source
 
-You need [Rust](https://rustup.rs).
+With [Rust](https://rustup.rs) installed:
 
 ```bash
 git clone https://github.com/austinbrage/ingrain.git
@@ -96,6 +114,8 @@ Or install it once and run `ingrain` from anywhere:
 cargo install --path .
 ```
 
+## ⌨️ Keys
+
 | Key | Does |
 |---|---|
 | `↑` `↓` or `k` `j` | move |
@@ -106,7 +126,7 @@ cargo install --path .
 | `Esc` | go back |
 | `Ctrl-Q` | quit |
 
-## 🛠️ Under the hood
+## 🔧 Under the hood
 
 Built with [ratatui](https://ratatui.rs). The content is plain JSON, kept apart from the screens, so the same courses can power a web version.
 
