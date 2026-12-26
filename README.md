@@ -32,6 +32,8 @@ Then open a new terminal and run it. You don't need Rust.
 ingrain
 ```
 
+**Updating:** run the install command again. It replaces the old version and keeps your progress.
+
 Prefer to download it yourself? Grab your build from the [latest release](https://github.com/austinbrage/ingrain/releases/latest). The builds are unsigned, so your OS may ask you to allow it the first time.
 
 ## 🧠 Why Ingrain
