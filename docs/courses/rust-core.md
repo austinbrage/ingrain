@@ -77,6 +77,8 @@ There is no `functions` course (removed 2026-12-24): `syntax` teaches the basic 
 - `shared-references`: dereferencing does not always copy (`*total += 1` changes the original, `(*name).len()` only reads). Moving a `String` out from behind a reference is an error
 - `shared-references`: `println!` borrows its arguments, so printing a reference needs no `*`
 - `slices`: `for &value in values` works for `Copy` items; the items of a `&[String]` can only be borrowed or cloned
+- `slices`: a function taking `&[T]` accepts a borrowed array or a borrowed `Vec` (`Vec` used simply) and cannot tell them apart: it gets the items in a row and how many there are
+- `slices`: name the types: `[i32]` is the slice type, of no fixed size, and `&[i32]` a reference to it, which everyday Rust just calls a slice
 
 **collections**
 - `vec-access`, `hashmap`: use `Option` only to get the value out (`unwrap`, `unwrap_or` or `match`, as `syntax` showed them); no `if let`, which pattern-matching teaches
