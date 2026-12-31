@@ -71,11 +71,18 @@ There is no `functions` course (removed 2026-12-24): `syntax` teaches the basic 
 - `borrow-rules`: also where a borrow ends
 - ownership exercises use no references; borrowing starts the `&`
 - `slices`: `&[T]` and `&mut [T]` only, not `&str`. Also part of an array (`&a[1..3]`)
+- `moves`: one light example of a `for` loop that consumes an array of `String` (`for name in names`), with no `&`
+- `copy-types`: only `Copy` types are copied automatically: numbers, `bool`, `char`, and tuples, arrays or `Option` of those. `&T` is `Copy` too, told in borrowing
+- `shared-references`: `&` creates a reference in a type or an expression, and takes one apart in a pattern. Show `*value` and `for &value in` side by side
+- `shared-references`: dereferencing does not always copy (`*total += 1` changes the original, `(*name).len()` only reads). Moving a `String` out from behind a reference is an error
+- `shared-references`: `println!` borrows its arguments, so printing a reference needs no `*`
+- `slices`: `for &value in values` works for `Copy` items; the items of a `&[String]` can only be borrowed or cloned
 
 **collections**
 - `vec-access`, `hashmap`: use `Option` only to get the value out (`unwrap`, `unwrap_or` or `match`, as `syntax` showed them); no `if let`, which pattern-matching teaches
 - `vec-access`: also safe reading with `get`
 - `vec-basics`: the list that grows, after the fixed array in syntax
+- `vec-basics`: the three loops over a `Vec<String>` side by side: borrow (`&names`), `clone` each item, consume (`names`)
 - `sort-dedup-and-search`: only `sort`, `sort_unstable`, `dedup`, `binary_search`, `contains`; no closure-keyed variants
 
 **strings-and-text**
@@ -108,6 +115,7 @@ There is no `functions` course (removed 2026-12-24): `syntax` teaches the basic 
 - `guards`: `if` in a match arm, left out of `match-basics` in syntax
 - `literal-and-range-patterns`: owns plain or-patterns (`1 | 2`) and ranges
 - `nested-and-or-patterns`: patterns inside patterns, including or-patterns inside them (`Some(1 | 2)`); it never re-teaches plain `x | y`
+- `references-in-patterns`: a short recap of `&` in a `for` pattern from borrowing, then `&` in tuples and `match` arms. Taking a value that is not `Copy` out of a reference is an error
 
 **traits**
 - `impl-trait`: the argument and return forms; `<T: Trait>` and `where` are taught in generics
@@ -128,6 +136,8 @@ There is no `functions` course (removed 2026-12-24): `syntax` teaches the basic 
 
 **iterators**
 - `the-three-iter-methods`: also `for` loops over iterators, and changing values while looping (`iter_mut`)
+- `the-three-iter-methods`: `iter` borrows, `iter_mut` changes and `into_iter` consumes, tied to the loops of `vec-basics`
+- `map-and-filter`: `&` in closure parameters (`|&x|`), and `filter` receiving a reference to each item
 - `custom-iterators`: also `DoubleEndedIterator` and `ExactSizeIterator`
 - `custom-iterators`, `returning-iterators`: owned data only; no `&'a [T]` struct and no `+ '_` (borrowed iterators belong to lifetimes)
 - `enumerate-and-friends`: still covers `rev` and `chain` as ways of shaping which items you walk
