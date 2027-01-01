@@ -101,7 +101,9 @@ There is no `functions` course (removed 2026-12-24): `syntax` teaches the basic 
 - `tuple-and-unit-structs`: tuple structs, after plain tuples in syntax
 - `named-structs`: also the update syntax
 - `methods`: also multiple `impl` blocks
+- `methods`: the three receivers side by side: `&self` reads, `&mut self` changes, `self` takes the value, which the caller cannot use afterwards unless it is `Copy`
 - `associated-functions`: also associated consts
+- `associated-functions`: no `self` of any form, called as `Type::name`. `Self` is not a receiver but the name of the type inside `impl`, as in `fn new() -> Self`
 - `derive-basics`: first contact with `#[derive]`; what each derived trait means is in standard-traits
 
 **enums**
@@ -122,6 +124,7 @@ There is no `functions` course (removed 2026-12-24): `syntax` teaches the basic 
 **traits**
 - `impl-trait`: the argument and return forms; `<T: Trait>` and `where` are taught in generics
 - `associated-items`: associated consts and functions only; associated types stay in generics
+- `trait-definitions`, `implementing-traits`: a short recap of `self`, `&self` and `&mut self` from structs-and-methods. In a trait, `Self` is whichever type implements it, and an `impl` keeps the receiver the trait declares
 
 **generics**
 - `generic-function-bounds`: teaches the `<T: Trait>` form and `where`
